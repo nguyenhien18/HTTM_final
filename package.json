@@ -1,0 +1,8 @@
+{
+  "name": "dialearn-interface-tests",
+  "private": true,
+  "version": "1.1.0",
+  "description": "Optional DOM tests. The application itself only needs Python.",
+  "scripts": {"test": "node --test tests/interface.test.cjs"},
+  "devDependencies": {"jsdom": "^26.1.0"}
+}

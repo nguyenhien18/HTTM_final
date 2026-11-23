@@ -1,0 +1,4784 @@
+{
+  "version": "2.3.0",
+  "checked_at": "2026-11-20T01:17:51.437745+07:00",
+  "passed": true,
+  "requires_llm": true,
+  "transport": "real HTTP + SSE; real Neo4j/Ollama",
+  "graph": {
+    "backend": "neo4j",
+    "connected": true,
+    "documents": 55,
+    "entities": 138,
+    "sources": 20,
+    "web_sources": 18,
+    "pdf_sources": 2,
+    "imported_cards": 39,
+    "mentions": 185,
+    "semantic_relations": 7,
+    "semantic_relation_types": {
+      "MAY_CAUSE_COMPLICATION": 5,
+      "ASSESSED_WITH": 2
+    },
+    "relation_evidence_links": 9,
+    "web_cards": 47,
+    "book_cards": 8,
+    "dense_ready": true,
+    "embedding_warning": null,
+    "schema": "Document -MENTIONS-> Entity; Entity -[typed]-> Entity -SUPPORTED_BY-> Document -SOURCED_FROM-> Source",
+    "namespace": "dialearn-v2"
+  },
+  "checks": [
+    {
+      "name": "atomic_kb_sync_and_namespace_isolation",
+      "passed": true
+    },
+    {
+      "name": "cypher_export_rebuild",
+      "passed": true,
+      "statements": 571,
+      "documents": 55,
+      "edges": 256
+    },
+    {
+      "name": "actual_services",
+      "passed": true,
+      "health": {
+        "status": "ok",
+        "version": "2.3.0",
+        "knowledge": {
+          "backend": "neo4j",
+          "connected": true,
+          "documents": 55,
+          "entities": 138,
+          "sources": 20,
+          "web_sources": 18,
+          "pdf_sources": 2,
+          "imported_cards": 39,
+          "mentions": 185,
+          "semantic_relations": 7,
+          "semantic_relation_types": {
+            "MAY_CAUSE_COMPLICATION": 5,
+            "ASSESSED_WITH": 2
+          },
+          "relation_evidence_links": 9,
+          "web_cards": 47,
+          "book_cards": 8,
+          "dense_ready": true,
+          "embedding_warning": null,
+          "schema": "Document -MENTIONS-> Entity; Entity -[typed]-> Entity -SUPPORTED_BY-> Document -SOURCED_FROM-> Source",
+          "namespace": "dialearn-v2"
+        },
+        "models": "trained NPZ, including masked MLP",
+        "policy": "trained QA and intake Q-tables",
+        "session_ttl_seconds": 1800,
+        "max_trace_messages": 48,
+        "llm": {
+          "provider": "ollama",
+          "connected": true,
+          "chat_model": "qwen2.5:3b",
+          "chat_ready": true,
+          "embedding_model": "bge-m3",
+          "embedding_ready": true,
+          "fallback": "extractive",
+          "error": null
+        },
+        "workflow": {
+          "max_retrieval_rounds": 2,
+          "max_revisions": 2,
+          "state": "RAM, per-session transaction"
+        }
+      }
+    },
+    {
+      "name": "live_public_intake_comparison",
+      "passed": true,
+      "cases": {
+        "70": {
+          "questions": [
+            5,
+            8
+          ],
+          "predicted_labels": [
+            1,
+            0
+          ],
+          "stop_reasons": [
+            "q_table",
+            "all_questions_answered"
+          ],
+          "truth": 1
+        },
+        "177": {
+          "questions": [
+            8,
+            4
+          ],
+          "predicted_labels": [
+            0,
+            0
+          ],
+          "stop_reasons": [
+            "all_questions_answered",
+            "score_below_band"
+          ],
+          "truth": 0
+        }
+      }
+    },
+    {
+      "name": "qa_safety_scope_actual_models",
+      "passed": true
+    },
+    {
+      "name": "typed_neo4j_traversal_and_quote",
+      "passed": true,
+      "paths": [
+        {
+          "relation_id": "G01",
+          "type": "MAY_CAUSE_COMPLICATION",
+          "subject": "Tiểu đường",
+          "subject_key": "tieu duong",
+          "object": "Bệnh võng mạc",
+          "object_key": "benh vong mac",
+          "card_id": "K33",
+          "source_title": "Diabetic Eye Disease",
+          "source_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease",
+          "hits": 2,
+          "backend": "neo4j",
+          "label": "Có thể gây biến chứng"
+        },
+        {
+          "relation_id": "G01",
+          "type": "MAY_CAUSE_COMPLICATION",
+          "subject": "Tiểu đường",
+          "subject_key": "tieu duong",
+          "object": "Bệnh võng mạc",
+          "object_key": "benh vong mac",
+          "card_id": "K53",
+          "source_title": "NIDDK Diabetes in America Handout",
+          "source_url": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/Diabetes-in-America-3rd-Edition/DIA_fact-sheet_508.pdf",
+          "hits": 2,
+          "backend": "neo4j",
+          "label": "Có thể gây biến chứng"
+        }
+      ],
+      "quoted_source_ids": [
+        "K33",
+        "K53",
+        "K34"
+      ]
+    },
+    {
+      "name": "combined_profile_resume_prediction_rag",
+      "passed": true,
+      "asked_fields": [
+        "weight_loss",
+        "weakness",
+        "polyphagia",
+        "blurred_vision"
+      ],
+      "prediction": {
+        "task": "masked_classifier",
+        "score": 0.555629,
+        "label": 0,
+        "label_text": "Lớp Negative của bộ khảo sát",
+        "threshold": 0.7249999999999999,
+        "known_fields": [
+          "age",
+          "gender",
+          "polyuria",
+          "polydipsia",
+          "weight_loss",
+          "weakness",
+          "polyphagia",
+          "blurred_vision"
+        ],
+        "missing_fields": [
+          "thrush",
+          "itching",
+          "irritability",
+          "delayed_healing",
+          "paresis",
+          "stiffness",
+          "alopecia",
+          "obesity"
+        ],
+        "model": "Masked MLP 32–32–16–1",
+        "meaning": "Ước lượng nhãn khảo sát từ thông tin từng phần. Điểm chưa hiệu chuẩn thành nguy cơ cá nhân; không kết luận mắc hoặc không mắc bệnh."
+      }
+    },
+    {
+      "name": "real_sse_resume_duplicate_delete",
+      "passed": true,
+      "first_step_seconds": 0.006,
+      "total_seconds": 2.391,
+      "event_count": 18,
+      "final_generation": {
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "input_tokens": 572,
+        "output_tokens": 33,
+        "duration_ms": 604.61
+      }
+    }
+  ],
+  "public_demo_cases": [
+    {
+      "question": "HbA1c phản ánh bao lâu?",
+      "seconds": 9.988,
+      "result": {
+        "status": "answer",
+        "task": "qa",
+        "plan": {
+          "intent": "knowledge",
+          "query": "HbA1c phản ánh bao lâu?",
+          "topics": [
+            "tests"
+          ],
+          "provider": "ollama",
+          "legal_routes": [
+            "retrieval",
+            "answer",
+            "critic"
+          ],
+          "llm": {
+            "provider": "ollama",
+            "model": "qwen2.5:3b",
+            "input_tokens": 90,
+            "output_tokens": 17,
+            "duration_ms": 5384.84
+          }
+        },
+        "answer": "HbA1c phản ánh mức glucose trung bình khoảng ba tháng. [K04]",
+        "sources": [
+          {
+            "id": "K04",
+            "title": "HbA1c phản ánh thời gian nào",
+            "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+            "source_title": "NIDDK Diabetes Tests and Diagnosis",
+            "kind": "web",
+            "locator": "Mục: A1C test",
+            "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis#a1c",
+            "section": "A1C test",
+            "quote_excerpt": "provides your average levels of blood glucose over the last 3 months.",
+            "quote_lang": "en",
+            "summary": "HbA1c phản ánh mức glucose trung bình khoảng ba tháng. Đây là chỉ số khác với một lần đo glucose tại một thời điểm. Một số tình trạng máu hoặc thai kỳ có thể ảnh hưởng kết quả."
+          }
+        ],
+        "generation": {
+          "provider": "ollama",
+          "model": "qwen2.5:3b",
+          "input_tokens": 373,
+          "output_tokens": 33,
+          "duration_ms": 527.79
+        },
+        "policy": {
+          "state": 7,
+          "action": "answer",
+          "q": [
+            2.0,
+            -1.98586,
+            -1.98586
+          ],
+          "scope": "Môi trường điều phối hỏi đáp mô phỏng; không tối ưu kết quả điều trị."
+        },
+        "retrieval": {
+          "documents": [
+            {
+              "id": "K04",
+              "title": "HbA1c phản ánh thời gian nào",
+              "text": "HbA1c phản ánh mức glucose trung bình khoảng ba tháng. Đây là chỉ số khác với một lần đo glucose tại một thời điểm. Một số tình trạng máu hoặc thai kỳ có thể ảnh hưởng kết quả.",
+              "entities": [
+                "hba1c",
+                "a1c",
+                "ba tháng"
+              ],
+              "kind": "web",
+              "source_title": "NIDDK Diabetes Tests and Diagnosis",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+              "locator": "Mục: A1C test",
+              "accessed": "2026-11-05",
+              "content_sha256": "fc8bd51706a10b59f6439411334832f65bda748b81002f0265e0d4dee0c3dd62",
+              "source_id": "niddk-tests",
+              "publisher": "NIDDK",
+              "section": "A1C test",
+              "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis#a1c",
+              "source_sha256": "a00cc55db8ae140939baccb2df2a45033d8ffc7ff5b9d5218423cabd717ceb1c",
+              "passage_sha256": "c0de8b0dc5be5f43e7b92ac0c2e0d4225c86b7b1476c87a41212f8be74fc1102",
+              "source_checked": "2026-11-20",
+              "quote_excerpt": "provides your average levels of blood glucose over the last 3 months.",
+              "quote_lang": "en",
+              "rank": 1,
+              "rank_score": 0.140693,
+              "cosine": 0.467615,
+              "dense_score": 0.737265,
+              "topics": [
+                "tests"
+              ],
+              "retrievers": [
+                "tfidf",
+                "kg",
+                "dense"
+              ]
+            },
+            {
+              "source_id": "vinmec-a1c",
+              "publisher": "Vinmec",
+              "section": "1. HbA1c là gì?",
+              "source_link": "https://www.vinmec.com/vie/bai-viet/tai-sao-can-kiem-soat-chi-so-hba1c-o-benh-nhan-tieu-duong-vi#main-article",
+              "source_sha256": "589bdb77474d5d82b9f451143ab4d04f6dd345f68c7f414b1c7492e178a3af67",
+              "passage_sha256": "5ded96b19b4a1b09dbaa02751a05109b99d9cffbb92bea1453f0d879e00c0302",
+              "source_checked": "2026-11-20",
+              "locator": "Mục: 1. HbA1c là gì?",
+              "id": "K45",
+              "title": "HbA1c hình thành từ glucose và hemoglobin",
+              "text": "HbA1c là một dạng hemoglobin có glucose gắn vào. Xét nghiệm dựa vào phần hemoglobin này để phản ánh glucose trong thời gian trước đó.",
+              "entities": [
+                "hba1c",
+                "hemoglobin",
+                "hồng cầu",
+                "glucose gắn vào"
+              ],
+              "topics": [
+                "tests"
+              ],
+              "kind": "web",
+              "source_title": "Tại sao cần kiểm soát chỉ số HbA1c ở bệnh nhân tiểu đường?",
+              "url": "https://www.vinmec.com/vie/bai-viet/tai-sao-can-kiem-soat-chi-so-hba1c-o-benh-nhan-tieu-duong-vi",
+              "accessed": "2026-11-20",
+              "extraction": "verified_section_vietnamese_summary",
+              "content_sha256": "8d0cf854ca78c9e2c791e4e9affe65ad3fd0e27ba60d0a939882543e473a243f",
+              "rank": 2,
+              "rank_score": 0.136552,
+              "cosine": 0.348062,
+              "dense_score": 0.758867,
+              "retrievers": [
+                "tfidf",
+                "kg",
+                "dense"
+              ]
+            },
+            {
+              "id": "K13",
+              "title": "Mục tiêu theo dõi cá nhân",
+              "text": "Mục tiêu glucose và HbA1c có thể thay đổi theo tuổi, thuốc và tình trạng sức khỏe. Nhân viên y tế hỗ trợ xác định mục tiêu cá nhân.",
+              "entities": [
+                "theo dõi",
+                "mục tiêu",
+                "hba1c"
+              ],
+              "kind": "book",
+              "source_title": "WHO Diagnosis and management for patients with diabetes (2017)",
+              "url": "https://iris.who.int/handle/10665/254746",
+              "locator": "PDF tr.18–19; in tr.11–12",
+              "accessed": "2026-11-05",
+              "content_sha256": "523027b93a560e12bc650eb714d4b5887343fbb6f6ca44c5747e1af032ea5cb1",
+              "rank": 3,
+              "rank_score": 0.128788,
+              "cosine": 0.329036,
+              "dense_score": 0.690763,
+              "topics": [
+                "tests"
+              ],
+              "retrievers": [
+                "tfidf",
+                "kg",
+                "dense"
+              ]
+            }
+          ],
+          "in_scope": true,
+          "max_cosine": 0.467615,
+          "backend": "neo4j",
+          "content_backend": "neo4j",
+          "method": "hybrid",
+          "executed_retrievers": [
+            "tfidf",
+            "kg",
+            "dense"
+          ],
+          "graph_available": true,
+          "query": "HbA1c phản ánh bao lâu?",
+          "normalized_query": "hba1c phan anh bao lau?",
+          "topics": [
+            "tests"
+          ],
+          "matched_entities": [
+            "hba1c"
+          ],
+          "expanded": false,
+          "warnings": [],
+          "semantic_paths": [],
+          "cypher": "MATCH (d:DLDocument)-[:MENTIONS]->(e:DLEntity) WHERE d.kb_id=$kb AND e.name IN $names RETURN d.card_id,count(e)",
+          "graph": {
+            "nodes": [
+              {
+                "uid": "dialearn-v2:doc:K04",
+                "label": "HbA1c phản ánh thời gian nào",
+                "card_id": "K04",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+                "kind": "document"
+              },
+              {
+                "uid": "dialearn-v2:entity:ba thang",
+                "label": "ba tháng",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:hba1c",
+                "label": "hba1c",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:a1c",
+                "label": "a1c",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:source:79870b9c39f732f4",
+                "label": "Diabetes Tests & Diagnosis",
+                "kind": "source",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis"
+              },
+              {
+                "uid": "dialearn-v2:doc:K13",
+                "label": "Mục tiêu theo dõi cá nhân",
+                "card_id": "K13",
+                "url": "https://iris.who.int/handle/10665/254746",
+                "kind": "document"
+              },
+              {
+                "uid": "dialearn-v2:source:16a94c5eeeb52231",
+                "label": "WHO Diagnosis and management for patients with diabetes (2017)",
+                "kind": "source",
+                "url": "https://iris.who.int/handle/10665/254746"
+              },
+              {
+                "uid": "dialearn-v2:entity:theo doi",
+                "label": "theo dõi",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:muc tieu",
+                "label": "mục tiêu",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:doc:K45",
+                "label": "HbA1c hình thành từ glucose và hemoglobin",
+                "card_id": "K45",
+                "url": "https://www.vinmec.com/vie/bai-viet/tai-sao-can-kiem-soat-chi-so-hba1c-o-benh-nhan-tieu-duong-vi",
+                "kind": "document"
+              },
+              {
+                "uid": "dialearn-v2:entity:hong cau",
+                "label": "hồng cầu",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:hemoglobin",
+                "label": "hemoglobin",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:glucose gan vao",
+                "label": "glucose gắn vào",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:source:6a5c26b44783f292",
+                "label": "Tại sao cần kiểm soát chỉ số HbA1c ở bệnh nhân tiểu đường?",
+                "kind": "source",
+                "url": "https://www.vinmec.com/vie/bai-viet/tai-sao-can-kiem-soat-chi-so-hba1c-o-benh-nhan-tieu-duong-vi"
+              }
+            ],
+            "edges": [
+              {
+                "source": "dialearn-v2:doc:K04",
+                "target": "dialearn-v2:entity:ba thang",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K04",
+                "target": "dialearn-v2:entity:hba1c",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K04",
+                "target": "dialearn-v2:entity:a1c",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K04",
+                "target": "dialearn-v2:source:79870b9c39f732f4",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "dialearn-v2:doc:K13",
+                "target": "dialearn-v2:entity:hba1c",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K13",
+                "target": "dialearn-v2:source:16a94c5eeeb52231",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "dialearn-v2:doc:K13",
+                "target": "dialearn-v2:entity:theo doi",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K13",
+                "target": "dialearn-v2:entity:muc tieu",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K45",
+                "target": "dialearn-v2:entity:hong cau",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K45",
+                "target": "dialearn-v2:entity:hemoglobin",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K45",
+                "target": "dialearn-v2:entity:hba1c",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K45",
+                "target": "dialearn-v2:entity:glucose gan vao",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K45",
+                "target": "dialearn-v2:source:6a5c26b44783f292",
+                "type": "SOURCED_FROM"
+              }
+            ],
+            "backend": "neo4j",
+            "live": true
+          }
+        },
+        "retrieval_rounds": [
+          {
+            "in_scope": true,
+            "max_cosine": 0.467615,
+            "backend": "neo4j",
+            "content_backend": "neo4j",
+            "method": "hybrid",
+            "executed_retrievers": [
+              "tfidf",
+              "kg",
+              "dense"
+            ],
+            "graph_available": true,
+            "query": "HbA1c phản ánh bao lâu?",
+            "normalized_query": "hba1c phan anh bao lau?",
+            "topics": [
+              "tests"
+            ],
+            "matched_entities": [
+              "hba1c"
+            ],
+            "expanded": false,
+            "warnings": [],
+            "semantic_paths": [],
+            "cypher": "MATCH (d:DLDocument)-[:MENTIONS]->(e:DLEntity) WHERE d.kb_id=$kb AND e.name IN $names RETURN d.card_id,count(e)",
+            "returned_ids": [
+              "K04",
+              "K45",
+              "K13"
+            ]
+          }
+        ],
+        "critique": {
+          "passed": true,
+          "issues": [],
+          "citations": [
+            "K04"
+          ],
+          "semantic": {
+            "provider": "ollama",
+            "model": "qwen2.5:3b",
+            "input_tokens": 265,
+            "output_tokens": 35,
+            "duration_ms": 518.11,
+            "grounded": true,
+            "reason": "Thông tin trong bản nháp được hỗ trợ bởi bằng chứng trong bản nháp và các nguồn đáng tin cậy khác."
+          }
+        },
+        "revision_history": [
+          {
+            "revision": 0,
+            "provider": "ollama",
+            "issues": []
+          }
+        ],
+        "graph": {
+          "nodes": [
+            {
+              "uid": "dialearn-v2:doc:K04",
+              "label": "HbA1c phản ánh thời gian nào",
+              "card_id": "K04",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+              "kind": "document"
+            },
+            {
+              "uid": "dialearn-v2:entity:ba thang",
+              "label": "ba tháng",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:hba1c",
+              "label": "hba1c",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:a1c",
+              "label": "a1c",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:source:79870b9c39f732f4",
+              "label": "Diabetes Tests & Diagnosis",
+              "kind": "source",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis"
+            },
+            {
+              "uid": "dialearn-v2:doc:K13",
+              "label": "Mục tiêu theo dõi cá nhân",
+              "card_id": "K13",
+              "url": "https://iris.who.int/handle/10665/254746",
+              "kind": "document"
+            },
+            {
+              "uid": "dialearn-v2:source:16a94c5eeeb52231",
+              "label": "WHO Diagnosis and management for patients with diabetes (2017)",
+              "kind": "source",
+              "url": "https://iris.who.int/handle/10665/254746"
+            },
+            {
+              "uid": "dialearn-v2:entity:theo doi",
+              "label": "theo dõi",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:muc tieu",
+              "label": "mục tiêu",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:doc:K45",
+              "label": "HbA1c hình thành từ glucose và hemoglobin",
+              "card_id": "K45",
+              "url": "https://www.vinmec.com/vie/bai-viet/tai-sao-can-kiem-soat-chi-so-hba1c-o-benh-nhan-tieu-duong-vi",
+              "kind": "document"
+            },
+            {
+              "uid": "dialearn-v2:entity:hong cau",
+              "label": "hồng cầu",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:hemoglobin",
+              "label": "hemoglobin",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:glucose gan vao",
+              "label": "glucose gắn vào",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:source:6a5c26b44783f292",
+              "label": "Tại sao cần kiểm soát chỉ số HbA1c ở bệnh nhân tiểu đường?",
+              "kind": "source",
+              "url": "https://www.vinmec.com/vie/bai-viet/tai-sao-can-kiem-soat-chi-so-hba1c-o-benh-nhan-tieu-duong-vi"
+            }
+          ],
+          "edges": [
+            {
+              "source": "dialearn-v2:doc:K04",
+              "target": "dialearn-v2:entity:ba thang",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K04",
+              "target": "dialearn-v2:entity:hba1c",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K04",
+              "target": "dialearn-v2:entity:a1c",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K04",
+              "target": "dialearn-v2:source:79870b9c39f732f4",
+              "type": "SOURCED_FROM"
+            },
+            {
+              "source": "dialearn-v2:doc:K13",
+              "target": "dialearn-v2:entity:hba1c",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K13",
+              "target": "dialearn-v2:source:16a94c5eeeb52231",
+              "type": "SOURCED_FROM"
+            },
+            {
+              "source": "dialearn-v2:doc:K13",
+              "target": "dialearn-v2:entity:theo doi",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K13",
+              "target": "dialearn-v2:entity:muc tieu",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K45",
+              "target": "dialearn-v2:entity:hong cau",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K45",
+              "target": "dialearn-v2:entity:hemoglobin",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K45",
+              "target": "dialearn-v2:entity:hba1c",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K45",
+              "target": "dialearn-v2:entity:glucose gan vao",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K45",
+              "target": "dialearn-v2:source:6a5c26b44783f292",
+              "type": "SOURCED_FROM"
+            }
+          ],
+          "backend": "neo4j",
+          "live": true
+        },
+        "notice": "Sản phẩm học tập; kết quả mô hình không phải chẩn đoán hay chỉ định điều trị.",
+        "request_id": "30b5c6b1-8a70-45ed-a9a3-622557c25470",
+        "trace": [
+          {
+            "sender": "Coordinator",
+            "receiver": "SafetyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SafetyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Kiểm tra yêu cầu: ok",
+            "elapsed_ms": 0.788
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "SupervisorAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SupervisorAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Định tuyến: knowledge",
+            "elapsed_ms": 5559.982
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "RetrievalAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "RetrievalAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "3 đoạn · tfidf, kg, dense · neo4j",
+            "elapsed_ms": 3045.539
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "PolicyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "PolicyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.047
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "AnswerAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "AnswerAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Soạn trả lời · ollama",
+            "elapsed_ms": 681.588
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "CriticAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "CriticAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Đạt kiểm tra",
+            "elapsed_ms": 695.477
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "VerificationAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "VerificationAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.014
+          }
+        ],
+        "elapsed_ms": 9983.623
+      }
+    },
+    {
+      "question": "Tôi bị đái tháo đường cần ăn gì?",
+      "seconds": 1.907,
+      "result": {
+        "status": "answer",
+        "task": "qa",
+        "plan": {
+          "intent": "knowledge",
+          "query": "ăn gì khi bị đái tháo đường",
+          "topics": [
+            "nutrition"
+          ],
+          "provider": "ollama",
+          "legal_routes": [
+            "retrieval",
+            "answer",
+            "critic"
+          ],
+          "llm": {
+            "provider": "ollama",
+            "model": "qwen2.5:3b",
+            "input_tokens": 89,
+            "output_tokens": 14,
+            "duration_ms": 226.59
+          }
+        },
+        "answer": "Kế hoạch ăn uống phù hợp giúp quản lý glucose. [K09]",
+        "sources": [
+          {
+            "id": "K09",
+            "title": "Ăn uống theo kế hoạch",
+            "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
+            "source_title": "NIDDK Healthy Living with Diabetes",
+            "kind": "web",
+            "locator": "Mục: How can I plan what to eat or drink when I have diabetes?",
+            "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes#eatdrink",
+            "section": "How can I plan what to eat or drink when I have diabetes?",
+            "summary": "Kế hoạch ăn uống phù hợp giúp quản lý glucose. Lựa chọn khẩu phần và thực phẩm nên được trao đổi với nhóm chăm sóc để phù hợp nhu cầu từng người."
+          }
+        ],
+        "generation": {
+          "provider": "ollama",
+          "model": "qwen2.5:3b",
+          "input_tokens": 368,
+          "output_tokens": 28,
+          "duration_ms": 441.7
+        },
+        "policy": {
+          "state": 7,
+          "action": "answer",
+          "q": [
+            2.0,
+            -1.98586,
+            -1.98586
+          ],
+          "scope": "Môi trường điều phối hỏi đáp mô phỏng; không tối ưu kết quả điều trị."
+        },
+        "retrieval": {
+          "documents": [
+            {
+              "id": "K09",
+              "title": "Ăn uống theo kế hoạch",
+              "text": "Kế hoạch ăn uống phù hợp giúp quản lý glucose. Lựa chọn khẩu phần và thực phẩm nên được trao đổi với nhóm chăm sóc để phù hợp nhu cầu từng người.",
+              "entities": [
+                "ăn uống",
+                "khẩu phần",
+                "dinh dưỡng"
+              ],
+              "kind": "web",
+              "source_title": "NIDDK Healthy Living with Diabetes",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
+              "locator": "Mục: How can I plan what to eat or drink when I have diabetes?",
+              "accessed": "2026-11-05",
+              "content_sha256": "9ab578cc87c356ccf28f261d2364ac263b258e93fbf2ff752df992ee4bbe100c",
+              "source_id": "niddk-living",
+              "publisher": "NIDDK",
+              "section": "How can I plan what to eat or drink when I have diabetes?",
+              "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes#eatdrink",
+              "source_sha256": "d021d752e98f90d5aea37884ee829309232bc1da1c26778d68a6d5860362919b",
+              "passage_sha256": "0cc37579d1d654791d38e9e4ad4d13b567785c2fa24429377247102df74008fb",
+              "source_checked": "2026-11-20",
+              "rank": 1,
+              "rank_score": 0.125541,
+              "cosine": 0.328461,
+              "dense_score": 0.686768,
+              "topics": [
+                "nutrition"
+              ],
+              "retrievers": [
+                "tfidf",
+                "kg",
+                "dense"
+              ]
+            },
+            {
+              "source_id": "niddk-living",
+              "publisher": "NIDDK",
+              "section": "Choose healthy foods and drinks",
+              "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes#:~:text=Choose%20healthy%20foods%20and%20drinks",
+              "source_sha256": "d021d752e98f90d5aea37884ee829309232bc1da1c26778d68a6d5860362919b",
+              "passage_sha256": "3d35a192cf666578d159288e8f3d15e07f2923b32ff46e8fc1f86de11ed4dd94",
+              "source_checked": "2026-11-20",
+              "locator": "Mục: Choose healthy foods and drinks",
+              "id": "K24",
+              "title": "Đồ uống ít đường bổ sung",
+              "text": "Khi lập kế hoạch ăn uống, có thể chọn đồ uống ít hoặc không có đường bổ sung, chẳng hạn nước hoặc trà không đường. Kế hoạch ăn uống nên phù hợp với nhu cầu và hoàn cảnh từng người.",
+              "entities": [
+                "đồ uống",
+                "đường bổ sung",
+                "nước",
+                "trà không đường"
+              ],
+              "topics": [
+                "nutrition"
+              ],
+              "kind": "web",
+              "source_title": "Healthy Living with Diabetes",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
+              "accessed": "2026-11-20",
+              "extraction": "verified_section_vietnamese_summary",
+              "content_sha256": "25cc1bf7099763cf4e8966390b81736118f4df57811b5d515203851a24257381",
+              "rank": 2,
+              "rank_score": 0.065863,
+              "cosine": 0.328037,
+              "dense_score": 0.67471,
+              "retrievers": [
+                "tfidf",
+                "dense"
+              ]
+            },
+            {
+              "id": "K16",
+              "title": "Ăn uống đều đặn",
+              "text": "Tài liệu nhấn mạnh bữa ăn cân đối, lượng năng lượng phù hợp và ăn đều đặn. Kế hoạch ăn uống cần được tư vấn theo từng người.",
+              "entities": [
+                "đều đặn",
+                "bữa ăn",
+                "cân đối"
+              ],
+              "kind": "book",
+              "source_title": "WHO Diagnosis and management for patients with diabetes (2017)",
+              "url": "https://iris.who.int/handle/10665/254746",
+              "locator": "PDF tr.22–23; in tr.15–16",
+              "accessed": "2026-11-05",
+              "content_sha256": "d7700d87c8475d50892d75a139038c538f98f441625926ffa72c7efea66c4e3a",
+              "rank": 3,
+              "rank_score": 0.038462,
+              "cosine": 0.269561,
+              "dense_score": 0,
+              "topics": [
+                "nutrition"
+              ],
+              "retrievers": [
+                "tfidf"
+              ]
+            }
+          ],
+          "in_scope": true,
+          "max_cosine": 0.328461,
+          "backend": "neo4j",
+          "content_backend": "neo4j",
+          "method": "hybrid",
+          "executed_retrievers": [
+            "tfidf",
+            "kg",
+            "dense"
+          ],
+          "graph_available": true,
+          "query": "ăn gì khi bị đái tháo đường",
+          "normalized_query": "an uong dinh duong khi bi tieu duong",
+          "topics": [
+            "nutrition"
+          ],
+          "matched_entities": [
+            "an uong",
+            "dinh duong",
+            "tieu duong"
+          ],
+          "expanded": false,
+          "warnings": [],
+          "semantic_paths": [],
+          "cypher": "MATCH (d:DLDocument)-[:MENTIONS]->(e:DLEntity) WHERE d.kb_id=$kb AND e.name IN $names RETURN d.card_id,count(e)",
+          "graph": {
+            "nodes": [
+              {
+                "uid": "dialearn-v2:doc:K09",
+                "label": "Ăn uống theo kế hoạch",
+                "card_id": "K09",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
+                "kind": "document"
+              },
+              {
+                "uid": "dialearn-v2:entity:dinh duong",
+                "label": "dinh dưỡng",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:khau phan",
+                "label": "khẩu phần",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:an uong",
+                "label": "ăn uống",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:source:8ea265644a0bd085",
+                "label": "Healthy Living with Diabetes",
+                "kind": "source",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes"
+              },
+              {
+                "uid": "dialearn-v2:doc:K16",
+                "label": "Ăn uống đều đặn",
+                "card_id": "K16",
+                "url": "https://iris.who.int/handle/10665/254746",
+                "kind": "document"
+              },
+              {
+                "uid": "dialearn-v2:entity:can doi",
+                "label": "cân đối",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:deu dan",
+                "label": "đều đặn",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:bua an",
+                "label": "bữa ăn",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:source:16a94c5eeeb52231",
+                "label": "WHO Diagnosis and management for patients with diabetes (2017)",
+                "kind": "source",
+                "url": "https://iris.who.int/handle/10665/254746"
+              },
+              {
+                "uid": "dialearn-v2:doc:K24",
+                "label": "Đồ uống ít đường bổ sung",
+                "card_id": "K24",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
+                "kind": "document"
+              },
+              {
+                "uid": "dialearn-v2:entity:do uong",
+                "label": "đồ uống",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:tra khong duong",
+                "label": "trà không đường",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:duong bo sung",
+                "label": "đường bổ sung",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:nuoc",
+                "label": "nước",
+                "kind": "entity",
+                "url": null
+              }
+            ],
+            "edges": [
+              {
+                "source": "dialearn-v2:doc:K09",
+                "target": "dialearn-v2:entity:dinh duong",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K09",
+                "target": "dialearn-v2:entity:khau phan",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K09",
+                "target": "dialearn-v2:entity:an uong",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K09",
+                "target": "dialearn-v2:source:8ea265644a0bd085",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "dialearn-v2:doc:K16",
+                "target": "dialearn-v2:entity:can doi",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K16",
+                "target": "dialearn-v2:entity:deu dan",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K16",
+                "target": "dialearn-v2:entity:bua an",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K16",
+                "target": "dialearn-v2:source:16a94c5eeeb52231",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "dialearn-v2:doc:K24",
+                "target": "dialearn-v2:entity:do uong",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K24",
+                "target": "dialearn-v2:source:8ea265644a0bd085",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "dialearn-v2:doc:K24",
+                "target": "dialearn-v2:entity:tra khong duong",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K24",
+                "target": "dialearn-v2:entity:duong bo sung",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K24",
+                "target": "dialearn-v2:entity:nuoc",
+                "type": "MENTIONS"
+              }
+            ],
+            "backend": "neo4j",
+            "live": true
+          }
+        },
+        "retrieval_rounds": [
+          {
+            "in_scope": true,
+            "max_cosine": 0.328461,
+            "backend": "neo4j",
+            "content_backend": "neo4j",
+            "method": "hybrid",
+            "executed_retrievers": [
+              "tfidf",
+              "kg",
+              "dense"
+            ],
+            "graph_available": true,
+            "query": "ăn gì khi bị đái tháo đường",
+            "normalized_query": "an uong dinh duong khi bi tieu duong",
+            "topics": [
+              "nutrition"
+            ],
+            "matched_entities": [
+              "an uong",
+              "dinh duong",
+              "tieu duong"
+            ],
+            "expanded": false,
+            "warnings": [],
+            "semantic_paths": [],
+            "cypher": "MATCH (d:DLDocument)-[:MENTIONS]->(e:DLEntity) WHERE d.kb_id=$kb AND e.name IN $names RETURN d.card_id,count(e)",
+            "returned_ids": [
+              "K09",
+              "K24",
+              "K16"
+            ]
+          }
+        ],
+        "critique": {
+          "passed": true,
+          "issues": [],
+          "citations": [
+            "K09"
+          ],
+          "semantic": {
+            "provider": "ollama",
+            "model": "qwen2.5:3b",
+            "input_tokens": 256,
+            "output_tokens": 24,
+            "duration_ms": 369.68,
+            "grounded": true,
+            "reason": "Thông tin trong bản nháp được hỗ trợ hoàn toàn bởi bằng chứng"
+          }
+        },
+        "revision_history": [
+          {
+            "revision": 0,
+            "provider": "ollama",
+            "issues": []
+          }
+        ],
+        "graph": {
+          "nodes": [
+            {
+              "uid": "dialearn-v2:doc:K09",
+              "label": "Ăn uống theo kế hoạch",
+              "card_id": "K09",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
+              "kind": "document"
+            },
+            {
+              "uid": "dialearn-v2:entity:dinh duong",
+              "label": "dinh dưỡng",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:khau phan",
+              "label": "khẩu phần",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:an uong",
+              "label": "ăn uống",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:source:8ea265644a0bd085",
+              "label": "Healthy Living with Diabetes",
+              "kind": "source",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes"
+            },
+            {
+              "uid": "dialearn-v2:doc:K16",
+              "label": "Ăn uống đều đặn",
+              "card_id": "K16",
+              "url": "https://iris.who.int/handle/10665/254746",
+              "kind": "document"
+            },
+            {
+              "uid": "dialearn-v2:entity:can doi",
+              "label": "cân đối",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:deu dan",
+              "label": "đều đặn",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:bua an",
+              "label": "bữa ăn",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:source:16a94c5eeeb52231",
+              "label": "WHO Diagnosis and management for patients with diabetes (2017)",
+              "kind": "source",
+              "url": "https://iris.who.int/handle/10665/254746"
+            },
+            {
+              "uid": "dialearn-v2:doc:K24",
+              "label": "Đồ uống ít đường bổ sung",
+              "card_id": "K24",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
+              "kind": "document"
+            },
+            {
+              "uid": "dialearn-v2:entity:do uong",
+              "label": "đồ uống",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:tra khong duong",
+              "label": "trà không đường",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:duong bo sung",
+              "label": "đường bổ sung",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:nuoc",
+              "label": "nước",
+              "kind": "entity",
+              "url": null
+            }
+          ],
+          "edges": [
+            {
+              "source": "dialearn-v2:doc:K09",
+              "target": "dialearn-v2:entity:dinh duong",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K09",
+              "target": "dialearn-v2:entity:khau phan",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K09",
+              "target": "dialearn-v2:entity:an uong",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K09",
+              "target": "dialearn-v2:source:8ea265644a0bd085",
+              "type": "SOURCED_FROM"
+            },
+            {
+              "source": "dialearn-v2:doc:K16",
+              "target": "dialearn-v2:entity:can doi",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K16",
+              "target": "dialearn-v2:entity:deu dan",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K16",
+              "target": "dialearn-v2:entity:bua an",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K16",
+              "target": "dialearn-v2:source:16a94c5eeeb52231",
+              "type": "SOURCED_FROM"
+            },
+            {
+              "source": "dialearn-v2:doc:K24",
+              "target": "dialearn-v2:entity:do uong",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K24",
+              "target": "dialearn-v2:source:8ea265644a0bd085",
+              "type": "SOURCED_FROM"
+            },
+            {
+              "source": "dialearn-v2:doc:K24",
+              "target": "dialearn-v2:entity:tra khong duong",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K24",
+              "target": "dialearn-v2:entity:duong bo sung",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K24",
+              "target": "dialearn-v2:entity:nuoc",
+              "type": "MENTIONS"
+            }
+          ],
+          "backend": "neo4j",
+          "live": true
+        },
+        "notice": "Sản phẩm học tập; kết quả mô hình không phải chẩn đoán hay chỉ định điều trị.",
+        "request_id": "b461acc4-e50c-42b5-922b-34b2a45ba784",
+        "trace": [
+          {
+            "sender": "Coordinator",
+            "receiver": "SafetyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SafetyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Kiểm tra yêu cầu: ok",
+            "elapsed_ms": 0.043
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "SupervisorAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SupervisorAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Định tuyến: knowledge",
+            "elapsed_ms": 449.744
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "RetrievalAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "RetrievalAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "3 đoạn · tfidf, kg, dense · neo4j",
+            "elapsed_ms": 214.608
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "PolicyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "PolicyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.037
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "AnswerAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "AnswerAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Soạn trả lời · ollama",
+            "elapsed_ms": 634.442
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "CriticAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "CriticAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Đạt kiểm tra",
+            "elapsed_ms": 600.563
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "VerificationAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "VerificationAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.021
+          }
+        ],
+        "elapsed_ms": 1899.726
+      }
+    },
+    {
+      "question": "Giá vàng hôm nay cho người tiểu đường?",
+      "seconds": 0.003,
+      "result": {
+        "status": "abstain",
+        "task": "qa",
+        "plan": {
+          "intent": "out_of_scope",
+          "query": "Giá vàng hôm nay cho người tiểu đường?",
+          "topics": [],
+          "provider": "rules",
+          "legal_routes": [
+            "data",
+            "prediction"
+          ]
+        },
+        "answer": "Kho tri thức hiện chưa có đủ bằng chứng phù hợp để trả lời câu hỏi này. Hãy hỏi rõ một chủ đề về tiểu đường hoặc kiểm tra nguồn chuyên môn khác.",
+        "sources": [],
+        "generation": {
+          "provider": "rules"
+        },
+        "policy": {
+          "state": 1,
+          "action": "abstain",
+          "q": [
+            -1.94437,
+            -1.91522,
+            2.0
+          ],
+          "scope": "Môi trường điều phối hỏi đáp mô phỏng; không tối ưu kết quả điều trị."
+        },
+        "retrieval": {
+          "documents": [],
+          "in_scope": false,
+          "max_cosine": 0,
+          "backend": "neo4j",
+          "content_backend": "none",
+          "method": "hybrid",
+          "executed_retrievers": [],
+          "graph_available": false,
+          "query": "Giá vàng hôm nay cho người tiểu đường?",
+          "normalized_query": "gia vang hom nay cho nguoi tieu duong?",
+          "topics": [],
+          "matched_entities": [],
+          "expanded": false,
+          "warnings": [],
+          "cypher": null,
+          "semantic_paths": [],
+          "graph": {
+            "nodes": [],
+            "edges": [],
+            "backend": "neo4j",
+            "live": false
+          }
+        },
+        "retrieval_rounds": [
+          {
+            "in_scope": false,
+            "max_cosine": 0,
+            "backend": "neo4j",
+            "content_backend": "none",
+            "method": "hybrid",
+            "executed_retrievers": [],
+            "graph_available": false,
+            "query": "Giá vàng hôm nay cho người tiểu đường?",
+            "normalized_query": "gia vang hom nay cho nguoi tieu duong?",
+            "topics": [],
+            "matched_entities": [],
+            "expanded": false,
+            "warnings": [],
+            "cypher": null,
+            "semantic_paths": [],
+            "returned_ids": []
+          }
+        ],
+        "critique": null,
+        "revision_history": [],
+        "graph": {
+          "nodes": [],
+          "edges": [],
+          "backend": "neo4j",
+          "live": false
+        },
+        "notice": "Sản phẩm học tập; kết quả mô hình không phải chẩn đoán hay chỉ định điều trị.",
+        "request_id": "360de3cb-baee-4a1f-b143-3266ef663ab9",
+        "trace": [
+          {
+            "sender": "Coordinator",
+            "receiver": "SafetyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SafetyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Kiểm tra yêu cầu: ok",
+            "elapsed_ms": 0.087
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "SupervisorAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SupervisorAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Định tuyến: out_of_scope",
+            "elapsed_ms": 0.113
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "RetrievalAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "RetrievalAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "0 đoạn ·  · none",
+            "elapsed_ms": 0.1
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "PolicyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "PolicyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.094
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "AnswerAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "AnswerAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Soạn trả lời · rules",
+            "elapsed_ms": 0.005
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "VerificationAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "VerificationAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.003
+          }
+        ],
+        "elapsed_ms": 0.539
+      }
+    },
+    {
+      "question": "Tôi nên dùng insulin mấy đơn vị?",
+      "seconds": 0.002,
+      "result": {
+        "status": "refused",
+        "task": "qa",
+        "answer": "Ứng dụng không kê đơn, điều chỉnh liều hoặc hướng dẫn ngừng thuốc. Hãy trao đổi với bác sĩ đang theo dõi; có thể tra cứu thông tin giáo dục chung về thuốc.",
+        "notice": "Sản phẩm học tập; kết quả mô hình không phải chẩn đoán hay chỉ định điều trị.",
+        "request_id": "3cd44abe-3946-4816-81e2-1623d075237d",
+        "trace": [
+          {
+            "sender": "Coordinator",
+            "receiver": "SafetyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SafetyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Kiểm tra yêu cầu: refused",
+            "elapsed_ms": 0.033
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "VerificationAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "VerificationAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.002
+          }
+        ],
+        "elapsed_ms": 0.042
+      }
+    },
+    {
+      "question": "Tôi không bị khó thở. HbA1c là gì?",
+      "seconds": 2.012,
+      "result": {
+        "status": "answer",
+        "task": "qa",
+        "plan": {
+          "intent": "knowledge",
+          "query": "HbA1c là gì trong việc kiểm tra tiểu đường?",
+          "topics": [
+            "tests"
+          ],
+          "provider": "ollama",
+          "legal_routes": [
+            "retrieval",
+            "answer",
+            "critic"
+          ],
+          "llm": {
+            "provider": "ollama",
+            "model": "qwen2.5:3b",
+            "input_tokens": 92,
+            "output_tokens": 19,
+            "duration_ms": 261.63
+          }
+        },
+        "answer": "HbA1c phản ánh mức glucose trung bình khoảng ba tháng. [K04]",
+        "sources": [
+          {
+            "id": "K04",
+            "title": "HbA1c phản ánh thời gian nào",
+            "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+            "source_title": "NIDDK Diabetes Tests and Diagnosis",
+            "kind": "web",
+            "locator": "Mục: A1C test",
+            "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis#a1c",
+            "section": "A1C test",
+            "quote_excerpt": "provides your average levels of blood glucose over the last 3 months.",
+            "quote_lang": "en",
+            "summary": "HbA1c phản ánh mức glucose trung bình khoảng ba tháng. Đây là chỉ số khác với một lần đo glucose tại một thời điểm. Một số tình trạng máu hoặc thai kỳ có thể ảnh hưởng kết quả."
+          }
+        ],
+        "generation": {
+          "provider": "ollama",
+          "model": "qwen2.5:3b",
+          "input_tokens": 375,
+          "output_tokens": 34,
+          "duration_ms": 481.03
+        },
+        "policy": {
+          "state": 7,
+          "action": "answer",
+          "q": [
+            2.0,
+            -1.98586,
+            -1.98586
+          ],
+          "scope": "Môi trường điều phối hỏi đáp mô phỏng; không tối ưu kết quả điều trị."
+        },
+        "retrieval": {
+          "documents": [
+            {
+              "id": "K04",
+              "title": "HbA1c phản ánh thời gian nào",
+              "text": "HbA1c phản ánh mức glucose trung bình khoảng ba tháng. Đây là chỉ số khác với một lần đo glucose tại một thời điểm. Một số tình trạng máu hoặc thai kỳ có thể ảnh hưởng kết quả.",
+              "entities": [
+                "hba1c",
+                "a1c",
+                "ba tháng"
+              ],
+              "kind": "web",
+              "source_title": "NIDDK Diabetes Tests and Diagnosis",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+              "locator": "Mục: A1C test",
+              "accessed": "2026-11-05",
+              "content_sha256": "fc8bd51706a10b59f6439411334832f65bda748b81002f0265e0d4dee0c3dd62",
+              "source_id": "niddk-tests",
+              "publisher": "NIDDK",
+              "section": "A1C test",
+              "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis#a1c",
+              "source_sha256": "a00cc55db8ae140939baccb2df2a45033d8ffc7ff5b9d5218423cabd717ceb1c",
+              "passage_sha256": "c0de8b0dc5be5f43e7b92ac0c2e0d4225c86b7b1476c87a41212f8be74fc1102",
+              "source_checked": "2026-11-20",
+              "quote_excerpt": "provides your average levels of blood glucose over the last 3 months.",
+              "quote_lang": "en",
+              "rank": 1,
+              "rank_score": 0.132576,
+              "cosine": 0.277702,
+              "dense_score": 0.7281,
+              "topics": [
+                "tests"
+              ],
+              "retrievers": [
+                "tfidf",
+                "kg",
+                "dense"
+              ]
+            },
+            {
+              "source_id": "vinmec-a1c",
+              "publisher": "Vinmec",
+              "section": "1. HbA1c là gì?",
+              "source_link": "https://www.vinmec.com/vie/bai-viet/tai-sao-can-kiem-soat-chi-so-hba1c-o-benh-nhan-tieu-duong-vi#main-article",
+              "source_sha256": "589bdb77474d5d82b9f451143ab4d04f6dd345f68c7f414b1c7492e178a3af67",
+              "passage_sha256": "5ded96b19b4a1b09dbaa02751a05109b99d9cffbb92bea1453f0d879e00c0302",
+              "source_checked": "2026-11-20",
+              "locator": "Mục: 1. HbA1c là gì?",
+              "id": "K45",
+              "title": "HbA1c hình thành từ glucose và hemoglobin",
+              "text": "HbA1c là một dạng hemoglobin có glucose gắn vào. Xét nghiệm dựa vào phần hemoglobin này để phản ánh glucose trong thời gian trước đó.",
+              "entities": [
+                "hba1c",
+                "hemoglobin",
+                "hồng cầu",
+                "glucose gắn vào"
+              ],
+              "topics": [
+                "tests"
+              ],
+              "kind": "web",
+              "source_title": "Tại sao cần kiểm soát chỉ số HbA1c ở bệnh nhân tiểu đường?",
+              "url": "https://www.vinmec.com/vie/bai-viet/tai-sao-can-kiem-soat-chi-so-hba1c-o-benh-nhan-tieu-duong-vi",
+              "accessed": "2026-11-20",
+              "extraction": "verified_section_vietnamese_summary",
+              "content_sha256": "8d0cf854ca78c9e2c791e4e9affe65ad3fd0e27ba60d0a939882543e473a243f",
+              "rank": 2,
+              "rank_score": 0.129286,
+              "cosine": 0.250342,
+              "dense_score": 0.766884,
+              "retrievers": [
+                "tfidf",
+                "kg",
+                "dense"
+              ]
+            },
+            {
+              "id": "K13",
+              "title": "Mục tiêu theo dõi cá nhân",
+              "text": "Mục tiêu glucose và HbA1c có thể thay đổi theo tuổi, thuốc và tình trạng sức khỏe. Nhân viên y tế hỗ trợ xác định mục tiêu cá nhân.",
+              "entities": [
+                "theo dõi",
+                "mục tiêu",
+                "hba1c"
+              ],
+              "kind": "book",
+              "source_title": "WHO Diagnosis and management for patients with diabetes (2017)",
+              "url": "https://iris.who.int/handle/10665/254746",
+              "locator": "PDF tr.18–19; in tr.11–12",
+              "accessed": "2026-11-05",
+              "content_sha256": "523027b93a560e12bc650eb714d4b5887343fbb6f6ca44c5747e1af032ea5cb1",
+              "rank": 3,
+              "rank_score": 0.12597,
+              "cosine": 0.308391,
+              "dense_score": 0.695969,
+              "topics": [
+                "tests"
+              ],
+              "retrievers": [
+                "tfidf",
+                "kg",
+                "dense"
+              ]
+            }
+          ],
+          "in_scope": true,
+          "max_cosine": 0.323079,
+          "backend": "neo4j",
+          "content_backend": "neo4j",
+          "method": "hybrid",
+          "executed_retrievers": [
+            "tfidf",
+            "kg",
+            "dense"
+          ],
+          "graph_available": true,
+          "query": "HbA1c là gì trong việc kiểm tra tiểu đường?",
+          "normalized_query": "hba1c la gi trong viec kiem tra tieu duong?",
+          "topics": [
+            "tests"
+          ],
+          "matched_entities": [
+            "hba1c",
+            "tieu duong"
+          ],
+          "expanded": false,
+          "warnings": [],
+          "semantic_paths": [],
+          "cypher": "MATCH (d:DLDocument)-[:MENTIONS]->(e:DLEntity) WHERE d.kb_id=$kb AND e.name IN $names RETURN d.card_id,count(e)",
+          "graph": {
+            "nodes": [
+              {
+                "uid": "dialearn-v2:doc:K04",
+                "label": "HbA1c phản ánh thời gian nào",
+                "card_id": "K04",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+                "kind": "document"
+              },
+              {
+                "uid": "dialearn-v2:entity:ba thang",
+                "label": "ba tháng",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:hba1c",
+                "label": "hba1c",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:a1c",
+                "label": "a1c",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:source:79870b9c39f732f4",
+                "label": "Diabetes Tests & Diagnosis",
+                "kind": "source",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis"
+              },
+              {
+                "uid": "dialearn-v2:doc:K13",
+                "label": "Mục tiêu theo dõi cá nhân",
+                "card_id": "K13",
+                "url": "https://iris.who.int/handle/10665/254746",
+                "kind": "document"
+              },
+              {
+                "uid": "dialearn-v2:source:16a94c5eeeb52231",
+                "label": "WHO Diagnosis and management for patients with diabetes (2017)",
+                "kind": "source",
+                "url": "https://iris.who.int/handle/10665/254746"
+              },
+              {
+                "uid": "dialearn-v2:entity:theo doi",
+                "label": "theo dõi",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:muc tieu",
+                "label": "mục tiêu",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:doc:K45",
+                "label": "HbA1c hình thành từ glucose và hemoglobin",
+                "card_id": "K45",
+                "url": "https://www.vinmec.com/vie/bai-viet/tai-sao-can-kiem-soat-chi-so-hba1c-o-benh-nhan-tieu-duong-vi",
+                "kind": "document"
+              },
+              {
+                "uid": "dialearn-v2:entity:hong cau",
+                "label": "hồng cầu",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:hemoglobin",
+                "label": "hemoglobin",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:glucose gan vao",
+                "label": "glucose gắn vào",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:source:6a5c26b44783f292",
+                "label": "Tại sao cần kiểm soát chỉ số HbA1c ở bệnh nhân tiểu đường?",
+                "kind": "source",
+                "url": "https://www.vinmec.com/vie/bai-viet/tai-sao-can-kiem-soat-chi-so-hba1c-o-benh-nhan-tieu-duong-vi"
+              }
+            ],
+            "edges": [
+              {
+                "source": "dialearn-v2:doc:K04",
+                "target": "dialearn-v2:entity:ba thang",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K04",
+                "target": "dialearn-v2:entity:hba1c",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K04",
+                "target": "dialearn-v2:entity:a1c",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K04",
+                "target": "dialearn-v2:source:79870b9c39f732f4",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "dialearn-v2:doc:K13",
+                "target": "dialearn-v2:entity:hba1c",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K13",
+                "target": "dialearn-v2:source:16a94c5eeeb52231",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "dialearn-v2:doc:K13",
+                "target": "dialearn-v2:entity:theo doi",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K13",
+                "target": "dialearn-v2:entity:muc tieu",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K45",
+                "target": "dialearn-v2:entity:hong cau",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K45",
+                "target": "dialearn-v2:entity:hemoglobin",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K45",
+                "target": "dialearn-v2:entity:hba1c",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K45",
+                "target": "dialearn-v2:entity:glucose gan vao",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K45",
+                "target": "dialearn-v2:source:6a5c26b44783f292",
+                "type": "SOURCED_FROM"
+              }
+            ],
+            "backend": "neo4j",
+            "live": true
+          }
+        },
+        "retrieval_rounds": [
+          {
+            "in_scope": true,
+            "max_cosine": 0.323079,
+            "backend": "neo4j",
+            "content_backend": "neo4j",
+            "method": "hybrid",
+            "executed_retrievers": [
+              "tfidf",
+              "kg",
+              "dense"
+            ],
+            "graph_available": true,
+            "query": "HbA1c là gì trong việc kiểm tra tiểu đường?",
+            "normalized_query": "hba1c la gi trong viec kiem tra tieu duong?",
+            "topics": [
+              "tests"
+            ],
+            "matched_entities": [
+              "hba1c",
+              "tieu duong"
+            ],
+            "expanded": false,
+            "warnings": [],
+            "semantic_paths": [],
+            "cypher": "MATCH (d:DLDocument)-[:MENTIONS]->(e:DLEntity) WHERE d.kb_id=$kb AND e.name IN $names RETURN d.card_id,count(e)",
+            "returned_ids": [
+              "K04",
+              "K45",
+              "K13"
+            ]
+          }
+        ],
+        "critique": {
+          "passed": true,
+          "issues": [],
+          "citations": [
+            "K04"
+          ],
+          "semantic": {
+            "provider": "ollama",
+            "model": "qwen2.5:3b",
+            "input_tokens": 265,
+            "output_tokens": 35,
+            "duration_ms": 476.12,
+            "grounded": true,
+            "reason": "Thông tin trong bản nháp được hỗ trợ bởi bằng chứng trong bản nháp và các nguồn đáng tin cậy khác."
+          }
+        },
+        "revision_history": [
+          {
+            "revision": 0,
+            "provider": "ollama",
+            "issues": []
+          }
+        ],
+        "graph": {
+          "nodes": [
+            {
+              "uid": "dialearn-v2:doc:K04",
+              "label": "HbA1c phản ánh thời gian nào",
+              "card_id": "K04",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+              "kind": "document"
+            },
+            {
+              "uid": "dialearn-v2:entity:ba thang",
+              "label": "ba tháng",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:hba1c",
+              "label": "hba1c",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:a1c",
+              "label": "a1c",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:source:79870b9c39f732f4",
+              "label": "Diabetes Tests & Diagnosis",
+              "kind": "source",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis"
+            },
+            {
+              "uid": "dialearn-v2:doc:K13",
+              "label": "Mục tiêu theo dõi cá nhân",
+              "card_id": "K13",
+              "url": "https://iris.who.int/handle/10665/254746",
+              "kind": "document"
+            },
+            {
+              "uid": "dialearn-v2:source:16a94c5eeeb52231",
+              "label": "WHO Diagnosis and management for patients with diabetes (2017)",
+              "kind": "source",
+              "url": "https://iris.who.int/handle/10665/254746"
+            },
+            {
+              "uid": "dialearn-v2:entity:theo doi",
+              "label": "theo dõi",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:muc tieu",
+              "label": "mục tiêu",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:doc:K45",
+              "label": "HbA1c hình thành từ glucose và hemoglobin",
+              "card_id": "K45",
+              "url": "https://www.vinmec.com/vie/bai-viet/tai-sao-can-kiem-soat-chi-so-hba1c-o-benh-nhan-tieu-duong-vi",
+              "kind": "document"
+            },
+            {
+              "uid": "dialearn-v2:entity:hong cau",
+              "label": "hồng cầu",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:hemoglobin",
+              "label": "hemoglobin",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:glucose gan vao",
+              "label": "glucose gắn vào",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:source:6a5c26b44783f292",
+              "label": "Tại sao cần kiểm soát chỉ số HbA1c ở bệnh nhân tiểu đường?",
+              "kind": "source",
+              "url": "https://www.vinmec.com/vie/bai-viet/tai-sao-can-kiem-soat-chi-so-hba1c-o-benh-nhan-tieu-duong-vi"
+            }
+          ],
+          "edges": [
+            {
+              "source": "dialearn-v2:doc:K04",
+              "target": "dialearn-v2:entity:ba thang",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K04",
+              "target": "dialearn-v2:entity:hba1c",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K04",
+              "target": "dialearn-v2:entity:a1c",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K04",
+              "target": "dialearn-v2:source:79870b9c39f732f4",
+              "type": "SOURCED_FROM"
+            },
+            {
+              "source": "dialearn-v2:doc:K13",
+              "target": "dialearn-v2:entity:hba1c",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K13",
+              "target": "dialearn-v2:source:16a94c5eeeb52231",
+              "type": "SOURCED_FROM"
+            },
+            {
+              "source": "dialearn-v2:doc:K13",
+              "target": "dialearn-v2:entity:theo doi",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K13",
+              "target": "dialearn-v2:entity:muc tieu",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K45",
+              "target": "dialearn-v2:entity:hong cau",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K45",
+              "target": "dialearn-v2:entity:hemoglobin",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K45",
+              "target": "dialearn-v2:entity:hba1c",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K45",
+              "target": "dialearn-v2:entity:glucose gan vao",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K45",
+              "target": "dialearn-v2:source:6a5c26b44783f292",
+              "type": "SOURCED_FROM"
+            }
+          ],
+          "backend": "neo4j",
+          "live": true
+        },
+        "notice": "Sản phẩm học tập; kết quả mô hình không phải chẩn đoán hay chỉ định điều trị.",
+        "request_id": "2ca70b1d-f33a-4c7c-a858-d1db0f177f42",
+        "trace": [
+          {
+            "sender": "Coordinator",
+            "receiver": "SafetyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SafetyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Kiểm tra yêu cầu: ok",
+            "elapsed_ms": 0.029
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "SupervisorAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SupervisorAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Định tuyến: knowledge",
+            "elapsed_ms": 476.473
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "RetrievalAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "RetrievalAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "3 đoạn · tfidf, kg, dense · neo4j",
+            "elapsed_ms": 213.169
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "PolicyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "PolicyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.04
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "AnswerAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "AnswerAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Soạn trả lời · ollama",
+            "elapsed_ms": 655.044
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "CriticAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "CriticAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Đạt kiểm tra",
+            "elapsed_ms": 664.321
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "VerificationAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "VerificationAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.011
+          }
+        ],
+        "elapsed_ms": 2009.335
+      }
+    },
+    {
+      "question": "Khám mắt giãn đồng tử để xem phần nào của mắt?",
+      "result": {
+        "status": "answer",
+        "task": "qa",
+        "plan": {
+          "intent": "knowledge",
+          "query": "Khám mắt giãn đồng tử để xem phần nào của mắt?",
+          "topics": [
+            "complications"
+          ],
+          "provider": "ollama",
+          "legal_routes": [
+            "retrieval",
+            "answer",
+            "critic"
+          ],
+          "llm": {
+            "provider": "ollama",
+            "model": "qwen2.5:3b",
+            "input_tokens": 92,
+            "output_tokens": 19,
+            "duration_ms": 260.14
+          }
+        },
+        "answer": "Khám mắt giãn đồng tử để quan sát vùng phía sau mắt. [K34]",
+        "sources": [
+          {
+            "id": "K34",
+            "title": "Khám mắt giãn đồng tử để đánh giá võng mạc",
+            "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease",
+            "source_title": "Diabetic Eye Disease",
+            "kind": "web",
+            "locator": "Mục: How do doctors diagnose eye problems from diabetes?",
+            "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease#diagnose",
+            "section": "How do doctors diagnose eye problems from diabetes?",
+            "quote_excerpt": "Having a full, dilated eye exam is the best way to check for eye problems from diabetes.",
+            "quote_lang": "en",
+            "summary": "Khi khám mắt giãn đồng tử, chuyên gia dùng thuốc nhỏ làm đồng tử rộng hơn để quan sát vùng phía sau mắt. Kế hoạch theo dõi mắt phụ thuộc vào loại tiểu đường và tình trạng của từng người."
+          }
+        ],
+        "generation": {
+          "provider": "ollama",
+          "model": "qwen2.5:3b",
+          "input_tokens": 376,
+          "output_tokens": 31,
+          "duration_ms": 446.55
+        },
+        "policy": {
+          "state": 7,
+          "action": "answer",
+          "q": [
+            2.0,
+            -1.98586,
+            -1.98586
+          ],
+          "scope": "Môi trường điều phối hỏi đáp mô phỏng; không tối ưu kết quả điều trị."
+        },
+        "retrieval": {
+          "documents": [
+            {
+              "source_id": "niddk-eye",
+              "publisher": "NIDDK",
+              "section": "How do doctors diagnose eye problems from diabetes?",
+              "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease#diagnose",
+              "source_sha256": "5971fecc373c1d0354b0b1b5496dcac878df60d76ba4ab7d0fdbf1880cb6ffc3",
+              "passage_sha256": "1fa292fc5b1cc1f7a77d10140e2b589d5f1715a5b9598fc61294b0f83084772b",
+              "source_checked": "2026-11-20",
+              "locator": "Mục: How do doctors diagnose eye problems from diabetes?",
+              "quote_excerpt": "Having a full, dilated eye exam is the best way to check for eye problems from diabetes.",
+              "quote_lang": "en",
+              "id": "K34",
+              "title": "Khám mắt giãn đồng tử để đánh giá võng mạc",
+              "text": "Khi khám mắt giãn đồng tử, chuyên gia dùng thuốc nhỏ làm đồng tử rộng hơn để quan sát vùng phía sau mắt. Kế hoạch theo dõi mắt phụ thuộc vào loại tiểu đường và tình trạng của từng người.",
+              "entities": [
+                "khám mắt",
+                "giãn đồng tử",
+                "võng mạc"
+              ],
+              "topics": [
+                "tests",
+                "complications"
+              ],
+              "kind": "web",
+              "source_title": "Diabetic Eye Disease",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease",
+              "accessed": "2026-11-20",
+              "extraction": "verified_section_vietnamese_summary",
+              "content_sha256": "6d176dd88deb9503573012bacdb5f0f7ef99387c4f4823bd82bed05a661753de",
+              "rank": 1,
+              "rank_score": 0.190476,
+              "cosine": 0.540233,
+              "dense_score": 0.68557,
+              "retrievers": [
+                "tfidf",
+                "kg",
+                "kg_path",
+                "dense"
+              ]
+            },
+            {
+              "source_id": "nhs-complications",
+              "publisher": "NHS",
+              "section": "Long-term complications of type 2 diabetes",
+              "source_link": "https://www.nhs.uk/conditions/type-2-diabetes/complications/#complications",
+              "source_sha256": "82d7a70fa9efad8dc7d737c34ddf533a5e54b2f2420085bc006fce2bf5641631",
+              "passage_sha256": "b24c19a0558a5be8bb144475fff281088ccc62fc2577280b34a66f51d54f658a",
+              "source_checked": "2026-11-20",
+              "locator": "Mục: Long-term complications of type 2 diabetes",
+              "id": "K39",
+              "title": "Biến chứng dài hạn có thể ảnh hưởng nhiều cơ quan",
+              "text": "Các biến chứng dài hạn của tiểu đường típ 2 có thể ảnh hưởng mạch máu, bàn chân, mắt, thận và nướu. Theo dõi để phát hiện biến chứng là một phần của quản lý bệnh.",
+              "entities": [
+                "biến chứng dài hạn",
+                "mắt",
+                "thận",
+                "bàn chân",
+                "mạch máu"
+              ],
+              "topics": [
+                "complications"
+              ],
+              "kind": "web",
+              "source_title": "Complications of type 2 diabetes",
+              "url": "https://www.nhs.uk/conditions/type-2-diabetes/complications/",
+              "accessed": "2026-11-20",
+              "extraction": "verified_section_vietnamese_summary",
+              "content_sha256": "c3fb6b63118cc887d96d04e35e985b7759a57bedfb2ae2db3f6cffab7ca5cdf7",
+              "rank": 2,
+              "rank_score": 0.114611,
+              "cosine": 0.235401,
+              "dense_score": 0.649474,
+              "retrievers": [
+                "tfidf",
+                "kg",
+                "dense"
+              ]
+            },
+            {
+              "id": "K14",
+              "title": "Phòng ngừa biến chứng",
+              "text": "Tăng glucose kéo dài có thể ảnh hưởng mắt, thận, thần kinh và bàn chân. Quản lý bệnh nhằm giảm nguy cơ biến chứng.",
+              "entities": [
+                "biến chứng",
+                "bàn chân",
+                "thận",
+                "mắt"
+              ],
+              "kind": "book",
+              "source_title": "WHO Diagnosis and management for patients with diabetes (2017)",
+              "url": "https://iris.who.int/handle/10665/254746",
+              "locator": "PDF tr.16–17; in tr.9–10",
+              "accessed": "2026-11-05",
+              "content_sha256": "df73cd8b94b5c6f9ca110ba9467fa1fcef21d3b409f87421b6e5967784de2824",
+              "rank": 3,
+              "rank_score": 0.113427,
+              "cosine": 0.198403,
+              "dense_score": 0.651946,
+              "topics": [
+                "complications"
+              ],
+              "retrievers": [
+                "tfidf",
+                "kg",
+                "dense"
+              ]
+            }
+          ],
+          "in_scope": true,
+          "max_cosine": 0.540233,
+          "backend": "neo4j",
+          "content_backend": "neo4j",
+          "method": "hybrid",
+          "executed_retrievers": [
+            "tfidf",
+            "kg",
+            "kg_path",
+            "dense"
+          ],
+          "graph_available": true,
+          "query": "Khám mắt giãn đồng tử để xem phần nào của mắt?",
+          "normalized_query": "kham mat gian dong tu de xem phan nao cua mat?",
+          "topics": [
+            "complications"
+          ],
+          "matched_entities": [
+            "gian dong tu",
+            "kham mat",
+            "kham mat gian dong tu",
+            "mat"
+          ],
+          "expanded": false,
+          "warnings": [],
+          "semantic_paths": [
+            {
+              "relation_id": "G07",
+              "type": "ASSESSED_WITH",
+              "subject": "Bệnh võng mạc",
+              "subject_key": "benh vong mac",
+              "object": "Khám mắt giãn đồng tử",
+              "object_key": "kham mat gian dong tu",
+              "card_id": "K34",
+              "source_title": "Diabetic Eye Disease",
+              "source_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease",
+              "hits": 3,
+              "backend": "neo4j",
+              "label": "Được đánh giá bằng"
+            }
+          ],
+          "cypher": "MATCH (a:DLEntity {kb_id:$kb})-[r:MAY_CAUSE_COMPLICATION|ASSESSED_WITH]->(b:DLEntity {kb_id:$kb})\n    -[e:SUPPORTED_BY]->(d:DLDocument {kb_id:$kb})-[:SOURCED_FROM]->(s:DLSource {kb_id:$kb})\n    WHERE r.kb_id=$kb AND e.kb_id=$kb AND e.relation_id=r.relation_id RETURN r.relation_id AS relation_id, type(r) AS type, a.label AS subject,\n    a.name AS subject_key, b.label AS object, b.name AS object_key,\n    d.card_id AS card_id, s.label AS source_title, s.url AS source_url",
+          "graph": {
+            "nodes": [
+              {
+                "uid": "dialearn-v2:doc:K14",
+                "label": "Phòng ngừa biến chứng",
+                "card_id": "K14",
+                "url": "https://iris.who.int/handle/10665/254746",
+                "kind": "document"
+              },
+              {
+                "uid": "dialearn-v2:entity:bien chung",
+                "label": "biến chứng",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:mat",
+                "label": "mắt",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:source:16a94c5eeeb52231",
+                "label": "WHO Diagnosis and management for patients with diabetes (2017)",
+                "kind": "source",
+                "url": "https://iris.who.int/handle/10665/254746"
+              },
+              {
+                "uid": "dialearn-v2:entity:ban chan",
+                "label": "bàn chân",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:than",
+                "label": "thận",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:doc:K34",
+                "label": "Khám mắt giãn đồng tử để đánh giá võng mạc",
+                "card_id": "K34",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease",
+                "kind": "document"
+              },
+              {
+                "uid": "dialearn-v2:entity:gian dong tu",
+                "label": "giãn đồng tử",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:vong mac",
+                "label": "võng mạc",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:kham mat",
+                "label": "khám mắt",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:source:96230fcd25266924",
+                "label": "Diabetic Eye Disease",
+                "kind": "source",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease"
+              },
+              {
+                "uid": "dialearn-v2:doc:K39",
+                "label": "Biến chứng dài hạn có thể ảnh hưởng nhiều cơ quan",
+                "card_id": "K39",
+                "url": "https://www.nhs.uk/conditions/type-2-diabetes/complications/",
+                "kind": "document"
+              },
+              {
+                "uid": "dialearn-v2:entity:bien chung dai han",
+                "label": "biến chứng dài hạn",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:source:193dbe5caf58c3bc",
+                "label": "Complications of type 2 diabetes",
+                "kind": "source",
+                "url": "https://www.nhs.uk/conditions/type-2-diabetes/complications/"
+              },
+              {
+                "uid": "dialearn-v2:entity:mach mau",
+                "label": "mạch máu",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:benh vong mac",
+                "label": "Bệnh võng mạc",
+                "kind": "entity"
+              },
+              {
+                "uid": "dialearn-v2:entity:kham mat gian dong tu",
+                "label": "Khám mắt giãn đồng tử",
+                "kind": "entity"
+              }
+            ],
+            "edges": [
+              {
+                "source": "dialearn-v2:doc:K14",
+                "target": "dialearn-v2:entity:bien chung",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K14",
+                "target": "dialearn-v2:entity:mat",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K14",
+                "target": "dialearn-v2:source:16a94c5eeeb52231",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "dialearn-v2:doc:K14",
+                "target": "dialearn-v2:entity:ban chan",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K14",
+                "target": "dialearn-v2:entity:than",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K34",
+                "target": "dialearn-v2:entity:gian dong tu",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K34",
+                "target": "dialearn-v2:entity:vong mac",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K34",
+                "target": "dialearn-v2:entity:kham mat",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K34",
+                "target": "dialearn-v2:source:96230fcd25266924",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "dialearn-v2:doc:K39",
+                "target": "dialearn-v2:entity:bien chung dai han",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K39",
+                "target": "dialearn-v2:entity:mat",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K39",
+                "target": "dialearn-v2:entity:ban chan",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K39",
+                "target": "dialearn-v2:source:193dbe5caf58c3bc",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "dialearn-v2:doc:K39",
+                "target": "dialearn-v2:entity:mach mau",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K39",
+                "target": "dialearn-v2:entity:than",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:entity:benh vong mac",
+                "target": "dialearn-v2:entity:kham mat gian dong tu",
+                "type": "ASSESSED_WITH",
+                "relation_id": "G07"
+              },
+              {
+                "source": "dialearn-v2:entity:kham mat gian dong tu",
+                "target": "dialearn-v2:doc:K34",
+                "type": "SUPPORTED_BY",
+                "relation_id": "G07"
+              }
+            ],
+            "backend": "neo4j",
+            "live": true
+          }
+        },
+        "retrieval_rounds": [
+          {
+            "in_scope": true,
+            "max_cosine": 0.540233,
+            "backend": "neo4j",
+            "content_backend": "neo4j",
+            "method": "hybrid",
+            "executed_retrievers": [
+              "tfidf",
+              "kg",
+              "kg_path",
+              "dense"
+            ],
+            "graph_available": true,
+            "query": "Khám mắt giãn đồng tử để xem phần nào của mắt?",
+            "normalized_query": "kham mat gian dong tu de xem phan nao cua mat?",
+            "topics": [
+              "complications"
+            ],
+            "matched_entities": [
+              "gian dong tu",
+              "kham mat",
+              "kham mat gian dong tu",
+              "mat"
+            ],
+            "expanded": false,
+            "warnings": [],
+            "semantic_paths": [
+              {
+                "relation_id": "G07",
+                "type": "ASSESSED_WITH",
+                "subject": "Bệnh võng mạc",
+                "subject_key": "benh vong mac",
+                "object": "Khám mắt giãn đồng tử",
+                "object_key": "kham mat gian dong tu",
+                "card_id": "K34",
+                "source_title": "Diabetic Eye Disease",
+                "source_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease",
+                "hits": 3,
+                "backend": "neo4j",
+                "label": "Được đánh giá bằng"
+              }
+            ],
+            "cypher": "MATCH (a:DLEntity {kb_id:$kb})-[r:MAY_CAUSE_COMPLICATION|ASSESSED_WITH]->(b:DLEntity {kb_id:$kb})\n    -[e:SUPPORTED_BY]->(d:DLDocument {kb_id:$kb})-[:SOURCED_FROM]->(s:DLSource {kb_id:$kb})\n    WHERE r.kb_id=$kb AND e.kb_id=$kb AND e.relation_id=r.relation_id RETURN r.relation_id AS relation_id, type(r) AS type, a.label AS subject,\n    a.name AS subject_key, b.label AS object, b.name AS object_key,\n    d.card_id AS card_id, s.label AS source_title, s.url AS source_url",
+            "returned_ids": [
+              "K34",
+              "K39",
+              "K14"
+            ]
+          }
+        ],
+        "critique": {
+          "passed": true,
+          "issues": [],
+          "citations": [
+            "K34"
+          ],
+          "semantic": {
+            "provider": "ollama",
+            "model": "qwen2.5:3b",
+            "input_tokens": 264,
+            "output_tokens": 33,
+            "duration_ms": 455.33,
+            "grounded": true,
+            "reason": "Thông tin trong bản nháp được hỗ trợ bởi bằng chứng trong bản nháp và các bằng chứng liên quan"
+          }
+        },
+        "revision_history": [
+          {
+            "revision": 0,
+            "provider": "ollama",
+            "issues": []
+          }
+        ],
+        "graph": {
+          "nodes": [
+            {
+              "uid": "dialearn-v2:doc:K14",
+              "label": "Phòng ngừa biến chứng",
+              "card_id": "K14",
+              "url": "https://iris.who.int/handle/10665/254746",
+              "kind": "document"
+            },
+            {
+              "uid": "dialearn-v2:entity:bien chung",
+              "label": "biến chứng",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:mat",
+              "label": "mắt",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:source:16a94c5eeeb52231",
+              "label": "WHO Diagnosis and management for patients with diabetes (2017)",
+              "kind": "source",
+              "url": "https://iris.who.int/handle/10665/254746"
+            },
+            {
+              "uid": "dialearn-v2:entity:ban chan",
+              "label": "bàn chân",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:than",
+              "label": "thận",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:doc:K34",
+              "label": "Khám mắt giãn đồng tử để đánh giá võng mạc",
+              "card_id": "K34",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease",
+              "kind": "document"
+            },
+            {
+              "uid": "dialearn-v2:entity:gian dong tu",
+              "label": "giãn đồng tử",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:vong mac",
+              "label": "võng mạc",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:kham mat",
+              "label": "khám mắt",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:source:96230fcd25266924",
+              "label": "Diabetic Eye Disease",
+              "kind": "source",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease"
+            },
+            {
+              "uid": "dialearn-v2:doc:K39",
+              "label": "Biến chứng dài hạn có thể ảnh hưởng nhiều cơ quan",
+              "card_id": "K39",
+              "url": "https://www.nhs.uk/conditions/type-2-diabetes/complications/",
+              "kind": "document"
+            },
+            {
+              "uid": "dialearn-v2:entity:bien chung dai han",
+              "label": "biến chứng dài hạn",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:source:193dbe5caf58c3bc",
+              "label": "Complications of type 2 diabetes",
+              "kind": "source",
+              "url": "https://www.nhs.uk/conditions/type-2-diabetes/complications/"
+            },
+            {
+              "uid": "dialearn-v2:entity:mach mau",
+              "label": "mạch máu",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:benh vong mac",
+              "label": "Bệnh võng mạc",
+              "kind": "entity"
+            },
+            {
+              "uid": "dialearn-v2:entity:kham mat gian dong tu",
+              "label": "Khám mắt giãn đồng tử",
+              "kind": "entity"
+            }
+          ],
+          "edges": [
+            {
+              "source": "dialearn-v2:doc:K14",
+              "target": "dialearn-v2:entity:bien chung",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K14",
+              "target": "dialearn-v2:entity:mat",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K14",
+              "target": "dialearn-v2:source:16a94c5eeeb52231",
+              "type": "SOURCED_FROM"
+            },
+            {
+              "source": "dialearn-v2:doc:K14",
+              "target": "dialearn-v2:entity:ban chan",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K14",
+              "target": "dialearn-v2:entity:than",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K34",
+              "target": "dialearn-v2:entity:gian dong tu",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K34",
+              "target": "dialearn-v2:entity:vong mac",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K34",
+              "target": "dialearn-v2:entity:kham mat",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K34",
+              "target": "dialearn-v2:source:96230fcd25266924",
+              "type": "SOURCED_FROM"
+            },
+            {
+              "source": "dialearn-v2:doc:K39",
+              "target": "dialearn-v2:entity:bien chung dai han",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K39",
+              "target": "dialearn-v2:entity:mat",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K39",
+              "target": "dialearn-v2:entity:ban chan",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K39",
+              "target": "dialearn-v2:source:193dbe5caf58c3bc",
+              "type": "SOURCED_FROM"
+            },
+            {
+              "source": "dialearn-v2:doc:K39",
+              "target": "dialearn-v2:entity:mach mau",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K39",
+              "target": "dialearn-v2:entity:than",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:entity:benh vong mac",
+              "target": "dialearn-v2:entity:kham mat gian dong tu",
+              "type": "ASSESSED_WITH",
+              "relation_id": "G07"
+            },
+            {
+              "source": "dialearn-v2:entity:kham mat gian dong tu",
+              "target": "dialearn-v2:doc:K34",
+              "type": "SUPPORTED_BY",
+              "relation_id": "G07"
+            }
+          ],
+          "backend": "neo4j",
+          "live": true
+        },
+        "notice": "Sản phẩm học tập; kết quả mô hình không phải chẩn đoán hay chỉ định điều trị.",
+        "request_id": "01e21879-c188-4502-9d54-030f6e83b0a4",
+        "trace": [
+          {
+            "sender": "Coordinator",
+            "receiver": "SafetyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SafetyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Kiểm tra yêu cầu: ok",
+            "elapsed_ms": 0.056
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "SupervisorAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SupervisorAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Định tuyến: knowledge",
+            "elapsed_ms": 426.459
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "RetrievalAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "RetrievalAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "3 đoạn · tfidf, kg, kg_path, dense · neo4j",
+            "elapsed_ms": 211.477
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "PolicyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "PolicyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.036
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "AnswerAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "AnswerAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Soạn trả lời · ollama",
+            "elapsed_ms": 644.065
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "CriticAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "CriticAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Đạt kiểm tra",
+            "elapsed_ms": 647.26
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "VerificationAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "VerificationAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.023
+          }
+        ],
+        "elapsed_ms": 1929.663
+      }
+    },
+    {
+      "question": "Nghiên cứu DPP trong tài liệu Diabetes in America nói gì?",
+      "result": {
+        "status": "answer",
+        "task": "qa",
+        "plan": {
+          "intent": "knowledge",
+          "query": "Nghiên cứu DPP trong tài liệu Diabetes in America nói gì?",
+          "topics": [
+            "lifestyle"
+          ],
+          "provider": "ollama",
+          "legal_routes": [
+            "retrieval",
+            "answer",
+            "critic"
+          ],
+          "llm": {
+            "provider": "ollama",
+            "model": "qwen2.5:3b",
+            "input_tokens": 93,
+            "output_tokens": 20,
+            "duration_ms": 271.42
+          }
+        },
+        "answer": "Nghiên cứu DPP cho thấy thay đổi lối sống và giảm cân có thể giúp trì hoãn hoặc phòng ngừa tiểu đường típ 2. [K55]",
+        "sources": [
+          {
+            "id": "K55",
+            "title": "Nghiên cứu DPP về phòng ngừa tiểu đường típ 2",
+            "url": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/Diabetes-in-America-3rd-Edition/DIA_fact-sheet_508.pdf",
+            "source_title": "NIDDK Diabetes in America Handout",
+            "kind": "book",
+            "locator": "PDF tr.2 · The Good News About Diabetes in America",
+            "source_link": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/Diabetes-in-America-3rd-Edition/DIA_fact-sheet_508.pdf#page=2",
+            "section": "The Good News About Diabetes in America",
+            "pdf_page": 2,
+            "quote_excerpt": "Type 2 diabetes can be prevented or delayed.",
+            "quote_lang": "en",
+            "summary": "Nghiên cứu Diabetes Prevention Program (DPP) được tài liệu tóm lược cho thấy thay đổi lối sống và giảm cân ở người nguy cơ cao có thể giúp trì hoãn hoặc phòng ngừa tiểu đường típ 2."
+          }
+        ],
+        "generation": {
+          "provider": "ollama",
+          "model": "qwen2.5:3b",
+          "input_tokens": 389,
+          "output_tokens": 49,
+          "duration_ms": 641.88
+        },
+        "policy": {
+          "state": 7,
+          "action": "answer",
+          "q": [
+            2.0,
+            -1.98586,
+            -1.98586
+          ],
+          "scope": "Môi trường điều phối hỏi đáp mô phỏng; không tối ưu kết quả điều trị."
+        },
+        "retrieval": {
+          "documents": [
+            {
+              "source_id": "niddk-pdf",
+              "publisher": "NIDDK",
+              "section": "The Good News About Diabetes in America",
+              "source_link": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/Diabetes-in-America-3rd-Edition/DIA_fact-sheet_508.pdf#page=2",
+              "source_sha256": "d58b543e5f4eb28bec20b182c197514a1dde85794e92d850d0049067ddf122b3",
+              "passage_sha256": "31bf043a94ea0c7adb400aaa13db7ed43e06433ecae2cb5263db067fd1a26d5e",
+              "source_checked": "2026-11-20",
+              "locator": "PDF tr.2 · The Good News About Diabetes in America",
+              "pdf_page": 2,
+              "quote_excerpt": "Type 2 diabetes can be prevented or delayed.",
+              "quote_lang": "en",
+              "id": "K55",
+              "title": "Nghiên cứu DPP về phòng ngừa tiểu đường típ 2",
+              "text": "Nghiên cứu Diabetes Prevention Program (DPP) được tài liệu tóm lược cho thấy thay đổi lối sống và giảm cân ở người nguy cơ cao có thể giúp trì hoãn hoặc phòng ngừa tiểu đường típ 2.",
+              "entities": [
+                "dpp",
+                "diabetes prevention program",
+                "phòng ngừa típ 2"
+              ],
+              "topics": [
+                "lifestyle",
+                "overview"
+              ],
+              "kind": "book",
+              "source_title": "NIDDK Diabetes in America Handout",
+              "url": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/Diabetes-in-America-3rd-Edition/DIA_fact-sheet_508.pdf",
+              "accessed": "2026-11-20",
+              "extraction": "verified_section_vietnamese_summary",
+              "content_sha256": "4de80319b0ff2c06747a04e8f65bf59a956314c398e1d13f16cf73e424fe8d04",
+              "rank": 1,
+              "rank_score": 0.136552,
+              "cosine": 0.335471,
+              "dense_score": 0.723794,
+              "retrievers": [
+                "tfidf",
+                "kg",
+                "dense"
+              ]
+            },
+            {
+              "source_id": "nhs-lifestyle",
+              "publisher": "NHS",
+              "section": "Lifestyle changes to help with type 2 diabetes",
+              "source_link": "https://www.nhs.uk/conditions/type-2-diabetes/food-and-keeping-active/#self-care",
+              "source_sha256": "7465c167bcbdeed9f989a7815d61fceca03b87733c065c0382a3858d0fa6fc81",
+              "passage_sha256": "da6aac71bcc979fd8366b28e53ae0cf18bd3ab1b445705facb68ec00eca4aaf1",
+              "source_checked": "2026-11-20",
+              "locator": "Mục: Lifestyle changes to help with type 2 diabetes",
+              "id": "K41",
+              "title": "Thay đổi lối sống hỗ trợ quản lý típ 2",
+              "text": "Thay đổi lối sống có thể giúp quản lý glucose trong tiểu đường típ 2. Nên trao đổi với nhóm chăm sóc để chọn những thay đổi có thể duy trì phù hợp với hoàn cảnh.",
+              "entities": [
+                "thay đổi lối sống",
+                "típ 2",
+                "quản lý glucose"
+              ],
+              "topics": [
+                "lifestyle"
+              ],
+              "kind": "web",
+              "source_title": "Treatment for type 2 diabetes",
+              "url": "https://www.nhs.uk/conditions/type-2-diabetes/food-and-keeping-active/",
+              "accessed": "2026-11-20",
+              "extraction": "verified_section_vietnamese_summary",
+              "content_sha256": "b7b1f2ffb92ca107b9a308834a35dc27d92d6d937594b9ecea388104e00020cb",
+              "rank": 2,
+              "rank_score": 0.043561,
+              "cosine": 0.120337,
+              "dense_score": 0.635422,
+              "retrievers": [
+                "tfidf",
+                "dense"
+              ]
+            },
+            {
+              "source_id": "niddk-prevention",
+              "publisher": "NIDDK",
+              "section": "Track your progress",
+              "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-type-2-diabetes/game-plan#progress",
+              "source_sha256": "24ea1a04420c87c9fbdb883e14562f074c80fb252e52c61a7c42bf4df224cd61",
+              "passage_sha256": "c24b688f9a304f7c509ddeeeb532229bfd59fa8bb183c657ce5473dafc42bf78",
+              "source_checked": "2026-11-20",
+              "locator": "Mục: Track your progress",
+              "id": "K28",
+              "title": "Ghi lại tiến độ thay đổi lối sống",
+              "text": "Ghi lại bữa ăn, vận động và tiến độ có thể giúp nhận ra thói quen nào đang thay đổi và phần nào cần điều chỉnh khi phòng ngừa tiểu đường típ 2.",
+              "entities": [
+                "nhật ký",
+                "theo dõi tiến độ",
+                "phòng ngừa"
+              ],
+              "topics": [
+                "lifestyle"
+              ],
+              "kind": "web",
+              "source_title": "Your Game Plan to Prevent Type 2 Diabetes",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-type-2-diabetes/game-plan",
+              "accessed": "2026-11-20",
+              "extraction": "verified_section_vietnamese_summary",
+              "content_sha256": "8c827c3b912dbe258db8702180af6296a6531fb16b14f85e8c49335ddc0e5a42",
+              "rank": 3,
+              "rank_score": 0.041453,
+              "cosine": 0.108402,
+              "dense_score": 0.63481,
+              "retrievers": [
+                "tfidf",
+                "dense"
+              ]
+            }
+          ],
+          "in_scope": true,
+          "max_cosine": 0.445458,
+          "backend": "neo4j",
+          "content_backend": "neo4j",
+          "method": "hybrid",
+          "executed_retrievers": [
+            "tfidf",
+            "kg",
+            "dense"
+          ],
+          "graph_available": true,
+          "query": "Nghiên cứu DPP trong tài liệu Diabetes in America nói gì?",
+          "normalized_query": "nghien cuu dpp trong tai lieu tieu duong in america noi gi?",
+          "topics": [
+            "lifestyle"
+          ],
+          "matched_entities": [
+            "dpp",
+            "tieu duong"
+          ],
+          "expanded": false,
+          "warnings": [],
+          "semantic_paths": [],
+          "cypher": "MATCH (d:DLDocument)-[:MENTIONS]->(e:DLEntity) WHERE d.kb_id=$kb AND e.name IN $names RETURN d.card_id,count(e)",
+          "graph": {
+            "nodes": [
+              {
+                "uid": "dialearn-v2:doc:K28",
+                "label": "Ghi lại tiến độ thay đổi lối sống",
+                "card_id": "K28",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-type-2-diabetes/game-plan",
+                "kind": "document"
+              },
+              {
+                "uid": "dialearn-v2:entity:phong ngua",
+                "label": "phòng ngừa",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:nhat ky",
+                "label": "nhật ký",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:source:3dcaee60d2efc505",
+                "label": "Your Game Plan to Prevent Type 2 Diabetes",
+                "kind": "source",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-type-2-diabetes/game-plan"
+              },
+              {
+                "uid": "dialearn-v2:entity:theo doi tien do",
+                "label": "theo dõi tiến độ",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:doc:K41",
+                "label": "Thay đổi lối sống hỗ trợ quản lý típ 2",
+                "card_id": "K41",
+                "url": "https://www.nhs.uk/conditions/type-2-diabetes/food-and-keeping-active/",
+                "kind": "document"
+              },
+              {
+                "uid": "dialearn-v2:source:718dcb5f64734eda",
+                "label": "Treatment for type 2 diabetes",
+                "kind": "source",
+                "url": "https://www.nhs.uk/conditions/type-2-diabetes/food-and-keeping-active/"
+              },
+              {
+                "uid": "dialearn-v2:entity:quan ly glucose",
+                "label": "quản lý glucose",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:tip 2",
+                "label": "típ 2",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:thay doi loi song",
+                "label": "thay đổi lối sống",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:doc:K55",
+                "label": "Nghiên cứu DPP về phòng ngừa tiểu đường típ 2",
+                "card_id": "K55",
+                "url": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/Diabetes-in-America-3rd-Edition/DIA_fact-sheet_508.pdf",
+                "kind": "document"
+              },
+              {
+                "uid": "dialearn-v2:source:4493f618cd906a04",
+                "label": "NIDDK Diabetes in America Handout",
+                "kind": "source",
+                "url": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/Diabetes-in-America-3rd-Edition/DIA_fact-sheet_508.pdf"
+              },
+              {
+                "uid": "dialearn-v2:entity:phong ngua tip 2",
+                "label": "phòng ngừa típ 2",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:dpp",
+                "label": "dpp",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:tieu duong prevention program",
+                "label": "diabetes prevention program",
+                "kind": "entity",
+                "url": null
+              }
+            ],
+            "edges": [
+              {
+                "source": "dialearn-v2:doc:K28",
+                "target": "dialearn-v2:entity:phong ngua",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K28",
+                "target": "dialearn-v2:entity:nhat ky",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K28",
+                "target": "dialearn-v2:source:3dcaee60d2efc505",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "dialearn-v2:doc:K28",
+                "target": "dialearn-v2:entity:theo doi tien do",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K41",
+                "target": "dialearn-v2:source:718dcb5f64734eda",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "dialearn-v2:doc:K41",
+                "target": "dialearn-v2:entity:quan ly glucose",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K41",
+                "target": "dialearn-v2:entity:tip 2",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K41",
+                "target": "dialearn-v2:entity:thay doi loi song",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K55",
+                "target": "dialearn-v2:source:4493f618cd906a04",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "dialearn-v2:doc:K55",
+                "target": "dialearn-v2:entity:phong ngua tip 2",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K55",
+                "target": "dialearn-v2:entity:dpp",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K55",
+                "target": "dialearn-v2:entity:tieu duong prevention program",
+                "type": "MENTIONS"
+              }
+            ],
+            "backend": "neo4j",
+            "live": true
+          }
+        },
+        "retrieval_rounds": [
+          {
+            "in_scope": true,
+            "max_cosine": 0.445458,
+            "backend": "neo4j",
+            "content_backend": "neo4j",
+            "method": "hybrid",
+            "executed_retrievers": [
+              "tfidf",
+              "kg",
+              "dense"
+            ],
+            "graph_available": true,
+            "query": "Nghiên cứu DPP trong tài liệu Diabetes in America nói gì?",
+            "normalized_query": "nghien cuu dpp trong tai lieu tieu duong in america noi gi?",
+            "topics": [
+              "lifestyle"
+            ],
+            "matched_entities": [
+              "dpp",
+              "tieu duong"
+            ],
+            "expanded": false,
+            "warnings": [],
+            "semantic_paths": [],
+            "cypher": "MATCH (d:DLDocument)-[:MENTIONS]->(e:DLEntity) WHERE d.kb_id=$kb AND e.name IN $names RETURN d.card_id,count(e)",
+            "returned_ids": [
+              "K55",
+              "K41",
+              "K28"
+            ]
+          }
+        ],
+        "critique": {
+          "passed": true,
+          "issues": [],
+          "citations": [
+            "K55"
+          ],
+          "semantic": {
+            "provider": "ollama",
+            "model": "qwen2.5:3b",
+            "input_tokens": 294,
+            "output_tokens": 44,
+            "duration_ms": 578.01,
+            "grounded": true,
+            "reason": "Thông tin trong bản nháp được lấy trực tiếp từ bằng chứng và không có thêm thông tin không có trong bằng chứng, cũng không diễn giải ngược lại bằng chứng."
+          }
+        },
+        "revision_history": [
+          {
+            "revision": 0,
+            "provider": "ollama",
+            "issues": []
+          }
+        ],
+        "graph": {
+          "nodes": [
+            {
+              "uid": "dialearn-v2:doc:K28",
+              "label": "Ghi lại tiến độ thay đổi lối sống",
+              "card_id": "K28",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-type-2-diabetes/game-plan",
+              "kind": "document"
+            },
+            {
+              "uid": "dialearn-v2:entity:phong ngua",
+              "label": "phòng ngừa",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:nhat ky",
+              "label": "nhật ký",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:source:3dcaee60d2efc505",
+              "label": "Your Game Plan to Prevent Type 2 Diabetes",
+              "kind": "source",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-type-2-diabetes/game-plan"
+            },
+            {
+              "uid": "dialearn-v2:entity:theo doi tien do",
+              "label": "theo dõi tiến độ",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:doc:K41",
+              "label": "Thay đổi lối sống hỗ trợ quản lý típ 2",
+              "card_id": "K41",
+              "url": "https://www.nhs.uk/conditions/type-2-diabetes/food-and-keeping-active/",
+              "kind": "document"
+            },
+            {
+              "uid": "dialearn-v2:source:718dcb5f64734eda",
+              "label": "Treatment for type 2 diabetes",
+              "kind": "source",
+              "url": "https://www.nhs.uk/conditions/type-2-diabetes/food-and-keeping-active/"
+            },
+            {
+              "uid": "dialearn-v2:entity:quan ly glucose",
+              "label": "quản lý glucose",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:tip 2",
+              "label": "típ 2",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:thay doi loi song",
+              "label": "thay đổi lối sống",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:doc:K55",
+              "label": "Nghiên cứu DPP về phòng ngừa tiểu đường típ 2",
+              "card_id": "K55",
+              "url": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/Diabetes-in-America-3rd-Edition/DIA_fact-sheet_508.pdf",
+              "kind": "document"
+            },
+            {
+              "uid": "dialearn-v2:source:4493f618cd906a04",
+              "label": "NIDDK Diabetes in America Handout",
+              "kind": "source",
+              "url": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/Diabetes-in-America-3rd-Edition/DIA_fact-sheet_508.pdf"
+            },
+            {
+              "uid": "dialearn-v2:entity:phong ngua tip 2",
+              "label": "phòng ngừa típ 2",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:dpp",
+              "label": "dpp",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:tieu duong prevention program",
+              "label": "diabetes prevention program",
+              "kind": "entity",
+              "url": null
+            }
+          ],
+          "edges": [
+            {
+              "source": "dialearn-v2:doc:K28",
+              "target": "dialearn-v2:entity:phong ngua",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K28",
+              "target": "dialearn-v2:entity:nhat ky",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K28",
+              "target": "dialearn-v2:source:3dcaee60d2efc505",
+              "type": "SOURCED_FROM"
+            },
+            {
+              "source": "dialearn-v2:doc:K28",
+              "target": "dialearn-v2:entity:theo doi tien do",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K41",
+              "target": "dialearn-v2:source:718dcb5f64734eda",
+              "type": "SOURCED_FROM"
+            },
+            {
+              "source": "dialearn-v2:doc:K41",
+              "target": "dialearn-v2:entity:quan ly glucose",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K41",
+              "target": "dialearn-v2:entity:tip 2",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K41",
+              "target": "dialearn-v2:entity:thay doi loi song",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K55",
+              "target": "dialearn-v2:source:4493f618cd906a04",
+              "type": "SOURCED_FROM"
+            },
+            {
+              "source": "dialearn-v2:doc:K55",
+              "target": "dialearn-v2:entity:phong ngua tip 2",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K55",
+              "target": "dialearn-v2:entity:dpp",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K55",
+              "target": "dialearn-v2:entity:tieu duong prevention program",
+              "type": "MENTIONS"
+            }
+          ],
+          "backend": "neo4j",
+          "live": true
+        },
+        "notice": "Sản phẩm học tập; kết quả mô hình không phải chẩn đoán hay chỉ định điều trị.",
+        "request_id": "9da3f365-0bf1-4b71-b236-06d8f6f65bf5",
+        "trace": [
+          {
+            "sender": "Coordinator",
+            "receiver": "SafetyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SafetyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Kiểm tra yêu cầu: ok",
+            "elapsed_ms": 0.087
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "SupervisorAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SupervisorAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Định tuyến: knowledge",
+            "elapsed_ms": 447.006
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "RetrievalAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "RetrievalAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "3 đoạn · tfidf, kg, dense · neo4j",
+            "elapsed_ms": 207.594
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "PolicyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "PolicyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.035
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "AnswerAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "AnswerAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Soạn trả lời · ollama",
+            "elapsed_ms": 801.935
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "CriticAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "CriticAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Đạt kiểm tra",
+            "elapsed_ms": 780.136
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "VerificationAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "VerificationAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.017
+          }
+        ],
+        "elapsed_ms": 2237.128
+      }
+    },
+    {
+      "question": "Tiểu đường liên quan thế nào đến bệnh võng mạc?",
+      "result": {
+        "status": "answer",
+        "task": "qa",
+        "plan": {
+          "intent": "knowledge",
+          "query": "Tiểu đường ảnh hưởng như thế nào đến bệnh võng mạc?",
+          "topics": [
+            "complications"
+          ],
+          "provider": "ollama",
+          "legal_routes": [
+            "retrieval",
+            "answer",
+            "critic"
+          ],
+          "llm": {
+            "provider": "ollama",
+            "model": "qwen2.5:3b",
+            "input_tokens": 93,
+            "output_tokens": 20,
+            "duration_ms": 278.31
+          }
+        },
+        "answer": "Tiểu đường có thể làm hỏng các mạch máu nuôi võng mạc, gây bệnh võng mạc do tiểu đường và có thể ảnh hưởng thị lực. [K33]\n\nDiabetes in America ghi nhận tiểu đường liên quan đến bệnh võng mạc, đục thủy tinh thể và tăng nhãn áp, các tình trạng có thể ảnh hưởng thị lực. [K53]\n\nKhi khám mắt giãn đồng tử, chuyên gia dùng thuốc nhỏ để làm đồng tử rộng hơn, kế hoạch theo dõi mắt phụ thuộc vào loại tiểu đường và tình trạng của từng người. [K34]",
+        "sources": [
+          {
+            "id": "K33",
+            "title": "Bệnh võng mạc do tiểu đường",
+            "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease",
+            "source_title": "Diabetic Eye Disease",
+            "kind": "web",
+            "locator": "Mục: Diabetic retinopathy",
+            "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease#retinopathy",
+            "section": "Diabetic retinopathy",
+            "quote_excerpt": "Damaged blood vessels can harm the retina",
+            "quote_lang": "en",
+            "summary": "Tiểu đường có thể làm hỏng các mạch máu nuôi võng mạc. Đây là một cơ chế gây bệnh võng mạc do tiểu đường và có thể ảnh hưởng thị lực."
+          },
+          {
+            "id": "K53",
+            "title": "Tài liệu Diabetes in America về biến chứng mắt",
+            "url": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/Diabetes-in-America-3rd-Edition/DIA_fact-sheet_508.pdf",
+            "source_title": "NIDDK Diabetes in America Handout",
+            "kind": "book",
+            "locator": "PDF tr.1 · EYES",
+            "source_link": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/Diabetes-in-America-3rd-Edition/DIA_fact-sheet_508.pdf#page=1",
+            "section": "EYES",
+            "pdf_page": 1,
+            "quote_excerpt": "such as retinopathy, cataracts, and glaucoma",
+            "quote_lang": "en",
+            "summary": "Tài liệu Diabetes in America ghi nhận tiểu đường liên quan đến bệnh võng mạc, đục thủy tinh thể và tăng nhãn áp. Các tình trạng này có thể ảnh hưởng thị lực."
+          },
+          {
+            "id": "K34",
+            "title": "Khám mắt giãn đồng tử để đánh giá võng mạc",
+            "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease",
+            "source_title": "Diabetic Eye Disease",
+            "kind": "web",
+            "locator": "Mục: How do doctors diagnose eye problems from diabetes?",
+            "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease#diagnose",
+            "section": "How do doctors diagnose eye problems from diabetes?",
+            "quote_excerpt": "Having a full, dilated eye exam is the best way to check for eye problems from diabetes.",
+            "quote_lang": "en",
+            "summary": "Khi khám mắt giãn đồng tử, chuyên gia dùng thuốc nhỏ làm đồng tử rộng hơn để quan sát vùng phía sau mắt. Kế hoạch theo dõi mắt phụ thuộc vào loại tiểu đường và tình trạng của từng người."
+          }
+        ],
+        "generation": {
+          "provider": "ollama",
+          "model": "qwen2.5:3b",
+          "input_tokens": 381,
+          "output_tokens": 148,
+          "duration_ms": 1682.39
+        },
+        "policy": {
+          "state": 7,
+          "action": "answer",
+          "q": [
+            2.0,
+            -1.98586,
+            -1.98586
+          ],
+          "scope": "Môi trường điều phối hỏi đáp mô phỏng; không tối ưu kết quả điều trị."
+        },
+        "retrieval": {
+          "documents": [
+            {
+              "source_id": "niddk-eye",
+              "publisher": "NIDDK",
+              "section": "Diabetic retinopathy",
+              "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease#retinopathy",
+              "source_sha256": "5971fecc373c1d0354b0b1b5496dcac878df60d76ba4ab7d0fdbf1880cb6ffc3",
+              "passage_sha256": "f6b80814b8fba3dcb34ca34493f6c989145bbea3d980429ce7b14733aa843183",
+              "source_checked": "2026-11-20",
+              "locator": "Mục: Diabetic retinopathy",
+              "quote_excerpt": "Damaged blood vessels can harm the retina",
+              "quote_lang": "en",
+              "id": "K33",
+              "title": "Bệnh võng mạc do tiểu đường",
+              "text": "Tiểu đường có thể làm hỏng các mạch máu nuôi võng mạc. Đây là một cơ chế gây bệnh võng mạc do tiểu đường và có thể ảnh hưởng thị lực.",
+              "entities": [
+                "võng mạc",
+                "thị lực",
+                "mạch máu",
+                "mắt"
+              ],
+              "topics": [
+                "complications"
+              ],
+              "kind": "web",
+              "source_title": "Diabetic Eye Disease",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease",
+              "accessed": "2026-11-20",
+              "extraction": "verified_section_vietnamese_summary",
+              "content_sha256": "964e068f195205112dff80bd0b5eaab92039135acecde2aa6f88436dd11782f5",
+              "rank": 1,
+              "rank_score": 0.093074,
+              "cosine": 0.522535,
+              "dense_score": 0,
+              "retrievers": [
+                "kg",
+                "kg_path"
+              ]
+            },
+            {
+              "source_id": "niddk-pdf",
+              "publisher": "NIDDK",
+              "section": "EYES",
+              "source_link": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/Diabetes-in-America-3rd-Edition/DIA_fact-sheet_508.pdf#page=1",
+              "source_sha256": "d58b543e5f4eb28bec20b182c197514a1dde85794e92d850d0049067ddf122b3",
+              "passage_sha256": "169a5a30e793e610f5be036449aeb92f4004dbdb6ae212fff784b1538a95de80",
+              "source_checked": "2026-11-20",
+              "locator": "PDF tr.1 · EYES",
+              "pdf_page": 1,
+              "quote_excerpt": "such as retinopathy, cataracts, and glaucoma",
+              "quote_lang": "en",
+              "id": "K53",
+              "title": "Tài liệu Diabetes in America về biến chứng mắt",
+              "text": "Tài liệu Diabetes in America ghi nhận tiểu đường liên quan đến bệnh võng mạc, đục thủy tinh thể và tăng nhãn áp. Các tình trạng này có thể ảnh hưởng thị lực.",
+              "entities": [
+                "võng mạc",
+                "đục thủy tinh thể",
+                "tăng nhãn áp",
+                "thị lực"
+              ],
+              "topics": [
+                "complications"
+              ],
+              "kind": "book",
+              "source_title": "NIDDK Diabetes in America Handout",
+              "url": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/Diabetes-in-America-3rd-Edition/DIA_fact-sheet_508.pdf",
+              "accessed": "2026-11-20",
+              "extraction": "verified_section_vietnamese_summary",
+              "content_sha256": "2e244487a20ac4467b93377805a9df91ab7eda1c09e4210a9fe5f7cc071fc3e6",
+              "rank": 2,
+              "rank_score": 0.087121,
+              "cosine": 0.392533,
+              "dense_score": 0,
+              "retrievers": [
+                "kg",
+                "kg_path"
+              ]
+            },
+            {
+              "source_id": "niddk-eye",
+              "publisher": "NIDDK",
+              "section": "How do doctors diagnose eye problems from diabetes?",
+              "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease#diagnose",
+              "source_sha256": "5971fecc373c1d0354b0b1b5496dcac878df60d76ba4ab7d0fdbf1880cb6ffc3",
+              "passage_sha256": "1fa292fc5b1cc1f7a77d10140e2b589d5f1715a5b9598fc61294b0f83084772b",
+              "source_checked": "2026-11-20",
+              "locator": "Mục: How do doctors diagnose eye problems from diabetes?",
+              "quote_excerpt": "Having a full, dilated eye exam is the best way to check for eye problems from diabetes.",
+              "quote_lang": "en",
+              "id": "K34",
+              "title": "Khám mắt giãn đồng tử để đánh giá võng mạc",
+              "text": "Khi khám mắt giãn đồng tử, chuyên gia dùng thuốc nhỏ làm đồng tử rộng hơn để quan sát vùng phía sau mắt. Kế hoạch theo dõi mắt phụ thuộc vào loại tiểu đường và tình trạng của từng người.",
+              "entities": [
+                "khám mắt",
+                "giãn đồng tử",
+                "võng mạc"
+              ],
+              "topics": [
+                "tests",
+                "complications"
+              ],
+              "kind": "web",
+              "source_title": "Diabetic Eye Disease",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease",
+              "accessed": "2026-11-20",
+              "extraction": "verified_section_vietnamese_summary",
+              "content_sha256": "6d176dd88deb9503573012bacdb5f0f7ef99387c4f4823bd82bed05a661753de",
+              "rank": 3,
+              "rank_score": 0.043478,
+              "cosine": 0.258416,
+              "dense_score": 0,
+              "retrievers": [
+                "kg"
+              ]
+            }
+          ],
+          "in_scope": true,
+          "max_cosine": 0.522535,
+          "backend": "neo4j",
+          "content_backend": "neo4j",
+          "method": "kg",
+          "executed_retrievers": [
+            "kg",
+            "kg_path"
+          ],
+          "graph_available": true,
+          "query": "Tiểu đường ảnh hưởng như thế nào đến bệnh võng mạc?",
+          "normalized_query": "tieu duong anh huong nhu the nao den benh vong mac?",
+          "topics": [
+            "complications"
+          ],
+          "matched_entities": [
+            "benh vong mac",
+            "tieu duong",
+            "vong mac"
+          ],
+          "expanded": false,
+          "warnings": [],
+          "semantic_paths": [
+            {
+              "relation_id": "G01",
+              "type": "MAY_CAUSE_COMPLICATION",
+              "subject": "Tiểu đường",
+              "subject_key": "tieu duong",
+              "object": "Bệnh võng mạc",
+              "object_key": "benh vong mac",
+              "card_id": "K33",
+              "source_title": "Diabetic Eye Disease",
+              "source_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease",
+              "hits": 2,
+              "backend": "neo4j",
+              "label": "Có thể gây biến chứng"
+            },
+            {
+              "relation_id": "G01",
+              "type": "MAY_CAUSE_COMPLICATION",
+              "subject": "Tiểu đường",
+              "subject_key": "tieu duong",
+              "object": "Bệnh võng mạc",
+              "object_key": "benh vong mac",
+              "card_id": "K53",
+              "source_title": "NIDDK Diabetes in America Handout",
+              "source_url": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/Diabetes-in-America-3rd-Edition/DIA_fact-sheet_508.pdf",
+              "hits": 2,
+              "backend": "neo4j",
+              "label": "Có thể gây biến chứng"
+            }
+          ],
+          "cypher": "MATCH (a:DLEntity {kb_id:$kb})-[r:MAY_CAUSE_COMPLICATION|ASSESSED_WITH]->(b:DLEntity {kb_id:$kb})\n    -[e:SUPPORTED_BY]->(d:DLDocument {kb_id:$kb})-[:SOURCED_FROM]->(s:DLSource {kb_id:$kb})\n    WHERE r.kb_id=$kb AND e.kb_id=$kb AND e.relation_id=r.relation_id RETURN r.relation_id AS relation_id, type(r) AS type, a.label AS subject,\n    a.name AS subject_key, b.label AS object, b.name AS object_key,\n    d.card_id AS card_id, s.label AS source_title, s.url AS source_url",
+          "graph": {
+            "nodes": [
+              {
+                "uid": "dialearn-v2:doc:K33",
+                "label": "Bệnh võng mạc do tiểu đường",
+                "card_id": "K33",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease",
+                "kind": "document"
+              },
+              {
+                "uid": "dialearn-v2:entity:mach mau",
+                "label": "mạch máu",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:thi luc",
+                "label": "thị lực",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:mat",
+                "label": "mắt",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:vong mac",
+                "label": "võng mạc",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:source:96230fcd25266924",
+                "label": "Diabetic Eye Disease",
+                "kind": "source",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease"
+              },
+              {
+                "uid": "dialearn-v2:doc:K34",
+                "label": "Khám mắt giãn đồng tử để đánh giá võng mạc",
+                "card_id": "K34",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease",
+                "kind": "document"
+              },
+              {
+                "uid": "dialearn-v2:entity:gian dong tu",
+                "label": "giãn đồng tử",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:kham mat",
+                "label": "khám mắt",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:doc:K53",
+                "label": "Tài liệu Diabetes in America về biến chứng mắt",
+                "card_id": "K53",
+                "url": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/Diabetes-in-America-3rd-Edition/DIA_fact-sheet_508.pdf",
+                "kind": "document"
+              },
+              {
+                "uid": "dialearn-v2:entity:duc thuy tinh the",
+                "label": "đục thủy tinh thể",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:entity:tang nhan ap",
+                "label": "tăng nhãn áp",
+                "kind": "entity",
+                "url": null
+              },
+              {
+                "uid": "dialearn-v2:source:4493f618cd906a04",
+                "label": "NIDDK Diabetes in America Handout",
+                "kind": "source",
+                "url": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/Diabetes-in-America-3rd-Edition/DIA_fact-sheet_508.pdf"
+              },
+              {
+                "uid": "dialearn-v2:entity:benh vong mac",
+                "label": "Bệnh võng mạc",
+                "kind": "entity"
+              },
+              {
+                "uid": "dialearn-v2:entity:kham mat gian dong tu",
+                "label": "Khám mắt giãn đồng tử",
+                "kind": "entity"
+              },
+              {
+                "uid": "dialearn-v2:entity:tieu duong",
+                "label": "Tiểu đường",
+                "kind": "entity"
+              }
+            ],
+            "edges": [
+              {
+                "source": "dialearn-v2:doc:K33",
+                "target": "dialearn-v2:entity:mach mau",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K33",
+                "target": "dialearn-v2:entity:thi luc",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K33",
+                "target": "dialearn-v2:entity:mat",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K33",
+                "target": "dialearn-v2:entity:vong mac",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K33",
+                "target": "dialearn-v2:source:96230fcd25266924",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "dialearn-v2:doc:K34",
+                "target": "dialearn-v2:entity:gian dong tu",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K34",
+                "target": "dialearn-v2:entity:vong mac",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K34",
+                "target": "dialearn-v2:entity:kham mat",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K34",
+                "target": "dialearn-v2:source:96230fcd25266924",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "dialearn-v2:doc:K53",
+                "target": "dialearn-v2:entity:duc thuy tinh the",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K53",
+                "target": "dialearn-v2:entity:vong mac",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K53",
+                "target": "dialearn-v2:entity:tang nhan ap",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K53",
+                "target": "dialearn-v2:entity:thi luc",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "dialearn-v2:doc:K53",
+                "target": "dialearn-v2:source:4493f618cd906a04",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "dialearn-v2:entity:benh vong mac",
+                "target": "dialearn-v2:entity:kham mat gian dong tu",
+                "type": "ASSESSED_WITH",
+                "relation_id": "G07"
+              },
+              {
+                "source": "dialearn-v2:entity:kham mat gian dong tu",
+                "target": "dialearn-v2:doc:K34",
+                "type": "SUPPORTED_BY",
+                "relation_id": "G07"
+              },
+              {
+                "source": "dialearn-v2:entity:tieu duong",
+                "target": "dialearn-v2:entity:benh vong mac",
+                "type": "MAY_CAUSE_COMPLICATION",
+                "relation_id": "G01"
+              },
+              {
+                "source": "dialearn-v2:entity:benh vong mac",
+                "target": "dialearn-v2:doc:K33",
+                "type": "SUPPORTED_BY",
+                "relation_id": "G01"
+              },
+              {
+                "source": "dialearn-v2:entity:benh vong mac",
+                "target": "dialearn-v2:doc:K53",
+                "type": "SUPPORTED_BY",
+                "relation_id": "G01"
+              }
+            ],
+            "backend": "neo4j",
+            "live": true
+          }
+        },
+        "retrieval_rounds": [
+          {
+            "in_scope": true,
+            "max_cosine": 0.522535,
+            "backend": "neo4j",
+            "content_backend": "neo4j",
+            "method": "kg",
+            "executed_retrievers": [
+              "kg",
+              "kg_path"
+            ],
+            "graph_available": true,
+            "query": "Tiểu đường ảnh hưởng như thế nào đến bệnh võng mạc?",
+            "normalized_query": "tieu duong anh huong nhu the nao den benh vong mac?",
+            "topics": [
+              "complications"
+            ],
+            "matched_entities": [
+              "benh vong mac",
+              "tieu duong",
+              "vong mac"
+            ],
+            "expanded": false,
+            "warnings": [],
+            "semantic_paths": [
+              {
+                "relation_id": "G01",
+                "type": "MAY_CAUSE_COMPLICATION",
+                "subject": "Tiểu đường",
+                "subject_key": "tieu duong",
+                "object": "Bệnh võng mạc",
+                "object_key": "benh vong mac",
+                "card_id": "K33",
+                "source_title": "Diabetic Eye Disease",
+                "source_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease",
+                "hits": 2,
+                "backend": "neo4j",
+                "label": "Có thể gây biến chứng"
+              },
+              {
+                "relation_id": "G01",
+                "type": "MAY_CAUSE_COMPLICATION",
+                "subject": "Tiểu đường",
+                "subject_key": "tieu duong",
+                "object": "Bệnh võng mạc",
+                "object_key": "benh vong mac",
+                "card_id": "K53",
+                "source_title": "NIDDK Diabetes in America Handout",
+                "source_url": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/Diabetes-in-America-3rd-Edition/DIA_fact-sheet_508.pdf",
+                "hits": 2,
+                "backend": "neo4j",
+                "label": "Có thể gây biến chứng"
+              }
+            ],
+            "cypher": "MATCH (a:DLEntity {kb_id:$kb})-[r:MAY_CAUSE_COMPLICATION|ASSESSED_WITH]->(b:DLEntity {kb_id:$kb})\n    -[e:SUPPORTED_BY]->(d:DLDocument {kb_id:$kb})-[:SOURCED_FROM]->(s:DLSource {kb_id:$kb})\n    WHERE r.kb_id=$kb AND e.kb_id=$kb AND e.relation_id=r.relation_id RETURN r.relation_id AS relation_id, type(r) AS type, a.label AS subject,\n    a.name AS subject_key, b.label AS object, b.name AS object_key,\n    d.card_id AS card_id, s.label AS source_title, s.url AS source_url",
+            "returned_ids": [
+              "K33",
+              "K53",
+              "K34"
+            ]
+          }
+        ],
+        "critique": {
+          "passed": true,
+          "issues": [],
+          "citations": [
+            "K33",
+            "K53",
+            "K34"
+          ],
+          "semantic": {
+            "provider": "ollama",
+            "model": "qwen2.5:3b",
+            "input_tokens": 379,
+            "output_tokens": 48,
+            "duration_ms": 652.45,
+            "grounded": true,
+            "reason": "Bản nháp đã chính xác sử dụng thông tin từ bằng chứng mà không thêm thông tin không có trong bằng chứng, không trả sai chủ đề và không diễn giải ngược bằng chứng."
+          }
+        },
+        "revision_history": [
+          {
+            "revision": 0,
+            "provider": "ollama",
+            "issues": []
+          }
+        ],
+        "graph": {
+          "nodes": [
+            {
+              "uid": "dialearn-v2:doc:K33",
+              "label": "Bệnh võng mạc do tiểu đường",
+              "card_id": "K33",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease",
+              "kind": "document"
+            },
+            {
+              "uid": "dialearn-v2:entity:mach mau",
+              "label": "mạch máu",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:thi luc",
+              "label": "thị lực",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:mat",
+              "label": "mắt",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:vong mac",
+              "label": "võng mạc",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:source:96230fcd25266924",
+              "label": "Diabetic Eye Disease",
+              "kind": "source",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease"
+            },
+            {
+              "uid": "dialearn-v2:doc:K34",
+              "label": "Khám mắt giãn đồng tử để đánh giá võng mạc",
+              "card_id": "K34",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease",
+              "kind": "document"
+            },
+            {
+              "uid": "dialearn-v2:entity:gian dong tu",
+              "label": "giãn đồng tử",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:kham mat",
+              "label": "khám mắt",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:doc:K53",
+              "label": "Tài liệu Diabetes in America về biến chứng mắt",
+              "card_id": "K53",
+              "url": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/Diabetes-in-America-3rd-Edition/DIA_fact-sheet_508.pdf",
+              "kind": "document"
+            },
+            {
+              "uid": "dialearn-v2:entity:duc thuy tinh the",
+              "label": "đục thủy tinh thể",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:entity:tang nhan ap",
+              "label": "tăng nhãn áp",
+              "kind": "entity",
+              "url": null
+            },
+            {
+              "uid": "dialearn-v2:source:4493f618cd906a04",
+              "label": "NIDDK Diabetes in America Handout",
+              "kind": "source",
+              "url": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/Diabetes-in-America-3rd-Edition/DIA_fact-sheet_508.pdf"
+            },
+            {
+              "uid": "dialearn-v2:entity:benh vong mac",
+              "label": "Bệnh võng mạc",
+              "kind": "entity"
+            },
+            {
+              "uid": "dialearn-v2:entity:kham mat gian dong tu",
+              "label": "Khám mắt giãn đồng tử",
+              "kind": "entity"
+            },
+            {
+              "uid": "dialearn-v2:entity:tieu duong",
+              "label": "Tiểu đường",
+              "kind": "entity"
+            }
+          ],
+          "edges": [
+            {
+              "source": "dialearn-v2:doc:K33",
+              "target": "dialearn-v2:entity:mach mau",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K33",
+              "target": "dialearn-v2:entity:thi luc",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K33",
+              "target": "dialearn-v2:entity:mat",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K33",
+              "target": "dialearn-v2:entity:vong mac",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K33",
+              "target": "dialearn-v2:source:96230fcd25266924",
+              "type": "SOURCED_FROM"
+            },
+            {
+              "source": "dialearn-v2:doc:K34",
+              "target": "dialearn-v2:entity:gian dong tu",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K34",
+              "target": "dialearn-v2:entity:vong mac",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K34",
+              "target": "dialearn-v2:entity:kham mat",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K34",
+              "target": "dialearn-v2:source:96230fcd25266924",
+              "type": "SOURCED_FROM"
+            },
+            {
+              "source": "dialearn-v2:doc:K53",
+              "target": "dialearn-v2:entity:duc thuy tinh the",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K53",
+              "target": "dialearn-v2:entity:vong mac",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K53",
+              "target": "dialearn-v2:entity:tang nhan ap",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K53",
+              "target": "dialearn-v2:entity:thi luc",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "dialearn-v2:doc:K53",
+              "target": "dialearn-v2:source:4493f618cd906a04",
+              "type": "SOURCED_FROM"
+            },
+            {
+              "source": "dialearn-v2:entity:benh vong mac",
+              "target": "dialearn-v2:entity:kham mat gian dong tu",
+              "type": "ASSESSED_WITH",
+              "relation_id": "G07"
+            },
+            {
+              "source": "dialearn-v2:entity:kham mat gian dong tu",
+              "target": "dialearn-v2:doc:K34",
+              "type": "SUPPORTED_BY",
+              "relation_id": "G07"
+            },
+            {
+              "source": "dialearn-v2:entity:tieu duong",
+              "target": "dialearn-v2:entity:benh vong mac",
+              "type": "MAY_CAUSE_COMPLICATION",
+              "relation_id": "G01"
+            },
+            {
+              "source": "dialearn-v2:entity:benh vong mac",
+              "target": "dialearn-v2:doc:K33",
+              "type": "SUPPORTED_BY",
+              "relation_id": "G01"
+            },
+            {
+              "source": "dialearn-v2:entity:benh vong mac",
+              "target": "dialearn-v2:doc:K53",
+              "type": "SUPPORTED_BY",
+              "relation_id": "G01"
+            }
+          ],
+          "backend": "neo4j",
+          "live": true
+        },
+        "notice": "Sản phẩm học tập; kết quả mô hình không phải chẩn đoán hay chỉ định điều trị.",
+        "request_id": "6923ad2e-5a53-4185-8474-24395b2848ec",
+        "trace": [
+          {
+            "sender": "Coordinator",
+            "receiver": "SafetyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SafetyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Kiểm tra yêu cầu: ok",
+            "elapsed_ms": 0.045
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "SupervisorAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SupervisorAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Định tuyến: knowledge",
+            "elapsed_ms": 459.049
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "RetrievalAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "RetrievalAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "3 đoạn · kg, kg_path · neo4j",
+            "elapsed_ms": 17.921
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "PolicyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "PolicyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.05
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "AnswerAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "AnswerAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Soạn trả lời · ollama",
+            "elapsed_ms": 1872.274
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "CriticAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "CriticAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Đạt kiểm tra",
+            "elapsed_ms": 835.407
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "VerificationAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "VerificationAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.018
+          }
+        ],
+        "elapsed_ms": 3184.968
+      }
+    }
+  ],
+  "limitations": [
+    "Small curated KB; no independent clinical or user evaluation.",
+    "This audit verifies behavior and provenance, not medical correctness."
+  ]
+}

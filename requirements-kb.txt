@@ -1,0 +1,3 @@
+# Extra dependencies for the optional source import script.
+lxml==6.1.1
+pypdf==6.21.4

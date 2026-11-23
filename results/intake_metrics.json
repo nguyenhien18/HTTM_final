@@ -1,0 +1,2609 @@
+{
+  "seed": 42,
+  "python": "3.13.6",
+  "episodes": 40000,
+  "states": 2048,
+  "actions": 9,
+  "minimum_answers": 2,
+  "question_cost": 0.025,
+  "fields": [
+    "polyuria",
+    "polydipsia",
+    "age",
+    "gender",
+    "weight_loss",
+    "weakness",
+    "polyphagia",
+    "blurred_vision"
+  ],
+  "threshold": 0.7249999999999999,
+  "train_n": 175,
+  "validation_n": 37,
+  "test_n": 38,
+  "checkpoint_epoch": 67,
+  "baseline_confidence_validation_selected": [
+    0.2,
+    0.9
+  ],
+  "reward": "correct +1; false negative -1; false positive -0.25; each question -0.025; gamma=1",
+  "history": [
+    {
+      "episode": 0,
+      "reward": 0.875,
+      "epsilon": 0.6
+    },
+    {
+      "episode": 1000,
+      "reward": 0.9,
+      "epsilon": 0.585
+    },
+    {
+      "episode": 2000,
+      "reward": 0.85,
+      "epsilon": 0.57
+    },
+    {
+      "episode": 3000,
+      "reward": 0.95,
+      "epsilon": 0.555
+    },
+    {
+      "episode": 4000,
+      "reward": 0.825,
+      "epsilon": 0.54
+    },
+    {
+      "episode": 5000,
+      "reward": 0.875,
+      "epsilon": 0.525
+    },
+    {
+      "episode": 6000,
+      "reward": 0.85,
+      "epsilon": 0.51
+    },
+    {
+      "episode": 7000,
+      "reward": 0.925,
+      "epsilon": 0.49499999999999994
+    },
+    {
+      "episode": 8000,
+      "reward": -1.075,
+      "epsilon": 0.48
+    },
+    {
+      "episode": 9000,
+      "reward": 0.875,
+      "epsilon": 0.46499999999999997
+    },
+    {
+      "episode": 10000,
+      "reward": 0.9,
+      "epsilon": 0.44999999999999996
+    },
+    {
+      "episode": 11000,
+      "reward": -1.175,
+      "epsilon": 0.435
+    },
+    {
+      "episode": 12000,
+      "reward": 0.925,
+      "epsilon": 0.42
+    },
+    {
+      "episode": 13000,
+      "reward": 0.8,
+      "epsilon": 0.405
+    },
+    {
+      "episode": 14000,
+      "reward": -0.4,
+      "epsilon": 0.39
+    },
+    {
+      "episode": 15000,
+      "reward": 0.925,
+      "epsilon": 0.375
+    },
+    {
+      "episode": 16000,
+      "reward": 0.825,
+      "epsilon": 0.36
+    },
+    {
+      "episode": 17000,
+      "reward": 0.875,
+      "epsilon": 0.345
+    },
+    {
+      "episode": 18000,
+      "reward": 0.8,
+      "epsilon": 0.33
+    },
+    {
+      "episode": 19000,
+      "reward": 0.95,
+      "epsilon": 0.315
+    },
+    {
+      "episode": 20000,
+      "reward": -1.125,
+      "epsilon": 0.3
+    },
+    {
+      "episode": 21000,
+      "reward": 0.925,
+      "epsilon": 0.285
+    },
+    {
+      "episode": 22000,
+      "reward": 0.8,
+      "epsilon": 0.26999999999999996
+    },
+    {
+      "episode": 23000,
+      "reward": 0.95,
+      "epsilon": 0.255
+    },
+    {
+      "episode": 24000,
+      "reward": 0.825,
+      "epsilon": 0.24
+    },
+    {
+      "episode": 25000,
+      "reward": 0.875,
+      "epsilon": 0.22499999999999998
+    },
+    {
+      "episode": 26000,
+      "reward": 0.9,
+      "epsilon": 0.21
+    },
+    {
+      "episode": 27000,
+      "reward": -1.125,
+      "epsilon": 0.19499999999999998
+    },
+    {
+      "episode": 28000,
+      "reward": 0.95,
+      "epsilon": 0.18000000000000002
+    },
+    {
+      "episode": 29000,
+      "reward": 0.825,
+      "epsilon": 0.165
+    },
+    {
+      "episode": 30000,
+      "reward": 0.95,
+      "epsilon": 0.15
+    },
+    {
+      "episode": 31000,
+      "reward": 0.825,
+      "epsilon": 0.13499999999999998
+    },
+    {
+      "episode": 32000,
+      "reward": 0.825,
+      "epsilon": 0.11999999999999997
+    },
+    {
+      "episode": 33000,
+      "reward": 0.85,
+      "epsilon": 0.10500000000000002
+    },
+    {
+      "episode": 34000,
+      "reward": 0.95,
+      "epsilon": 0.09000000000000001
+    },
+    {
+      "episode": 35000,
+      "reward": 0.95,
+      "epsilon": 0.075
+    },
+    {
+      "episode": 36000,
+      "reward": 0.9,
+      "epsilon": 0.059999999999999984
+    },
+    {
+      "episode": 37000,
+      "reward": 0.875,
+      "epsilon": 0.05
+    },
+    {
+      "episode": 38000,
+      "reward": 0.8,
+      "epsilon": 0.05
+    },
+    {
+      "episode": 39000,
+      "reward": 0.95,
+      "epsilon": 0.05
+    }
+  ],
+  "evaluation": {
+    "rl": {
+      "n": 38,
+      "mean_reward": 0.6894736842105263,
+      "mean_questions": 4.2631578947368425,
+      "balanced_accuracy": 0.8365384615384616,
+      "f1": 0.9056603773584906,
+      "auc": 0.9262820512820513,
+      "cases": [
+        {
+          "row": 70,
+          "questions": 5,
+          "fields": [
+            "polydipsia",
+            "weight_loss",
+            "blurred_vision",
+            "gender",
+            "weakness"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.8838026342035101,
+          "reward": 0.875
+        },
+        {
+          "row": 108,
+          "questions": 2,
+          "fields": [
+            "polydipsia",
+            "polyuria"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 177,
+          "questions": 8,
+          "fields": [
+            "polydipsia",
+            "weight_loss",
+            "weakness",
+            "age",
+            "polyphagia",
+            "polyuria",
+            "blurred_vision",
+            "gender"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.020641621848917845,
+          "reward": 0.8
+        },
+        {
+          "row": 217,
+          "questions": 5,
+          "fields": [
+            "polydipsia",
+            "weight_loss",
+            "blurred_vision",
+            "gender",
+            "weakness"
+          ],
+          "truth": 0,
+          "label": 1,
+          "score": 0.92216217416643,
+          "reward": -0.375
+        },
+        {
+          "row": 186,
+          "questions": 6,
+          "fields": [
+            "polydipsia",
+            "weight_loss",
+            "weakness",
+            "age",
+            "polyuria",
+            "blurred_vision"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.06900951824088238,
+          "reward": 0.85
+        },
+        {
+          "row": 34,
+          "questions": 2,
+          "fields": [
+            "polydipsia",
+            "polyuria"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 246,
+          "questions": 2,
+          "fields": [
+            "polydipsia",
+            "polyuria"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 0,
+          "questions": 4,
+          "fields": [
+            "polydipsia",
+            "polyuria",
+            "blurred_vision",
+            "age"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.8780344557569397,
+          "reward": 0.9
+        },
+        {
+          "row": 128,
+          "questions": 2,
+          "fields": [
+            "polydipsia",
+            "polyuria"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 36,
+          "questions": 7,
+          "fields": [
+            "polydipsia",
+            "weight_loss",
+            "weakness",
+            "blurred_vision",
+            "polyuria",
+            "polyphagia",
+            "age"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9192376218565763,
+          "reward": 0.825
+        },
+        {
+          "row": 223,
+          "questions": 6,
+          "fields": [
+            "polydipsia",
+            "weight_loss",
+            "weakness",
+            "age",
+            "polyuria",
+            "blurred_vision"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.06900951824088238,
+          "reward": 0.85
+        },
+        {
+          "row": 95,
+          "questions": 2,
+          "fields": [
+            "polydipsia",
+            "polyuria"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 140,
+          "questions": 2,
+          "fields": [
+            "polydipsia",
+            "polyuria"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 226,
+          "questions": 4,
+          "fields": [
+            "polydipsia",
+            "polyuria",
+            "blurred_vision",
+            "age"
+          ],
+          "truth": 0,
+          "label": 1,
+          "score": 0.9332132101061283,
+          "reward": -0.35
+        },
+        {
+          "row": 129,
+          "questions": 2,
+          "fields": [
+            "polydipsia",
+            "polyuria"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 32,
+          "questions": 8,
+          "fields": [
+            "polydipsia",
+            "weight_loss",
+            "weakness",
+            "age",
+            "polyphagia",
+            "polyuria",
+            "blurred_vision",
+            "gender"
+          ],
+          "truth": 1,
+          "label": 0,
+          "score": 0.02376809653215907,
+          "reward": -1.2
+        },
+        {
+          "row": 244,
+          "questions": 2,
+          "fields": [
+            "polydipsia",
+            "polyuria"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 4,
+          "questions": 2,
+          "fields": [
+            "polydipsia",
+            "polyuria"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 138,
+          "questions": 2,
+          "fields": [
+            "polydipsia",
+            "polyuria"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 47,
+          "questions": 2,
+          "fields": [
+            "polydipsia",
+            "polyuria"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 71,
+          "questions": 4,
+          "fields": [
+            "polydipsia",
+            "polyuria",
+            "blurred_vision",
+            "age"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9339279235689971,
+          "reward": 0.9
+        },
+        {
+          "row": 229,
+          "questions": 8,
+          "fields": [
+            "polydipsia",
+            "weight_loss",
+            "weakness",
+            "age",
+            "polyuria",
+            "polyphagia",
+            "blurred_vision",
+            "gender"
+          ],
+          "truth": 0,
+          "label": 1,
+          "score": 0.8726801644816019,
+          "reward": -0.45
+        },
+        {
+          "row": 80,
+          "questions": 2,
+          "fields": [
+            "polydipsia",
+            "polyuria"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 3,
+          "questions": 5,
+          "fields": [
+            "polydipsia",
+            "weight_loss",
+            "blurred_vision",
+            "gender",
+            "polyuria"
+          ],
+          "truth": 1,
+          "label": 0,
+          "score": 0.15163915637206696,
+          "reward": -1.125
+        },
+        {
+          "row": 130,
+          "questions": 7,
+          "fields": [
+            "polydipsia",
+            "weight_loss",
+            "weakness",
+            "blurred_vision",
+            "age",
+            "polyphagia",
+            "polyuria"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9822158004107441,
+          "reward": 0.825
+        },
+        {
+          "row": 8,
+          "questions": 2,
+          "fields": [
+            "polydipsia",
+            "polyuria"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 238,
+          "questions": 8,
+          "fields": [
+            "polydipsia",
+            "weight_loss",
+            "weakness",
+            "age",
+            "polyuria",
+            "blurred_vision",
+            "polyphagia",
+            "gender"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.045045284463689404,
+          "reward": 0.8
+        },
+        {
+          "row": 237,
+          "questions": 5,
+          "fields": [
+            "polydipsia",
+            "weight_loss",
+            "blurred_vision",
+            "gender",
+            "polyuria"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.15163915637206696,
+          "reward": 0.875
+        },
+        {
+          "row": 44,
+          "questions": 2,
+          "fields": [
+            "polydipsia",
+            "polyuria"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 103,
+          "questions": 8,
+          "fields": [
+            "polydipsia",
+            "weight_loss",
+            "blurred_vision",
+            "gender",
+            "polyuria",
+            "age",
+            "weakness",
+            "polyphagia"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9966212955791925,
+          "reward": 0.8
+        },
+        {
+          "row": 247,
+          "questions": 2,
+          "fields": [
+            "polydipsia",
+            "polyuria"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 62,
+          "questions": 2,
+          "fields": [
+            "polydipsia",
+            "polyuria"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 41,
+          "questions": 2,
+          "fields": [
+            "polydipsia",
+            "polyuria"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 198,
+          "questions": 6,
+          "fields": [
+            "polydipsia",
+            "weight_loss",
+            "weakness",
+            "age",
+            "polyuria",
+            "blurred_vision"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.07463712780293752,
+          "reward": 0.85
+        },
+        {
+          "row": 168,
+          "questions": 8,
+          "fields": [
+            "polydipsia",
+            "weight_loss",
+            "weakness",
+            "blurred_vision",
+            "age",
+            "polyuria",
+            "polyphagia",
+            "gender"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.04123538600825206,
+          "reward": 0.8
+        },
+        {
+          "row": 240,
+          "questions": 7,
+          "fields": [
+            "polydipsia",
+            "weight_loss",
+            "weakness",
+            "age",
+            "polyphagia",
+            "polyuria",
+            "gender"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.12958024214882122,
+          "reward": 0.825
+        },
+        {
+          "row": 187,
+          "questions": 5,
+          "fields": [
+            "polydipsia",
+            "weight_loss",
+            "blurred_vision",
+            "gender",
+            "polyuria"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.15163915637206696,
+          "reward": 0.875
+        },
+        {
+          "row": 122,
+          "questions": 4,
+          "fields": [
+            "polydipsia",
+            "polyuria",
+            "blurred_vision",
+            "age"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.8949359865891114,
+          "reward": 0.9
+        }
+      ]
+    },
+    "fixed": {
+      "n": 38,
+      "mean_reward": 0.5565789473684212,
+      "mean_questions": 8.0,
+      "balanced_accuracy": 0.8814102564102564,
+      "f1": 0.8979591836734694,
+      "auc": 0.9455128205128205,
+      "cases": [
+        {
+          "row": 70,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 0,
+          "score": 0.26084016483926975,
+          "reward": -1.2
+        },
+        {
+          "row": 108,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9999665486933789,
+          "reward": 0.8
+        },
+        {
+          "row": 177,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.020641621848917845,
+          "reward": 0.8
+        },
+        {
+          "row": 217,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.40415274391389033,
+          "reward": 0.8
+        },
+        {
+          "row": 186,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.019092798485914556,
+          "reward": 0.8
+        },
+        {
+          "row": 34,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9990827624005802,
+          "reward": 0.8
+        },
+        {
+          "row": 246,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9999979302337771,
+          "reward": 0.8
+        },
+        {
+          "row": 0,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.7492135474296492,
+          "reward": 0.8
+        },
+        {
+          "row": 128,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9993129442046221,
+          "reward": 0.8
+        },
+        {
+          "row": 36,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.8073009035855395,
+          "reward": 0.8
+        },
+        {
+          "row": 223,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.019092798485914556,
+          "reward": 0.8
+        },
+        {
+          "row": 95,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9998640703818634,
+          "reward": 0.8
+        },
+        {
+          "row": 140,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9985769264950368,
+          "reward": 0.8
+        },
+        {
+          "row": 226,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.6003659016781044,
+          "reward": 0.8
+        },
+        {
+          "row": 129,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9998105244413213,
+          "reward": 0.8
+        },
+        {
+          "row": 32,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 0,
+          "score": 0.02376809653215907,
+          "reward": -1.2
+        },
+        {
+          "row": 244,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9999975361475676,
+          "reward": 0.8
+        },
+        {
+          "row": 4,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9995081517407924,
+          "reward": 0.8
+        },
+        {
+          "row": 138,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9990811526106084,
+          "reward": 0.8
+        },
+        {
+          "row": 47,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9999939654434175,
+          "reward": 0.8
+        },
+        {
+          "row": 71,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9025938478457042,
+          "reward": 0.8
+        },
+        {
+          "row": 229,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 0,
+          "label": 1,
+          "score": 0.8726801644816019,
+          "reward": -0.45
+        },
+        {
+          "row": 80,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9999792442395292,
+          "reward": 0.8
+        },
+        {
+          "row": 3,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 0,
+          "score": 0.6295725710194497,
+          "reward": -1.2
+        },
+        {
+          "row": 130,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.98400803168943,
+          "reward": 0.8
+        },
+        {
+          "row": 8,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9996346780503917,
+          "reward": 0.8
+        },
+        {
+          "row": 238,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.045045284463689404,
+          "reward": 0.8
+        },
+        {
+          "row": 237,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.6856023930566106,
+          "reward": 0.8
+        },
+        {
+          "row": 44,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9998850330207479,
+          "reward": 0.8
+        },
+        {
+          "row": 103,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9966212955791925,
+          "reward": 0.8
+        },
+        {
+          "row": 247,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.999994019558062,
+          "reward": 0.8
+        },
+        {
+          "row": 62,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9999739969427844,
+          "reward": 0.8
+        },
+        {
+          "row": 41,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9999890064079908,
+          "reward": 0.8
+        },
+        {
+          "row": 198,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.021380748095222044,
+          "reward": 0.8
+        },
+        {
+          "row": 168,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.04123538600825206,
+          "reward": 0.8
+        },
+        {
+          "row": 240,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.13206992164608447,
+          "reward": 0.8
+        },
+        {
+          "row": 187,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.07118437160732087,
+          "reward": 0.8
+        },
+        {
+          "row": 122,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 0,
+          "score": 0.7025729498936939,
+          "reward": -1.2
+        }
+      ]
+    },
+    "confidence": {
+      "n": 38,
+      "mean_reward": 0.6605263157894735,
+      "mean_questions": 3.8421052631578947,
+      "balanced_accuracy": 0.8814102564102564,
+      "f1": 0.8979591836734694,
+      "auc": 0.9471153846153846,
+      "cases": [
+        {
+          "row": 70,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 0,
+          "score": 0.26084016483926975,
+          "reward": -1.2
+        },
+        {
+          "row": 108,
+          "questions": 2,
+          "fields": [
+            "polyuria",
+            "polydipsia"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 177,
+          "questions": 4,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.1282196450698151,
+          "reward": 0.9
+        },
+        {
+          "row": 217,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.40415274391389033,
+          "reward": 0.8
+        },
+        {
+          "row": 186,
+          "questions": 4,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.14110805224319947,
+          "reward": 0.9
+        },
+        {
+          "row": 34,
+          "questions": 2,
+          "fields": [
+            "polyuria",
+            "polydipsia"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 246,
+          "questions": 2,
+          "fields": [
+            "polyuria",
+            "polydipsia"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 0,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.7492135474296492,
+          "reward": 0.8
+        },
+        {
+          "row": 128,
+          "questions": 2,
+          "fields": [
+            "polyuria",
+            "polydipsia"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 36,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.8073009035855395,
+          "reward": 0.8
+        },
+        {
+          "row": 223,
+          "questions": 4,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.14110805224319947,
+          "reward": 0.9
+        },
+        {
+          "row": 95,
+          "questions": 2,
+          "fields": [
+            "polyuria",
+            "polydipsia"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 140,
+          "questions": 2,
+          "fields": [
+            "polyuria",
+            "polydipsia"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 226,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.6003659016781044,
+          "reward": 0.8
+        },
+        {
+          "row": 129,
+          "questions": 2,
+          "fields": [
+            "polyuria",
+            "polydipsia"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 32,
+          "questions": 4,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender"
+          ],
+          "truth": 1,
+          "label": 0,
+          "score": 0.1353355346773058,
+          "reward": -1.1
+        },
+        {
+          "row": 244,
+          "questions": 2,
+          "fields": [
+            "polyuria",
+            "polydipsia"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 4,
+          "questions": 2,
+          "fields": [
+            "polyuria",
+            "polydipsia"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 138,
+          "questions": 2,
+          "fields": [
+            "polyuria",
+            "polydipsia"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 47,
+          "questions": 2,
+          "fields": [
+            "polyuria",
+            "polydipsia"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 71,
+          "questions": 4,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9842326874882397,
+          "reward": 0.9
+        },
+        {
+          "row": 229,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 0,
+          "label": 1,
+          "score": 0.8726801644816019,
+          "reward": -0.45
+        },
+        {
+          "row": 80,
+          "questions": 2,
+          "fields": [
+            "polyuria",
+            "polydipsia"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 3,
+          "questions": 4,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender"
+          ],
+          "truth": 1,
+          "label": 0,
+          "score": 0.14319609123644148,
+          "reward": -1.1
+        },
+        {
+          "row": 130,
+          "questions": 3,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9647898544788649,
+          "reward": 0.925
+        },
+        {
+          "row": 8,
+          "questions": 2,
+          "fields": [
+            "polyuria",
+            "polydipsia"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 238,
+          "questions": 4,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.12458911637525288,
+          "reward": 0.9
+        },
+        {
+          "row": 237,
+          "questions": 4,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.1298436890503414,
+          "reward": 0.9
+        },
+        {
+          "row": 44,
+          "questions": 2,
+          "fields": [
+            "polyuria",
+            "polydipsia"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 103,
+          "questions": 5,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9478770773457551,
+          "reward": 0.875
+        },
+        {
+          "row": 247,
+          "questions": 2,
+          "fields": [
+            "polyuria",
+            "polydipsia"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 62,
+          "questions": 2,
+          "fields": [
+            "polyuria",
+            "polydipsia"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 41,
+          "questions": 2,
+          "fields": [
+            "polyuria",
+            "polydipsia"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977457494339039,
+          "reward": 0.95
+        },
+        {
+          "row": 198,
+          "questions": 4,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.10960470267371172,
+          "reward": 0.9
+        },
+        {
+          "row": 168,
+          "questions": 4,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.1353355346773058,
+          "reward": 0.9
+        },
+        {
+          "row": 240,
+          "questions": 4,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.1803183518639516,
+          "reward": 0.9
+        },
+        {
+          "row": 187,
+          "questions": 4,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.1282196450698151,
+          "reward": 0.9
+        },
+        {
+          "row": 122,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 0,
+          "score": 0.7025729498936939,
+          "reward": -1.2
+        }
+      ]
+    },
+    "random": {
+      "n": 38,
+      "mean_reward": 0.5375,
+      "mean_questions": 5.342105263157895,
+      "balanced_accuracy": 0.8205128205128205,
+      "f1": 0.8571428571428571,
+      "auc": 0.8846153846153846,
+      "cases": [
+        {
+          "row": 70,
+          "questions": 8,
+          "fields": [
+            "polyphagia",
+            "polydipsia",
+            "polyuria",
+            "weakness",
+            "gender",
+            "weight_loss",
+            "age",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 0,
+          "score": 0.26084016483926975,
+          "reward": -1.2
+        },
+        {
+          "row": 108,
+          "questions": 5,
+          "fields": [
+            "weakness",
+            "age",
+            "blurred_vision",
+            "polyphagia",
+            "weight_loss"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9031662939557238,
+          "reward": 0.875
+        },
+        {
+          "row": 177,
+          "questions": 2,
+          "fields": [
+            "weakness",
+            "polydipsia"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.38131870926917044,
+          "reward": 0.95
+        },
+        {
+          "row": 217,
+          "questions": 4,
+          "fields": [
+            "weakness",
+            "polyuria",
+            "gender",
+            "polydipsia"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.5876150811721508,
+          "reward": 0.9
+        },
+        {
+          "row": 186,
+          "questions": 5,
+          "fields": [
+            "weakness",
+            "blurred_vision",
+            "polydipsia",
+            "weight_loss",
+            "polyphagia"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.10184073064788945,
+          "reward": 0.875
+        },
+        {
+          "row": 34,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "weight_loss",
+            "polyphagia",
+            "blurred_vision",
+            "weakness",
+            "age",
+            "gender",
+            "polydipsia"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9990827624005802,
+          "reward": 0.8
+        },
+        {
+          "row": 246,
+          "questions": 4,
+          "fields": [
+            "polydipsia",
+            "age",
+            "gender",
+            "weight_loss"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9977815223542184,
+          "reward": 0.9
+        },
+        {
+          "row": 0,
+          "questions": 5,
+          "fields": [
+            "weight_loss",
+            "polyuria",
+            "weakness",
+            "age",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 0,
+          "score": 0.21975857399250845,
+          "reward": -1.125
+        },
+        {
+          "row": 128,
+          "questions": 3,
+          "fields": [
+            "polyuria",
+            "weight_loss",
+            "weakness"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9849628500099501,
+          "reward": 0.925
+        },
+        {
+          "row": 36,
+          "questions": 7,
+          "fields": [
+            "age",
+            "polydipsia",
+            "gender",
+            "weakness",
+            "polyphagia",
+            "weight_loss",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 0,
+          "score": 0.47763780544531315,
+          "reward": -1.175
+        },
+        {
+          "row": 223,
+          "questions": 3,
+          "fields": [
+            "age",
+            "blurred_vision",
+            "polydipsia"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.26134173887519785,
+          "reward": 0.925
+        },
+        {
+          "row": 95,
+          "questions": 8,
+          "fields": [
+            "polyphagia",
+            "blurred_vision",
+            "weakness",
+            "gender",
+            "weight_loss",
+            "polyuria",
+            "age",
+            "polydipsia"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9998640703818634,
+          "reward": 0.8
+        },
+        {
+          "row": 140,
+          "questions": 6,
+          "fields": [
+            "blurred_vision",
+            "weakness",
+            "gender",
+            "weight_loss",
+            "age",
+            "polydipsia"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9086599818686106,
+          "reward": 0.85
+        },
+        {
+          "row": 226,
+          "questions": 8,
+          "fields": [
+            "polyuria",
+            "gender",
+            "weight_loss",
+            "blurred_vision",
+            "weakness",
+            "age",
+            "polydipsia",
+            "polyphagia"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.6003659016781044,
+          "reward": 0.8
+        },
+        {
+          "row": 129,
+          "questions": 7,
+          "fields": [
+            "polyuria",
+            "weakness",
+            "gender",
+            "age",
+            "polyphagia",
+            "weight_loss",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9963747009162386,
+          "reward": 0.825
+        },
+        {
+          "row": 32,
+          "questions": 4,
+          "fields": [
+            "weakness",
+            "polydipsia",
+            "age",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 0,
+          "score": 0.25720969291023005,
+          "reward": -1.1
+        },
+        {
+          "row": 244,
+          "questions": 7,
+          "fields": [
+            "weight_loss",
+            "gender",
+            "polyphagia",
+            "polyuria",
+            "age",
+            "weakness",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9999248411557421,
+          "reward": 0.825
+        },
+        {
+          "row": 4,
+          "questions": 5,
+          "fields": [
+            "gender",
+            "polyphagia",
+            "weight_loss",
+            "polyuria",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9854998853689018,
+          "reward": 0.875
+        },
+        {
+          "row": 138,
+          "questions": 6,
+          "fields": [
+            "weight_loss",
+            "blurred_vision",
+            "age",
+            "polyphagia",
+            "polyuria",
+            "polydipsia"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9991775488555446,
+          "reward": 0.85
+        },
+        {
+          "row": 47,
+          "questions": 8,
+          "fields": [
+            "polyphagia",
+            "gender",
+            "blurred_vision",
+            "polydipsia",
+            "weakness",
+            "age",
+            "polyuria",
+            "weight_loss"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9999939654434175,
+          "reward": 0.8
+        },
+        {
+          "row": 71,
+          "questions": 3,
+          "fields": [
+            "polydipsia",
+            "blurred_vision",
+            "weight_loss"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9825624030419084,
+          "reward": 0.925
+        },
+        {
+          "row": 229,
+          "questions": 6,
+          "fields": [
+            "age",
+            "polyuria",
+            "gender",
+            "weakness",
+            "blurred_vision",
+            "polyphagia"
+          ],
+          "truth": 0,
+          "label": 1,
+          "score": 0.9719534231684268,
+          "reward": -0.4
+        },
+        {
+          "row": 80,
+          "questions": 6,
+          "fields": [
+            "age",
+            "gender",
+            "weakness",
+            "polyphagia",
+            "weight_loss",
+            "polyuria"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.969132656884246,
+          "reward": 0.85
+        },
+        {
+          "row": 3,
+          "questions": 2,
+          "fields": [
+            "weight_loss",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.8829891635654687,
+          "reward": 0.95
+        },
+        {
+          "row": 130,
+          "questions": 6,
+          "fields": [
+            "blurred_vision",
+            "polyphagia",
+            "weight_loss",
+            "polydipsia",
+            "polyuria",
+            "age"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9874492883647024,
+          "reward": 0.85
+        },
+        {
+          "row": 8,
+          "questions": 4,
+          "fields": [
+            "age",
+            "polyuria",
+            "polydipsia",
+            "weight_loss"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9949647735555492,
+          "reward": 0.9
+        },
+        {
+          "row": 238,
+          "questions": 8,
+          "fields": [
+            "age",
+            "polyuria",
+            "polyphagia",
+            "polydipsia",
+            "weakness",
+            "gender",
+            "weight_loss",
+            "blurred_vision"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.045045284463689404,
+          "reward": 0.8
+        },
+        {
+          "row": 237,
+          "questions": 3,
+          "fields": [
+            "polyuria",
+            "polyphagia",
+            "weakness"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.3765038795476844,
+          "reward": 0.925
+        },
+        {
+          "row": 44,
+          "questions": 6,
+          "fields": [
+            "gender",
+            "weight_loss",
+            "polyphagia",
+            "age",
+            "weakness",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9759799635991668,
+          "reward": 0.85
+        },
+        {
+          "row": 103,
+          "questions": 5,
+          "fields": [
+            "age",
+            "blurred_vision",
+            "polydipsia",
+            "gender",
+            "weight_loss"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.8560447153526367,
+          "reward": 0.875
+        },
+        {
+          "row": 247,
+          "questions": 7,
+          "fields": [
+            "polydipsia",
+            "polyphagia",
+            "weakness",
+            "weight_loss",
+            "polyuria",
+            "blurred_vision",
+            "age"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9997111799314126,
+          "reward": 0.825
+        },
+        {
+          "row": 62,
+          "questions": 2,
+          "fields": [
+            "polyphagia",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.7718446273056931,
+          "reward": 0.95
+        },
+        {
+          "row": 41,
+          "questions": 4,
+          "fields": [
+            "polydipsia",
+            "polyphagia",
+            "weakness",
+            "blurred_vision"
+          ],
+          "truth": 1,
+          "label": 1,
+          "score": 0.9887383971595782,
+          "reward": 0.9
+        },
+        {
+          "row": 198,
+          "questions": 7,
+          "fields": [
+            "gender",
+            "polyuria",
+            "blurred_vision",
+            "weakness",
+            "polydipsia",
+            "weight_loss",
+            "age"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.047761161544519065,
+          "reward": 0.825
+        },
+        {
+          "row": 168,
+          "questions": 5,
+          "fields": [
+            "age",
+            "polyuria",
+            "gender",
+            "polyphagia",
+            "weakness"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.09141567110382005,
+          "reward": 0.875
+        },
+        {
+          "row": 240,
+          "questions": 2,
+          "fields": [
+            "age",
+            "weakness"
+          ],
+          "truth": 0,
+          "label": 1,
+          "score": 0.8954580302864776,
+          "reward": -0.3
+        },
+        {
+          "row": 187,
+          "questions": 6,
+          "fields": [
+            "age",
+            "polyuria",
+            "polyphagia",
+            "weakness",
+            "gender",
+            "blurred_vision"
+          ],
+          "truth": 0,
+          "label": 0,
+          "score": 0.08726684739638314,
+          "reward": 0.85
+        },
+        {
+          "row": 122,
+          "questions": 8,
+          "fields": [
+            "polyphagia",
+            "polyuria",
+            "weight_loss",
+            "age",
+            "gender",
+            "polydipsia",
+            "blurred_vision",
+            "weakness"
+          ],
+          "truth": 1,
+          "label": 0,
+          "score": 0.7025729498936939,
+          "reward": -1.2
+        }
+      ]
+    }
+  },
+  "limitation": "One small public survey, one split. Train labels drive simulated rewards. No clinical outcome, probability calibration or independent population validation. No claim that RL is better in general."
+}

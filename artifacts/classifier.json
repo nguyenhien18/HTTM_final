@@ -1,0 +1,26 @@
+{
+  "fields": [
+    "age",
+    "gender",
+    "polyuria",
+    "polydipsia",
+    "weight_loss",
+    "weakness",
+    "polyphagia",
+    "thrush",
+    "blurred_vision",
+    "itching",
+    "irritability",
+    "delayed_healing",
+    "paresis",
+    "stiffness",
+    "alopecia",
+    "obesity"
+  ],
+  "threshold": 0.1,
+  "target_mean": 0.0,
+  "target_std": 1.0,
+  "seed": 42,
+  "best_epoch": 21,
+  "parameters": 1089
+}

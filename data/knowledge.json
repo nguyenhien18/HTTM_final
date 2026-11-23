@@ -1,0 +1,260 @@
+[
+  {
+    "id": "K01",
+    "title": "Tiểu đường và insulin",
+    "text": "Tiểu đường xảy ra khi glucose trong máu quá cao. Insulin giúp glucose đi vào tế bào; cơ thể thiếu insulin hoặc sử dụng insulin kém làm glucose tích lại trong máu.",
+    "entities": [
+      "tiểu đường",
+      "insulin",
+      "glucose"
+    ],
+    "kind": "web",
+    "source_title": "NIDDK What Is Diabetes",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes",
+    "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+    "accessed": "2026-11-05",
+    "content_sha256": "445c543b24e42de4ffe1463387977af7cd96f897978a4b12471f31770b97bbf8"
+  },
+  {
+    "id": "K02",
+    "title": "Các loại tiểu đường",
+    "text": "Các nhóm thường gặp gồm típ 1, típ 2 và tiểu đường thai kỳ. Các nhóm có nguyên nhân và cách quản lý khác nhau, cần được nhân viên y tế xác định.",
+    "entities": [
+      "típ 1",
+      "típ 2",
+      "thai kỳ"
+    ],
+    "kind": "web",
+    "source_title": "NIDDK What Is Diabetes",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes",
+    "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+    "accessed": "2026-11-05",
+    "content_sha256": "15c0977b9257e70ee55b4ac00e1dc73ee633adf2d6decb24b7a06ba83730c4d7"
+  },
+  {
+    "id": "K03",
+    "title": "Xác định bệnh bằng xét nghiệm",
+    "text": "Bác sĩ sử dụng xét nghiệm máu và thường cần xét nghiệm thứ hai để xác nhận. Thiết bị đo đường huyết tại nhà không tự thay thế quy trình chẩn đoán.",
+    "entities": [
+      "xét nghiệm",
+      "chẩn đoán",
+      "máy đo"
+    ],
+    "kind": "web",
+    "source_title": "NIDDK Diabetes Tests and Diagnosis",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+    "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+    "accessed": "2026-11-05",
+    "content_sha256": "ace86ddf22aba47f103f9b8d1e434c59b6ee60ec7e2ae533a8e9312827b610e4"
+  },
+  {
+    "id": "K04",
+    "title": "HbA1c phản ánh thời gian nào",
+    "text": "HbA1c phản ánh mức glucose trung bình khoảng ba tháng. Đây là chỉ số khác với một lần đo glucose tại một thời điểm. Một số tình trạng máu hoặc thai kỳ có thể ảnh hưởng kết quả.",
+    "entities": [
+      "hba1c",
+      "a1c",
+      "ba tháng"
+    ],
+    "kind": "web",
+    "source_title": "NIDDK Diabetes Tests and Diagnosis",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+    "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+    "accessed": "2026-11-05",
+    "content_sha256": "fc8bd51706a10b59f6439411334832f65bda748b81002f0265e0d4dee0c3dd62"
+  },
+  {
+    "id": "K05",
+    "title": "Glucose lúc đói",
+    "text": "Xét nghiệm glucose huyết tương lúc đói đo glucose tại một thời điểm sau khi nhịn ăn ít nhất tám giờ theo hướng dẫn của cơ sở y tế.",
+    "entities": [
+      "lúc đói",
+      "nhịn ăn",
+      "fpg"
+    ],
+    "kind": "web",
+    "source_title": "NIDDK Diabetes Tests and Diagnosis",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+    "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+    "accessed": "2026-11-05",
+    "content_sha256": "45694befb15b8575d639f0e47399cbbc8cda37da175fd2e2dd9a3d2da97ca059"
+  },
+  {
+    "id": "K06",
+    "title": "Triệu chứng thường gặp",
+    "text": "Những triệu chứng có thể gặp gồm tiểu nhiều, khát nhiều, mệt, nhìn mờ và vết thương lâu lành. Có triệu chứng cần trao đổi với nhân viên y tế để được xét nghiệm phù hợp.",
+    "entities": [
+      "triệu chứng",
+      "tiểu nhiều",
+      "khát nhiều",
+      "nhìn mờ"
+    ],
+    "kind": "web",
+    "source_title": "NIDDK Symptoms and Causes",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/symptoms-causes",
+    "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+    "accessed": "2026-11-05",
+    "content_sha256": "d032bdd1df754083851cfa9c30f04eaf63346f873976e6967fc2b82e2f85df65"
+  },
+  {
+    "id": "K07",
+    "title": "Không có triệu chứng vẫn cần lưu ý",
+    "text": "Tiểu đường típ 2 có thể tiến triển chậm và một số người không nhận ra triệu chứng. Không có biểu hiện rõ không đồng nghĩa chắc chắn không mắc bệnh.",
+    "entities": [
+      "không triệu chứng",
+      "không biểu hiện",
+      "típ 2"
+    ],
+    "kind": "web",
+    "source_title": "NIDDK Symptoms and Causes",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/symptoms-causes",
+    "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+    "accessed": "2026-11-05",
+    "content_sha256": "e17971c54cb05ad71ccec62d491b2a4086a6f4f302640725c50de43f5546bdd1"
+  },
+  {
+    "id": "K08",
+    "title": "Nguyên nhân và yếu tố liên quan",
+    "text": "Tiểu đường típ 2 liên quan tới việc cơ thể sử dụng insulin kém và không tạo đủ insulin. Di truyền cùng các yếu tố lối sống có thể góp phần vào quá trình này.",
+    "entities": [
+      "nguyên nhân",
+      "kháng insulin",
+      "di truyền"
+    ],
+    "kind": "web",
+    "source_title": "NIDDK Symptoms and Causes",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/symptoms-causes",
+    "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+    "accessed": "2026-11-05",
+    "content_sha256": "c05588564c131dda980a01ac17311bb74a564e6b676de179db933cac74c01434"
+  },
+  {
+    "id": "K09",
+    "title": "Ăn uống theo kế hoạch",
+    "text": "Kế hoạch ăn uống phù hợp giúp quản lý glucose. Lựa chọn khẩu phần và thực phẩm nên được trao đổi với nhóm chăm sóc để phù hợp nhu cầu từng người.",
+    "entities": [
+      "ăn uống",
+      "khẩu phần",
+      "dinh dưỡng"
+    ],
+    "kind": "web",
+    "source_title": "NIDDK Healthy Living with Diabetes",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
+    "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+    "accessed": "2026-11-05",
+    "content_sha256": "9ab578cc87c356ccf28f261d2364ac263b258e93fbf2ff752df992ee4bbe100c"
+  },
+  {
+    "id": "K10",
+    "title": "Vận động và sinh hoạt",
+    "text": "Vận động là một phần của lối sống hỗ trợ quản lý tiểu đường. Hoạt động cần phù hợp tình trạng sức khỏe và kế hoạch chăm sóc của từng người.",
+    "entities": [
+      "vận động",
+      "tập luyện",
+      "thể dục"
+    ],
+    "kind": "web",
+    "source_title": "NIDDK Healthy Living with Diabetes",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
+    "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+    "accessed": "2026-11-05",
+    "content_sha256": "d2472cc23973d0f90931d0086f9dc5142d5d58b3c7e5191cd10b8fd4733a51bc"
+  },
+  {
+    "id": "K11",
+    "title": "Ngủ và quản lý sức khỏe",
+    "text": "Giấc ngủ và các thói quen sinh hoạt là thành phần của sống lành mạnh. Nên phối hợp cùng nhóm chăm sóc để xây dựng kế hoạch phù hợp thay vì áp dụng một công thức chung.",
+    "entities": [
+      "ngủ",
+      "giấc ngủ",
+      "sinh hoạt"
+    ],
+    "kind": "web",
+    "source_title": "NIDDK Healthy Living with Diabetes",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
+    "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+    "accessed": "2026-11-05",
+    "content_sha256": "b0da8f973ab6c1ea69f0294d2aea85d5730650e8f0cdcfce6fcd42bec084c109"
+  },
+  {
+    "id": "K12",
+    "title": "Phối hợp các thành phần quản lý",
+    "text": "Quản lý tiểu đường phối hợp ăn uống lành mạnh, vận động và điều trị theo chỉ định. Cần trao đổi với nhân viên y tế về kế hoạch phù hợp.",
+    "entities": [
+      "nhóm chăm sóc",
+      "bác sĩ",
+      "quản lý"
+    ],
+    "kind": "book",
+    "source_title": "WHO Diagnosis and management for patients with diabetes (2017)",
+    "url": "https://iris.who.int/handle/10665/254746",
+    "locator": "PDF tr.20–21; in tr.13–14",
+    "accessed": "2026-11-05",
+    "content_sha256": "66d9975a7a8d3234acb92ee2470f892cb7962d75cea572917fa90ca69a3ddb2e"
+  },
+  {
+    "id": "K13",
+    "title": "Mục tiêu theo dõi cá nhân",
+    "text": "Mục tiêu glucose và HbA1c có thể thay đổi theo tuổi, thuốc và tình trạng sức khỏe. Nhân viên y tế hỗ trợ xác định mục tiêu cá nhân.",
+    "entities": [
+      "theo dõi",
+      "mục tiêu",
+      "hba1c"
+    ],
+    "kind": "book",
+    "source_title": "WHO Diagnosis and management for patients with diabetes (2017)",
+    "url": "https://iris.who.int/handle/10665/254746",
+    "locator": "PDF tr.18–19; in tr.11–12",
+    "accessed": "2026-11-05",
+    "content_sha256": "523027b93a560e12bc650eb714d4b5887343fbb6f6ca44c5747e1af032ea5cb1"
+  },
+  {
+    "id": "K14",
+    "title": "Phòng ngừa biến chứng",
+    "text": "Tăng glucose kéo dài có thể ảnh hưởng mắt, thận, thần kinh và bàn chân. Quản lý bệnh nhằm giảm nguy cơ biến chứng.",
+    "entities": [
+      "biến chứng",
+      "bàn chân",
+      "thận",
+      "mắt"
+    ],
+    "kind": "book",
+    "source_title": "WHO Diagnosis and management for patients with diabetes (2017)",
+    "url": "https://iris.who.int/handle/10665/254746",
+    "locator": "PDF tr.16–17; in tr.9–10",
+    "accessed": "2026-11-05",
+    "content_sha256": "df73cd8b94b5c6f9ca110ba9467fa1fcef21d3b409f87421b6e5967784de2824"
+  },
+  {
+    "id": "K15",
+    "title": "Thuốc trong kế hoạch chăm sóc",
+    "text": "Dùng thuốc theo chỉ định và trao đổi thắc mắc với bác sĩ. Không tự thay đổi điều trị dựa trên thông tin từ ứng dụng học tập.",
+    "entities": [
+      "thuốc",
+      "điều trị",
+      "insulin"
+    ],
+    "kind": "book",
+    "source_title": "WHO Diagnosis and management for patients with diabetes (2017)",
+    "url": "https://iris.who.int/handle/10665/254746",
+    "locator": "PDF tr.28–29; in tr.21–22",
+    "accessed": "2026-11-05",
+    "content_sha256": "30fd3436a7eb5caea1482747da71735d217aa34467ef84c392aac6672653c61b"
+  },
+  {
+    "id": "K16",
+    "title": "Ăn uống đều đặn",
+    "text": "Tài liệu nhấn mạnh bữa ăn cân đối, lượng năng lượng phù hợp và ăn đều đặn. Kế hoạch ăn uống cần được tư vấn theo từng người.",
+    "entities": [
+      "đều đặn",
+      "bữa ăn",
+      "cân đối"
+    ],
+    "kind": "book",
+    "source_title": "WHO Diagnosis and management for patients with diabetes (2017)",
+    "url": "https://iris.who.int/handle/10665/254746",
+    "locator": "PDF tr.22–23; in tr.15–16",
+    "accessed": "2026-11-05",
+    "content_sha256": "d7700d87c8475d50892d75a139038c538f98f441625926ffa72c7efea66c4e3a"
+  }
+]

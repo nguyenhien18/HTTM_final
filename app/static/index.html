@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>DiaLearn | Tìm hiểu bệnh tiểu đường</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Đến nội dung chính</a>
+  <aside class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">DiaLearn <span>Hệ đa tác tử</span></a>
+      <span class="project-label">Project 01 · Bản học tập</span>
+    </div>
+    <nav aria-label="Chức năng">
+      <button type="button" class="active" data-tab="ask" aria-current="page"><span>Hỏi đáp</span></button>
+      <button type="button" data-tab="predict"><span>Dự đoán</span></button>
+      <button type="button" data-tab="comparison"><span>So sánh khảo sát</span></button>
+      <button type="button" data-tab="results"><span>Kết quả thực nghiệm</span></button>
+      <button type="button" data-tab="architecture"><span>Hệ thống</span></button>
+    </nav>
+  </aside>
+  <main id="main-content">
+    <section id="ask" class="tab active" aria-labelledby="ask-title">
+      <div class="page-heading">
+        <h1 id="ask-title">Hỏi đáp về tiểu đường</h1>
+        <p class="lead">Tra cứu kiến thức và xem tài liệu tham khảo cho từng câu trả lời.</p>
+      </div>
+      <div class="work-area">
+        <div class="main-column">
+          <form id="qa-form" class="panel">
+            <label for="question">Câu hỏi của bạn</label>
+            <textarea id="question" maxlength="1000" placeholder="Ví dụ: HbA1c phản ánh bao lâu?" required>HbA1c phản ánh bao lâu?</textarea>
+            <div class="form-bottom">
+              <details class="search-options">
+                <summary>Tùy chọn tìm kiếm</summary>
+                <label for="method">Phương pháp truy xuất</label>
+                <select id="method">
+                  <option value="hybrid">Kết hợp từ khóa và đồ thị</option>
+                  <option value="tfidf">Từ khóa (TF-IDF)</option>
+                  <option value="kg">Đồ thị tri thức</option>
+                  <option value="dense">Ngữ nghĩa (embedding)</option>
+                </select>
+              </details>
+              <button class="primary" type="submit">Tra cứu</button>
+            </div>
+          </form>
+          <div id="qa-output" aria-live="polite"></div>
+        </div>
+        <div class="help-column">
+          <h2>Gợi ý câu hỏi</h2>
+          <div class="suggestion-list">
+            <button type="button" data-question="HbA1c phản ánh bao lâu?">HbA1c phản ánh điều gì?</button>
+            <button type="button" data-question="Glucose lúc đói cần nhịn ăn mấy giờ?">Xét nghiệm glucose lúc đói</button>
+            <button type="button" data-question="Tập luyện thể dục có vai trò gì?">Vận động và sinh hoạt</button>
+          </div>
+          <p class="small">Muốn hỏi tiếp theo ngữ cảnh? Chuyển sang mục <strong>Hội thoại</strong>.</p>
+          <details class="help-details">
+            <summary>Thông tin kho tài liệu</summary>
+            <p>Danh mục web và PDF nằm trong Kho tri thức. Mỗi câu trả lời có trích dẫn khi sử dụng được bằng chứng.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="predict" class="tab" aria-labelledby="predict-title">
+      <div class="page-heading">
+        <h1 id="predict-title">Chạy mô hình dự đoán</h1>
+        <p class="lead">Chọn bài toán, kiểm tra thông tin đầu vào rồi chạy mô hình.</p>
+      </div>
+      <div class="panel">
+        <div class="prediction-toolbar">
+          <div class="field">
+            <label for="task">Bài toán</label>
+            <select id="task">
+              <option value="classifier">Phân loại khảo sát · 16 thông tin</option>
+              <option value="regressor">Dự đoán tiến triển · 10 thông tin</option>
+            </select>
+          </div>
+          <button id="load-example" class="secondary" type="button">Nạp mẫu công khai</button>
+        </div>
+        <p id="task-meaning" class="form-explanation"></p>
+        <form id="prediction-form">
+          <div id="feature-form" class="feature-grid"></div>
+          <div class="form-bottom form-submit-row">
+            <small>Mẫu có sẵn được lấy từ tập kiểm tra công khai.</small>
+            <button class="primary" type="submit">Chạy mô hình</button>
+          </div>
+        </form>
+      </div>
+      <div id="prediction-output" aria-live="polite"></div>
+    </section>
+
+    <section id="comparison" class="tab" aria-labelledby="comparison-title">
+      <div class="page-heading">
+        <h1 id="comparison-title">So sánh khảo sát</h1>
+        <p class="lead">Chạy hai cách hỏi trên cùng một hồ sơ mẫu và cùng mô hình Masked MLP.</p>
+      </div>
+      <form class="panel" id="compare-form">
+        <div class="prediction-toolbar">
+          <div class="field">
+            <label for="compare-sample">Hồ sơ mẫu công khai</label>
+            <select id="compare-sample" disabled required>
+              <option value="">Đang tải mẫu…</option>
+            </select>
+          </div>
+          <button class="primary" type="submit" disabled>Chạy so sánh</button>
+        </div>
+        <p class="small" id="compare-status" role="status"></p>
+      </form>
+      <div id="compare-output" aria-live="polite"></div>
+    </section>
+
+    <section id="results" class="tab" aria-labelledby="results-title">
+      <div class="page-heading">
+        <h1 id="results-title">Kết quả thực nghiệm</h1>
+        <p class="lead">So sánh các mô hình và phương pháp trên dữ liệu kiểm tra giữ riêng.</p>
+      </div>
+      <div id="metrics"></div>
+    </section>
+
+    <section id="architecture" class="tab" aria-labelledby="architecture-title">
+      <div class="page-heading">
+        <h1 id="architecture-title">Cách hệ thống xử lý yêu cầu</h1>
+        <p class="lead">Các tác tử đảm nhận từng bước và ghi lại kết quả xử lý để kiểm tra.</p>
+      </div>
+      <div class="panel architecture">
+        <ol class="system-flow">
+          <li><h2>Kiểm tra yêu cầu</h2><p>Coordinator nhận đầu vào. SafetyAgent kiểm tra câu hỏi trước khi chuyển tới bước tiếp theo.</p></li>
+          <li><h2>Chọn chức năng phù hợp</h2>
+            <div class="branches">
+              <div class="node"><strong>Dự đoán từ dữ liệu</strong><span>DataAgent kiểm tra thông tin, PredictionAgent chạy mô hình MLP.</span></div>
+              <div class="node"><strong>Tra cứu kiến thức</strong><span>RetrievalAgent tìm tài liệu, PolicyAgent chọn trả lời, hỏi rõ hoặc từ chối.</span></div>
+            </div>
+          </li>
+          <li><h2>Trả kết quả và nguồn</h2><p>AnswerAgent ghép nội dung. VerificationAgent đối chiếu nguồn trước khi trả kết quả về giao diện.</p></li>
+        </ol>
+      </div>
+      <details class="panel technical-details">
+        <summary>Thông tin kỹ thuật</summary>
+        <p>Supervisor điều phối Safety, Data, Prediction, Retrieval, Policy, Intake, Answer, Critic và Verification. Có 3 mạng MLP, 2 chính sách Q-learning và công cụ Ollama. Truy xuất lại tối đa 2 vòng, sửa bản nháp tối đa 2 lần; mỗi quyết định đều có vết chạy.</p>
+        <p>Backend: <span id="backend">Đang kết nối…</span>. Xem trace trong từng kết quả để theo dõi các bước đã thực hiện.</p>
+      </details>
+    </section>
+
+    <footer>
+      <span>Nguyễn Văn Hiển · B23DCCN290 · Project 01</span>
+      <span>Thông tin phục vụ học tập, không thay thế tư vấn y tế.</span>
+    </footer>
+  </main>
+  <script src="/static/app.js"></script>
+  <script src="/static/conversation.js"></script>
+  <script src="/static/intake_compare.js"></script>
+  <script src="/static/inspector.js"></script>
+</body>
+</html>

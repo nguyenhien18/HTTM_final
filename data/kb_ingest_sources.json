@@ -1,0 +1,21 @@
+[
+  {"id":"niddk-overview","site":"NIDDK","url":"https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes"},
+  {"id":"niddk-tests","site":"NIDDK","url":"https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis"},
+  {"id":"niddk-symptoms","site":"NIDDK","url":"https://www.niddk.nih.gov/health-information/diabetes/overview/symptoms-causes"},
+  {"id":"niddk-living","site":"NIDDK","url":"https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes"},
+  {"id":"niddk-problems","site":"NIDDK","url":"https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems"},
+  {"id":"niddk-prevention","site":"NIDDK","url":"https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-type-2-diabetes/game-plan"},
+  {"id":"niddk-feet","site":"NIDDK","url":"https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/foot-problems"},
+  {"id":"niddk-kidney","site":"NIDDK","url":"https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-kidney-disease"},
+  {"id":"niddk-eye","site":"NIDDK","url":"https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease"},
+  {"id":"niddk-prediabetes","site":"NIDDK","url":"https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance"},
+  {"id":"nhs-symptoms","site":"NHS","url":"https://www.nhs.uk/conditions/type-2-diabetes/symptoms/"},
+  {"id":"nhs-complications","site":"NHS","url":"https://www.nhs.uk/conditions/type-2-diabetes/complications/"},
+  {"id":"nhs-lifestyle","site":"NHS","url":"https://www.nhs.uk/conditions/type-2-diabetes/food-and-keeping-active/"},
+  {"id":"nhs-overview","site":"NHS","url":"https://www.nhs.uk/conditions/diabetes/"},
+  {"id":"vinmec-a1c","site":"Vinmec","url":"https://www.vinmec.com/vie/bai-viet/tai-sao-can-kiem-soat-chi-so-hba1c-o-benh-nhan-tieu-duong-vi"},
+  {"id":"vinmec-neuropathy","site":"Vinmec","url":"https://www.vinmec.com/vie/bai-viet/canh-giac-bien-chung-kinh-o-benh-nhan-dai-thao-duong-vi"},
+  {"id":"vinmec-prediabetes","site":"Vinmec","url":"https://www.vinmec.com/vie/bai-viet/dau-hieu-va-tieu-chuan-chan-doan-tien-tieu-duong-vi"},
+  {"id":"vinmec-checkups","site":"Vinmec","url":"https://www.vinmec.com/vie/bai-viet/nhung-cau-nguoi-benh-tieu-duong-nen-hoi-bac-si-khi-di-kham-vi"},
+  {"id":"niddk-pdf","site":"NIDDK","title":"NIDDK Diabetes in America Handout","url":"https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/Diabetes-in-America-3rd-Edition/DIA_fact-sheet_508.pdf","kind":"book"}
+]

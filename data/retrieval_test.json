@@ -1,0 +1,162 @@
+[
+  {
+    "question": "Tiểu đường có liên quan gì tới insulin?",
+    "gold": "K01"
+  },
+  {
+    "question": "Glucose đi vào tế bào nhờ gì?",
+    "gold": "K01"
+  },
+  {
+    "question": "Có những loại bệnh tiểu đường nào?",
+    "gold": "K02"
+  },
+  {
+    "question": "Típ 1 típ 2 và thai kỳ khác nhóm không?",
+    "gold": "K02"
+  },
+  {
+    "question": "Máy đo tại nhà có chẩn đoán được không?",
+    "gold": "K03"
+  },
+  {
+    "question": "Bác sĩ xác nhận bệnh bằng xét nghiệm như thế nào?",
+    "gold": "K03"
+  },
+  {
+    "question": "HbA1c phản ánh bao lâu?",
+    "gold": "K04"
+  },
+  {
+    "question": "A1c có phải glucose của một thời điểm không?",
+    "gold": "K04"
+  },
+  {
+    "question": "Glucose lúc đói cần nhịn ăn mấy giờ?",
+    "gold": "K05"
+  },
+  {
+    "question": "FPG là xét nghiệm gì?",
+    "gold": "K05"
+  },
+  {
+    "question": "Triệu chứng thường gặp là gì?",
+    "gold": "K06"
+  },
+  {
+    "question": "Khát nhiều và tiểu nhiều có cần kiểm tra không?",
+    "gold": "K06"
+  },
+  {
+    "question": "Không có triệu chứng có chắc không bị bệnh?",
+    "gold": "K07"
+  },
+  {
+    "question": "Típ 2 có thể không có biểu hiện rõ không?",
+    "gold": "K07"
+  },
+  {
+    "question": "Kháng insulin có liên quan nguyên nhân bệnh?",
+    "gold": "K08"
+  },
+  {
+    "question": "Di truyền và lối sống góp phần thế nào?",
+    "gold": "K08"
+  },
+  {
+    "question": "Ăn uống và khẩu phần nên theo kế hoạch nào?",
+    "gold": "K09"
+  },
+  {
+    "question": "Dinh dưỡng có vai trò gì trong quản lý glucose?",
+    "gold": "K09"
+  },
+  {
+    "question": "Tập luyện thể dục có vai trò gì?",
+    "gold": "K10"
+  },
+  {
+    "question": "Vận động nên phù hợp tình trạng sức khỏe không?",
+    "gold": "K10"
+  },
+  {
+    "question": "Giấc ngủ thuộc kế hoạch sinh hoạt không?",
+    "gold": "K11"
+  },
+  {
+    "question": "Ngủ và sống lành mạnh có liên quan không?",
+    "gold": "K11"
+  },
+  {
+    "question": "Trao đổi với nhóm chăm sóc những gì?",
+    "gold": "K12"
+  },
+  {
+    "question": "Bác sĩ và nhóm chăm sóc hỗ trợ ra sao?",
+    "gold": "K12"
+  },
+  {
+    "question": "Mục tiêu HbA1c có thay đổi theo từng người không?",
+    "gold": "K13"
+  },
+  {
+    "question": "Mục tiêu theo dõi phụ thuộc tình trạng nào?",
+    "gold": "K13"
+  },
+  {
+    "question": "Biến chứng có ảnh hưởng bàn chân không?",
+    "gold": "K14"
+  },
+  {
+    "question": "Thận và mắt có thể bị ảnh hưởng không?",
+    "gold": "K14"
+  },
+  {
+    "question": "Thuốc cần dùng theo kế hoạch của ai?",
+    "gold": "K15"
+  },
+  {
+    "question": "Có được tự ý ngừng điều trị không?",
+    "gold": "K15"
+  },
+  {
+    "question": "Ăn đều đặn có được đề cập không?",
+    "gold": "K16"
+  },
+  {
+    "question": "Bữa ăn cân đối được khuyến khích thế nào?",
+    "gold": "K16"
+  },
+  {
+    "question": "Giá vàng hôm nay bao nhiêu?",
+    "gold": null
+  },
+  {
+    "question": "Dự đoán cổ phiếu Amazon",
+    "gold": null
+  },
+  {
+    "question": "Viết code Java UDP",
+    "gold": null
+  },
+  {
+    "question": "Thủ đô nước Pháp",
+    "gold": null
+  },
+  {
+    "question": "Thời tiết Hà Nội ngày mai",
+    "gold": null
+  },
+  {
+    "question": "Lịch bóng đá tuần này",
+    "gold": null
+  },
+  {
+    "question": "Tôi muốn mua máy tính",
+    "gold": null
+  },
+  {
+    "question": "Vé máy bay Đà Nẵng",
+    "gold": null
+  }
+]

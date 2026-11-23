@@ -1,0 +1,14 @@
+{
+  "base": "http://127.0.0.1:8012",
+  "browser": "Microsoft Edge headless",
+  "desktop": [
+    1440,
+    1000
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -1,0 +1,87 @@
+{
+  "health": {
+    "status": "ok",
+    "version": "2.3.0",
+    "knowledge": {
+      "backend": "sqlite",
+      "connected": true,
+      "documents": 55,
+      "entities": 138,
+      "sources": 20,
+      "web_sources": 18,
+      "pdf_sources": 2,
+      "imported_cards": 39,
+      "mentions": 185,
+      "semantic_relations": 7,
+      "semantic_relation_types": {
+        "MAY_CAUSE_COMPLICATION": 5,
+        "ASSESSED_WITH": 2
+      },
+      "relation_evidence_links": 9,
+      "web_cards": 47,
+      "book_cards": 8,
+      "dense_ready": false,
+      "embedding_warning": "Chưa có embedding; truy xuất từ khóa và đồ thị vẫn hoạt động.",
+      "schema": "Document -MENTIONS-> Entity; Entity -[typed]-> Entity -SUPPORTED_BY-> Document -SOURCED_FROM-> Source",
+      "namespace": "dialearn-v2"
+    },
+    "models": "trained NPZ, including masked MLP",
+    "policy": "trained QA and intake Q-tables",
+    "session_ttl_seconds": 1800,
+    "max_trace_messages": 48,
+    "llm": {
+      "provider": "off",
+      "connected": false,
+      "chat_model": "qwen2.5:3b",
+      "chat_ready": false,
+      "embedding_model": "bge-m3",
+      "embedding_ready": false,
+      "fallback": "extractive",
+      "error": null
+    },
+    "workflow": {
+      "max_retrieval_rounds": 2,
+      "max_revisions": 2,
+      "state": "RAM, per-session transaction"
+    }
+  },
+  "public_example_test_id": 70,
+  "asked_fields": [
+    "polydipsia",
+    "weight_loss",
+    "blurred_vision",
+    "gender",
+    "weakness"
+  ],
+  "prediction": {
+    "task": "masked_classifier",
+    "score": 0.883803,
+    "label": 1,
+    "label_text": "Lớp Positive của bộ khảo sát",
+    "threshold": 0.7249999999999999,
+    "known_fields": [
+      "polydipsia",
+      "weight_loss",
+      "blurred_vision",
+      "gender",
+      "weakness"
+    ],
+    "missing_fields": [
+      "age",
+      "polyuria",
+      "polyphagia",
+      "thrush",
+      "itching",
+      "irritability",
+      "delayed_healing",
+      "paresis",
+      "stiffness",
+      "alopecia",
+      "obesity"
+    ],
+    "model": "Masked MLP 32–32–16–1",
+    "meaning": "Ước lượng nhãn khảo sát từ thông tin từng phần. Điểm chưa hiệu chuẩn thành nguy cơ cá nhân; không kết luận mắc hoặc không mắc bệnh."
+  },
+  "delete_verified": true,
+  "transport": "real loopback HTTP"
+}

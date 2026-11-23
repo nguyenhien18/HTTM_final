@@ -1,0 +1,27 @@
+{
+  "fields": [
+    "age",
+    "gender",
+    "polyuria",
+    "polydipsia",
+    "weight_loss",
+    "weakness",
+    "polyphagia",
+    "thrush",
+    "blurred_vision",
+    "itching",
+    "irritability",
+    "delayed_healing",
+    "paresis",
+    "stiffness",
+    "alopecia",
+    "obesity"
+  ],
+  "threshold": 0.7249999999999999,
+  "seed": 42,
+  "best_epoch": 67,
+  "input": "16 standardized values multiplied by mask + 16 mask flags",
+  "scaler_fit": "train only",
+  "split_file": "results/classifier_split.json",
+  "known_feature_validation": "24 masks per validation row, fixed seed 71"
+}

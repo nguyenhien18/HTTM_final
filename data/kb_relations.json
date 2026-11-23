@@ -1,0 +1,9 @@
+[
+  {"id":"G01","subject":"Tiểu đường","type":"MAY_CAUSE_COMPLICATION","object":"Bệnh võng mạc","keywords":["võng mạc","bệnh mắt do tiểu đường"],"evidence":["K33","K53"]},
+  {"id":"G02","subject":"Tiểu đường","type":"MAY_CAUSE_COMPLICATION","object":"Bệnh thận do tiểu đường","keywords":["bệnh thận","tổn thương thận","chức năng lọc"],"evidence":["K31"]},
+  {"id":"G03","subject":"Tiểu đường","type":"MAY_CAUSE_COMPLICATION","object":"Bệnh thần kinh ngoại biên","keywords":["thần kinh ngoại biên","tê chân","châm chích"],"evidence":["K47"]},
+  {"id":"G04","subject":"Tiểu đường","type":"MAY_CAUSE_COMPLICATION","object":"Loét bàn chân","keywords":["loét bàn chân","loét chân","loét ở bàn chân"],"evidence":["K54","K29"]},
+  {"id":"G05","subject":"Tiểu đường","type":"MAY_CAUSE_COMPLICATION","object":"Bệnh tim mạch","keywords":["bệnh tim","tim mạch","đột quỵ"],"evidence":["K25"]},
+  {"id":"G06","subject":"Bệnh thận do tiểu đường","type":"ASSESSED_WITH","object":"Xét nghiệm albumin niệu","keywords":["albumin niệu","microalbumin niệu","xét nghiệm thận","xét nghiệm chức năng thận"],"evidence":["K32"]},
+  {"id":"G07","subject":"Bệnh võng mạc","type":"ASSESSED_WITH","object":"Khám mắt giãn đồng tử","keywords":["giãn đồng tử","khám mắt","kiểm tra võng mạc"],"evidence":["K34"]}
+]

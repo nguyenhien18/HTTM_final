@@ -1,0 +1,741 @@
+[
+  {
+    "title": "NIDDK What Is Diabetes",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes",
+    "kind": "web",
+    "accessed": "2026-11-05",
+    "cards": [
+      {
+        "id": "K01",
+        "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+        "text_sha256": "445c543b24e42de4ffe1463387977af7cd96f897978a4b12471f31770b97bbf8",
+        "extraction": "manual_vietnamese_summary"
+      },
+      {
+        "id": "K02",
+        "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+        "text_sha256": "15c0977b9257e70ee55b4ac00e1dc73ee633adf2d6decb24b7a06ba83730c4d7",
+        "extraction": "manual_vietnamese_summary"
+      },
+      {
+        "id": "K17",
+        "locator": "Mục: Gestational diabetes",
+        "text_sha256": "1b2a650ab0395deaba88e09a632ace649750e8c4ab25bd22fca7f14387241577",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes#:~:text=Gestational%20diabetes",
+        "source_checked": "2026-11-20",
+        "section": "Gestational diabetes",
+        "passage_sha256": "88eb5c1f0edc244e8c9e34d4a39e88c5d857adf244e20468ed937c678b5c101d",
+        "source_sha256": "6165ed246c557153bfcd7e945dcc53e3dfa24154616379685b9e756989c7dce0"
+      },
+      {
+        "id": "K18",
+        "locator": "Mục: Type 1 diabetes",
+        "text_sha256": "a941a70ec1e92176871e2bd572b84c116dea7f06ad6b5f655f52c0163a40c201",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes#:~:text=Type%201%20diabetes",
+        "source_checked": "2026-11-20",
+        "section": "Type 1 diabetes",
+        "passage_sha256": "4aaa4cc6bb7cf10aab7e26cb7d682737e9415e5cd24fde72a5f78f8f7abb8c0d",
+        "source_sha256": "6165ed246c557153bfcd7e945dcc53e3dfa24154616379685b9e756989c7dce0"
+      }
+    ],
+    "publisher": "NIDDK"
+  },
+  {
+    "title": "NIDDK Diabetes Tests and Diagnosis",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+    "kind": "web",
+    "accessed": "2026-11-05",
+    "cards": [
+      {
+        "id": "K03",
+        "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+        "text_sha256": "ace86ddf22aba47f103f9b8d1e434c59b6ee60ec7e2ae533a8e9312827b610e4",
+        "extraction": "manual_vietnamese_summary"
+      },
+      {
+        "id": "K04",
+        "locator": "Mục: A1C test",
+        "text_sha256": "fc8bd51706a10b59f6439411334832f65bda748b81002f0265e0d4dee0c3dd62",
+        "extraction": "manual_vietnamese_summary",
+        "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis#a1c",
+        "source_checked": "2026-11-20",
+        "section": "A1C test",
+        "passage_sha256": "c0de8b0dc5be5f43e7b92ac0c2e0d4225c86b7b1476c87a41212f8be74fc1102",
+        "source_sha256": "a00cc55db8ae140939baccb2df2a45033d8ffc7ff5b9d5218423cabd717ceb1c",
+        "quote_excerpt": "provides your average levels of blood glucose over the last 3 months.",
+        "quote_lang": "en"
+      },
+      {
+        "id": "K05",
+        "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+        "text_sha256": "45694befb15b8575d639f0e47399cbbc8cda37da175fd2e2dd9a3d2da97ca059",
+        "extraction": "manual_vietnamese_summary"
+      },
+      {
+        "id": "K19",
+        "locator": "Mục: Oral glucose tolerance test",
+        "text_sha256": "cbc5689b95613d14346a0041a86a3ad38a7578f477c99f1f693ccd60186bc6df",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis#tolerance",
+        "source_checked": "2026-11-20",
+        "section": "Oral glucose tolerance test",
+        "passage_sha256": "4b782949a9176064b14cd63af54cc621aa645d41ce11b81a0f654584d38c339b",
+        "source_sha256": "a00cc55db8ae140939baccb2df2a45033d8ffc7ff5b9d5218423cabd717ceb1c"
+      },
+      {
+        "id": "K20",
+        "locator": "Mục: Autoantibodies",
+        "text_sha256": "1bd957c64ba6a559c7d6687789d65f8156efc3937d1399dffce099856cee378a",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis#autoantibodies",
+        "source_checked": "2026-11-20",
+        "section": "Autoantibodies",
+        "passage_sha256": "9545f1abe57652be9ebc08ff4622f9553d001f72cfb1d1bdaa9142cf164a4e5a",
+        "source_sha256": "a00cc55db8ae140939baccb2df2a45033d8ffc7ff5b9d5218423cabd717ceb1c"
+      }
+    ],
+    "publisher": "NIDDK"
+  },
+  {
+    "title": "NIDDK Symptoms and Causes",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/symptoms-causes",
+    "kind": "web",
+    "accessed": "2026-11-05",
+    "cards": [
+      {
+        "id": "K06",
+        "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+        "text_sha256": "d032bdd1df754083851cfa9c30f04eaf63346f873976e6967fc2b82e2f85df65",
+        "extraction": "manual_vietnamese_summary"
+      },
+      {
+        "id": "K07",
+        "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+        "text_sha256": "e17971c54cb05ad71ccec62d491b2a4086a6f4f302640725c50de43f5546bdd1",
+        "extraction": "manual_vietnamese_summary"
+      },
+      {
+        "id": "K08",
+        "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+        "text_sha256": "c05588564c131dda980a01ac17311bb74a564e6b676de179db933cac74c01434",
+        "extraction": "manual_vietnamese_summary"
+      },
+      {
+        "id": "K21",
+        "locator": "Mục: Type 1 diabetes symptoms",
+        "text_sha256": "9d9051a5e0fe1f74a98734b6457896143be4548469d381124e625b241792221d",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/symptoms-causes#:~:text=Type%201%20diabetes%20symptoms",
+        "source_checked": "2026-11-20",
+        "section": "Type 1 diabetes symptoms",
+        "passage_sha256": "bbc5650216d77f94a00f6b1d824f7c9b90ea520f174ac4dad613f61b8c04c317",
+        "source_sha256": "f8f2d13fc426114466754c5a12523150760091af97b3cc92a8587cd6b6d76d95"
+      },
+      {
+        "id": "K22",
+        "locator": "Mục: What causes type 2 diabetes?",
+        "text_sha256": "45f77496a8c1b190b171b9f2ed4627748fafece5218955367ed28b14ff198da1",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/symptoms-causes#causesType2",
+        "source_checked": "2026-11-20",
+        "section": "What causes type 2 diabetes?",
+        "passage_sha256": "78ece7b58f868aa67a4bf046ff4bd09e223d29c12189fdc9758c74d4d915b2a9",
+        "source_sha256": "f8f2d13fc426114466754c5a12523150760091af97b3cc92a8587cd6b6d76d95"
+      }
+    ],
+    "publisher": "NIDDK"
+  },
+  {
+    "title": "NIDDK Healthy Living with Diabetes",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
+    "kind": "web",
+    "accessed": "2026-11-05",
+    "cards": [
+      {
+        "id": "K09",
+        "locator": "Mục: How can I plan what to eat or drink when I have diabetes?",
+        "text_sha256": "9ab578cc87c356ccf28f261d2364ac263b258e93fbf2ff752df992ee4bbe100c",
+        "extraction": "manual_vietnamese_summary",
+        "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes#eatdrink",
+        "source_checked": "2026-11-20",
+        "section": "How can I plan what to eat or drink when I have diabetes?",
+        "passage_sha256": "0cc37579d1d654791d38e9e4ad4d13b567785c2fa24429377247102df74008fb",
+        "source_sha256": "d021d752e98f90d5aea37884ee829309232bc1da1c26778d68a6d5860362919b"
+      },
+      {
+        "id": "K10",
+        "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+        "text_sha256": "d2472cc23973d0f90931d0086f9dc5142d5d58b3c7e5191cd10b8fd4733a51bc",
+        "extraction": "manual_vietnamese_summary"
+      },
+      {
+        "id": "K11",
+        "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+        "text_sha256": "b0da8f973ab6c1ea69f0294d2aea85d5730650e8f0cdcfce6fcd42bec084c109",
+        "extraction": "manual_vietnamese_summary"
+      },
+      {
+        "id": "K23",
+        "locator": "Mục: Plate method",
+        "text_sha256": "ae61ee893c21a07744eb0e27d731459d2ef6758736a4fcd5d8f09b28038e6175",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes#:~:text=Plate%20method",
+        "source_checked": "2026-11-20",
+        "section": "Plate method",
+        "passage_sha256": "16d71383738e844d6447eaf84b392bee757327dcc680145d72d7ce68c8e947f4",
+        "source_sha256": "d021d752e98f90d5aea37884ee829309232bc1da1c26778d68a6d5860362919b"
+      },
+      {
+        "id": "K24",
+        "locator": "Mục: Choose healthy foods and drinks",
+        "text_sha256": "25cc1bf7099763cf4e8966390b81736118f4df57811b5d515203851a24257381",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes#:~:text=Choose%20healthy%20foods%20and%20drinks",
+        "source_checked": "2026-11-20",
+        "section": "Choose healthy foods and drinks",
+        "passage_sha256": "3d35a192cf666578d159288e8f3d15e07f2923b32ff46e8fc1f86de11ed4dd94",
+        "source_sha256": "d021d752e98f90d5aea37884ee829309232bc1da1c26778d68a6d5860362919b"
+      }
+    ],
+    "publisher": "NIDDK"
+  },
+  {
+    "title": "WHO Diagnosis and management for patients with diabetes (2017)",
+    "url": "https://iris.who.int/handle/10665/254746",
+    "kind": "book",
+    "accessed": "2026-11-05",
+    "cards": [
+      {
+        "id": "K12",
+        "locator": "PDF tr.20–21; in tr.13–14",
+        "text_sha256": "66d9975a7a8d3234acb92ee2470f892cb7962d75cea572917fa90ca69a3ddb2e",
+        "extraction": "manual_vietnamese_summary"
+      },
+      {
+        "id": "K13",
+        "locator": "PDF tr.18–19; in tr.11–12",
+        "text_sha256": "523027b93a560e12bc650eb714d4b5887343fbb6f6ca44c5747e1af032ea5cb1",
+        "extraction": "manual_vietnamese_summary"
+      },
+      {
+        "id": "K14",
+        "locator": "PDF tr.16–17; in tr.9–10",
+        "text_sha256": "df73cd8b94b5c6f9ca110ba9467fa1fcef21d3b409f87421b6e5967784de2824",
+        "extraction": "manual_vietnamese_summary"
+      },
+      {
+        "id": "K15",
+        "locator": "PDF tr.28–29; in tr.21–22",
+        "text_sha256": "30fd3436a7eb5caea1482747da71735d217aa34467ef84c392aac6672653c61b",
+        "extraction": "manual_vietnamese_summary"
+      },
+      {
+        "id": "K16",
+        "locator": "PDF tr.22–23; in tr.15–16",
+        "text_sha256": "d7700d87c8475d50892d75a139038c538f98f441625926ffa72c7efea66c4e3a",
+        "extraction": "manual_vietnamese_summary"
+      }
+    ]
+  },
+  {
+    "title": "Preventing Diabetes Problems",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems",
+    "kind": "web",
+    "accessed": "2026-11-20",
+    "cards": [
+      {
+        "id": "K25",
+        "locator": "Mục: Heart Disease & Stroke",
+        "text_sha256": "c80c424748b7e9acd5525ee2e62926c3600cffc3182564e8b220f3224e3f0a1b",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems#:~:text=Heart%20Disease%20%26%20Stroke",
+        "source_checked": "2026-11-20",
+        "section": "Heart Disease & Stroke",
+        "passage_sha256": "a89b7f9607e999c86b25387cf5a5217b6acb0b5b39d6fb77ce6224d2108eb58a",
+        "source_sha256": "f9d34e220d33acef9cc9a3e78921a335c0de4ae9acd5aac6aaeeb65ed393c9ce",
+        "quote_excerpt": "Diabetes can damage blood vessels and lead to heart disease and stroke.",
+        "quote_lang": "en"
+      },
+      {
+        "id": "K26",
+        "locator": "Mục: Gum Disease & Other Dental Problems",
+        "text_sha256": "76e033549a80327d5b6161bdf732d99a85dc5f8ffee94722fcf2ddae048a9f7d",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems#:~:text=Gum%20Disease%20%26%20Other%20Dental%20Problems",
+        "source_checked": "2026-11-20",
+        "section": "Gum Disease & Other Dental Problems",
+        "passage_sha256": "9fef77f9e93906e577703b5f94a0f277c8e918aece8ae809355ef3573211fe61",
+        "source_sha256": "f9d34e220d33acef9cc9a3e78921a335c0de4ae9acd5aac6aaeeb65ed393c9ce"
+      }
+    ],
+    "publisher": "NIDDK"
+  },
+  {
+    "title": "Your Game Plan to Prevent Type 2 Diabetes",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-type-2-diabetes/game-plan",
+    "kind": "web",
+    "accessed": "2026-11-20",
+    "cards": [
+      {
+        "id": "K27",
+        "locator": "Mục: Move more",
+        "text_sha256": "3c04e3cd699a2cc635f7c2411b07280aa296f0ca819b77f3bc5b9264a7d2f1ba",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-type-2-diabetes/game-plan#move",
+        "source_checked": "2026-11-20",
+        "section": "Move more",
+        "passage_sha256": "76ba7dec8b0d6b3112ac3862ba828689055e93f777ecf419bf33d591cc242c35",
+        "source_sha256": "24ea1a04420c87c9fbdb883e14562f074c80fb252e52c61a7c42bf4df224cd61"
+      },
+      {
+        "id": "K28",
+        "locator": "Mục: Track your progress",
+        "text_sha256": "8c827c3b912dbe258db8702180af6296a6531fb16b14f85e8c49335ddc0e5a42",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-type-2-diabetes/game-plan#progress",
+        "source_checked": "2026-11-20",
+        "section": "Track your progress",
+        "passage_sha256": "c24b688f9a304f7c509ddeeeb532229bfd59fa8bb183c657ce5473dafc42bf78",
+        "source_sha256": "24ea1a04420c87c9fbdb883e14562f074c80fb252e52c61a7c42bf4df224cd61"
+      }
+    ],
+    "publisher": "NIDDK"
+  },
+  {
+    "title": "Diabetes & Foot Problems",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/foot-problems",
+    "kind": "web",
+    "accessed": "2026-11-20",
+    "cards": [
+      {
+        "id": "K29",
+        "locator": "Mục: How can diabetes affect my feet?",
+        "text_sha256": "a3f0f1b7bdde775ef9bc4e8be31690f4e09b827c47690b3838e01b956e48a877",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/foot-problems#how-fp",
+        "source_checked": "2026-11-20",
+        "section": "How can diabetes affect my feet?",
+        "passage_sha256": "0da07e1e8a467ed157254c4b67baa9e8b58d921a45a6b2791c44c73f73438b41",
+        "source_sha256": "94ce1941e695555e1604158efd0a32e9a7161d102747833be2406c289ee408eb",
+        "quote_excerpt": "can make you lose feeling in your feet.",
+        "quote_lang": "en"
+      },
+      {
+        "id": "K30",
+        "locator": "Mục: Check your feet every day",
+        "text_sha256": "8230b4ae86e71975856d6f80a974b97db070806a0f3bd5b1d6f9a49219de1c76",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/foot-problems#check",
+        "source_checked": "2026-11-20",
+        "section": "Check your feet every day",
+        "passage_sha256": "b0f08555c24a68bff3e72eb226fb73c5bd58088b043aec618cfd68cbc6f58ee6",
+        "source_sha256": "94ce1941e695555e1604158efd0a32e9a7161d102747833be2406c289ee408eb"
+      }
+    ],
+    "publisher": "NIDDK"
+  },
+  {
+    "title": "Diabetic Kidney Disease",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-kidney-disease",
+    "kind": "web",
+    "accessed": "2026-11-20",
+    "cards": [
+      {
+        "id": "K31",
+        "locator": "Mục: What is diabetic kidney disease?",
+        "text_sha256": "640da15c20c0723e1cb921047548a806707d436fdbaf3a4a67fe3f236958df93",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-kidney-disease#what",
+        "source_checked": "2026-11-20",
+        "section": "What is diabetic kidney disease?",
+        "passage_sha256": "00db9f7c76a495c1a23e536384355f7ec4b47bb949c52a17b9521f53c5c77276",
+        "source_sha256": "28f096c02aa5864d36a18f510e2eed7f2fe006b537bba9462471a8869c4b8c49",
+        "quote_excerpt": "Diabetic kidney disease is a type of kidney disease caused by diabetes.",
+        "quote_lang": "en"
+      },
+      {
+        "id": "K32",
+        "locator": "Mục: How can I tell if I have diabetic kidney disease?",
+        "text_sha256": "22e0fba038fe5410ec5490583b6f2124855866abf47f6432a7cc29aed5948ead",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-kidney-disease#tell",
+        "source_checked": "2026-11-20",
+        "section": "How can I tell if I have diabetic kidney disease?",
+        "passage_sha256": "b695a302221c39990ce39bcb48c8dce9492e0fa951a6a8b1a60f16989407de4e",
+        "source_sha256": "28f096c02aa5864d36a18f510e2eed7f2fe006b537bba9462471a8869c4b8c49",
+        "quote_excerpt": "use blood and urine tests to check for diabetic kidney disease.",
+        "quote_lang": "en"
+      }
+    ],
+    "publisher": "NIDDK"
+  },
+  {
+    "title": "Diabetic Eye Disease",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease",
+    "kind": "web",
+    "accessed": "2026-11-20",
+    "cards": [
+      {
+        "id": "K33",
+        "locator": "Mục: Diabetic retinopathy",
+        "text_sha256": "964e068f195205112dff80bd0b5eaab92039135acecde2aa6f88436dd11782f5",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease#retinopathy",
+        "source_checked": "2026-11-20",
+        "section": "Diabetic retinopathy",
+        "passage_sha256": "f6b80814b8fba3dcb34ca34493f6c989145bbea3d980429ce7b14733aa843183",
+        "source_sha256": "5971fecc373c1d0354b0b1b5496dcac878df60d76ba4ab7d0fdbf1880cb6ffc3",
+        "quote_excerpt": "Damaged blood vessels can harm the retina",
+        "quote_lang": "en"
+      },
+      {
+        "id": "K34",
+        "locator": "Mục: How do doctors diagnose eye problems from diabetes?",
+        "text_sha256": "6d176dd88deb9503573012bacdb5f0f7ef99387c4f4823bd82bed05a661753de",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease#diagnose",
+        "source_checked": "2026-11-20",
+        "section": "How do doctors diagnose eye problems from diabetes?",
+        "passage_sha256": "1fa292fc5b1cc1f7a77d10140e2b589d5f1715a5b9598fc61294b0f83084772b",
+        "source_sha256": "5971fecc373c1d0354b0b1b5496dcac878df60d76ba4ab7d0fdbf1880cb6ffc3",
+        "quote_excerpt": "Having a full, dilated eye exam is the best way to check for eye problems from diabetes.",
+        "quote_lang": "en"
+      }
+    ],
+    "publisher": "NIDDK"
+  },
+  {
+    "title": "Insulin Resistance & Prediabetes",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance",
+    "kind": "web",
+    "accessed": "2026-11-20",
+    "cards": [
+      {
+        "id": "K35",
+        "locator": "Mục: What are insulin resistance and prediabetes?",
+        "text_sha256": "0b20e089f4b776f0ab537da973eb137fc89bc057bef083060e7a5a2913dd2b9f",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance#insulin",
+        "source_checked": "2026-11-20",
+        "section": "What are insulin resistance and prediabetes?",
+        "passage_sha256": "99a4905a814df526b0f137d3cce12830a2a930a931c284d4ad3eb8b319020c23",
+        "source_sha256": "04a0d65868fe4f896d6b97af306f78bbdc4267eb1cd4c66ad12b05f8241e34c1"
+      },
+      {
+        "id": "K36",
+        "locator": "Mục: What are the symptoms of insulin resistance and prediabetes?",
+        "text_sha256": "570b908363001c72984ff17350ac6a3a7c19f44b9ec30e582cc1ef18d640ca89",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance#symptoms",
+        "source_checked": "2026-11-20",
+        "section": "What are the symptoms of insulin resistance and prediabetes?",
+        "passage_sha256": "045f0bb860b478f08ea8d4e14df2bc455c502d9e0e5aae220d92dad95328f583",
+        "source_sha256": "04a0d65868fe4f896d6b97af306f78bbdc4267eb1cd4c66ad12b05f8241e34c1"
+      }
+    ],
+    "publisher": "NIDDK"
+  },
+  {
+    "title": "Symptoms of type 2 diabetes and how it's diagnosed",
+    "url": "https://www.nhs.uk/conditions/type-2-diabetes/symptoms/",
+    "kind": "web",
+    "accessed": "2026-11-20",
+    "cards": [
+      {
+        "id": "K37",
+        "locator": "Mục: Who is more likely to get type 2 diabetes",
+        "text_sha256": "ca2d892f33c0b3c31427a2a761659c891b046e9e189a1c350397327ce4c97c51",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.nhs.uk/conditions/type-2-diabetes/symptoms/#causes",
+        "source_checked": "2026-11-20",
+        "section": "Who is more likely to get type 2 diabetes",
+        "passage_sha256": "e7844050459fab32d2e98769b96fd2a8070540afa80789c55be2cc91f72795d2",
+        "source_sha256": "10e9185612a5cac40004a8568131869937cdf2d1fa4da34d7af795f6ebf0813b"
+      },
+      {
+        "id": "K38",
+        "locator": "Mục: How type 2 diabetes is diagnosed",
+        "text_sha256": "6c2899b1c812c7c415287183dd60d665230b75d7836497d9819b4087ec68692f",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.nhs.uk/conditions/type-2-diabetes/symptoms/#diagnosis",
+        "source_checked": "2026-11-20",
+        "section": "How type 2 diabetes is diagnosed",
+        "passage_sha256": "190e5bdaf14ec979615cc316f391dab57d5ecc4405b0d4360fcc77aeff8b6c36",
+        "source_sha256": "10e9185612a5cac40004a8568131869937cdf2d1fa4da34d7af795f6ebf0813b"
+      }
+    ],
+    "publisher": "NHS"
+  },
+  {
+    "title": "Complications of type 2 diabetes",
+    "url": "https://www.nhs.uk/conditions/type-2-diabetes/complications/",
+    "kind": "web",
+    "accessed": "2026-11-20",
+    "cards": [
+      {
+        "id": "K39",
+        "locator": "Mục: Long-term complications of type 2 diabetes",
+        "text_sha256": "c3fb6b63118cc887d96d04e35e985b7759a57bedfb2ae2db3f6cffab7ca5cdf7",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.nhs.uk/conditions/type-2-diabetes/complications/#complications",
+        "source_checked": "2026-11-20",
+        "section": "Long-term complications of type 2 diabetes",
+        "passage_sha256": "b24c19a0558a5be8bb144475fff281088ccc62fc2577280b34a66f51d54f658a",
+        "source_sha256": "82d7a70fa9efad8dc7d737c34ddf533a5e54b2f2420085bc006fce2bf5641631"
+      },
+      {
+        "id": "K40",
+        "locator": "Mục: Important",
+        "text_sha256": "7b07b733db3bb94072efb887d28a5b7d80adceff2054cb0ac60bb744fb0dfec1",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.nhs.uk/conditions/type-2-diabetes/complications/#:~:text=Important",
+        "source_checked": "2026-11-20",
+        "section": "Important",
+        "passage_sha256": "e542295279ee6a29d288951b85c64da7d2aaeb331d6eb1a2170cf0f66a777bb6",
+        "source_sha256": "82d7a70fa9efad8dc7d737c34ddf533a5e54b2f2420085bc006fce2bf5641631"
+      }
+    ],
+    "publisher": "NHS"
+  },
+  {
+    "title": "Treatment for type 2 diabetes",
+    "url": "https://www.nhs.uk/conditions/type-2-diabetes/food-and-keeping-active/",
+    "kind": "web",
+    "accessed": "2026-11-20",
+    "cards": [
+      {
+        "id": "K41",
+        "locator": "Mục: Lifestyle changes to help with type 2 diabetes",
+        "text_sha256": "b7b1f2ffb92ca107b9a308834a35dc27d92d6d937594b9ecea388104e00020cb",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.nhs.uk/conditions/type-2-diabetes/food-and-keeping-active/#self-care",
+        "source_checked": "2026-11-20",
+        "section": "Lifestyle changes to help with type 2 diabetes",
+        "passage_sha256": "da6aac71bcc979fd8366b28e53ae0cf18bd3ab1b445705facb68ec00eca4aaf1",
+        "source_sha256": "7465c167bcbdeed9f989a7815d61fceca03b87733c065c0382a3858d0fa6fc81"
+      },
+      {
+        "id": "K42",
+        "locator": "Mục: Appointments and tests",
+        "text_sha256": "c9337512c5e9be56ae913afb5de68b64e7796af1668d93c05dbcf64dee74b80d",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.nhs.uk/conditions/type-2-diabetes/food-and-keeping-active/#:~:text=Appointments%20and%20tests",
+        "source_checked": "2026-11-20",
+        "section": "Appointments and tests",
+        "passage_sha256": "04deed49eb5b8c83720725264d470047afac25a78059876a4ce660247adda455",
+        "source_sha256": "7465c167bcbdeed9f989a7815d61fceca03b87733c065c0382a3858d0fa6fc81"
+      }
+    ],
+    "publisher": "NHS"
+  },
+  {
+    "title": "Diabetes",
+    "url": "https://www.nhs.uk/conditions/diabetes/",
+    "kind": "web",
+    "accessed": "2026-11-20",
+    "cards": [
+      {
+        "id": "K43",
+        "locator": "Mục: Types of diabetes",
+        "text_sha256": "f38166afcf8f210253fdf9da2c9d0ff226bfc95d35e6eb35897248f3c42c15dc",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.nhs.uk/conditions/diabetes/#types",
+        "source_checked": "2026-11-20",
+        "section": "Types of diabetes",
+        "passage_sha256": "64128db57e7f4505344bbeb31e69a81c02b64c241ed34d886e0bcb41946bde36",
+        "source_sha256": "e3bc75584f480ce7352acbcfcb2cbb6bd6a5788c85a5ca83f13b7b3773dac640"
+      },
+      {
+        "id": "K44",
+        "locator": "Mục: Pre-diabetes (non-diabetic hyperglycaemia)",
+        "text_sha256": "44bf9a8add990c96f937c238f5d4f990fa16573329e180d213a1f7adf40caecc",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.nhs.uk/conditions/diabetes/#:~:text=Pre%2Ddiabetes%20%28non%2Ddiabetic%20hyperglycaemia%29",
+        "source_checked": "2026-11-20",
+        "section": "Pre-diabetes (non-diabetic hyperglycaemia)",
+        "passage_sha256": "51db060f84aae7c95241dcca5f415c7bf1f69575c0ce88347a891140e3af1a52",
+        "source_sha256": "e3bc75584f480ce7352acbcfcb2cbb6bd6a5788c85a5ca83f13b7b3773dac640"
+      }
+    ],
+    "publisher": "NHS"
+  },
+  {
+    "title": "Tại sao cần kiểm soát chỉ số HbA1c ở bệnh nhân tiểu đường?",
+    "url": "https://www.vinmec.com/vie/bai-viet/tai-sao-can-kiem-soat-chi-so-hba1c-o-benh-nhan-tieu-duong-vi",
+    "kind": "web",
+    "accessed": "2026-11-20",
+    "cards": [
+      {
+        "id": "K45",
+        "locator": "Mục: 1. HbA1c là gì?",
+        "text_sha256": "8d0cf854ca78c9e2c791e4e9affe65ad3fd0e27ba60d0a939882543e473a243f",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.vinmec.com/vie/bai-viet/tai-sao-can-kiem-soat-chi-so-hba1c-o-benh-nhan-tieu-duong-vi#main-article",
+        "source_checked": "2026-11-20",
+        "section": "1. HbA1c là gì?",
+        "passage_sha256": "5ded96b19b4a1b09dbaa02751a05109b99d9cffbb92bea1453f0d879e00c0302",
+        "source_sha256": "589bdb77474d5d82b9f451143ab4d04f6dd345f68c7f414b1c7492e178a3af67"
+      },
+      {
+        "id": "K46",
+        "locator": "Mục: 4. Lưu ý về xét nghiệm HbA1c",
+        "text_sha256": "ef77500931ec3e3043d7781049f5bb8eedf3719bdd3faec554e40d0d71048e26",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.vinmec.com/vie/bai-viet/tai-sao-can-kiem-soat-chi-so-hba1c-o-benh-nhan-tieu-duong-vi#main-article",
+        "source_checked": "2026-11-20",
+        "section": "4. Lưu ý về xét nghiệm HbA1c",
+        "passage_sha256": "69f0b181f087733e98ad79d10a923ad9e3f6d21c27718941b758fca68e19d5ff",
+        "source_sha256": "589bdb77474d5d82b9f451143ab4d04f6dd345f68c7f414b1c7492e178a3af67"
+      }
+    ],
+    "publisher": "Vinmec"
+  },
+  {
+    "title": "Cảnh giác biến chứng thần kinh ở bệnh nhân đái tháo đường",
+    "url": "https://www.vinmec.com/vie/bai-viet/canh-giac-bien-chung-kinh-o-benh-nhan-dai-thao-duong-vi",
+    "kind": "web",
+    "accessed": "2026-11-20",
+    "cards": [
+      {
+        "id": "K47",
+        "locator": "Mục: 3.1. Biến chứng thần kinh ngoại biên",
+        "text_sha256": "7e0f9f362cbf6b2a8f6e7c1180069772db6739992e94fb8d73eed59df375ac57",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.vinmec.com/vie/bai-viet/canh-giac-bien-chung-kinh-o-benh-nhan-dai-thao-duong-vi#main-article",
+        "source_checked": "2026-11-20",
+        "section": "3.1. Biến chứng thần kinh ngoại biên",
+        "passage_sha256": "a7bd6ff1d57a6cc014feefd2b0635d467345c46437e6046a55a66c5bedf80c26",
+        "source_sha256": "95d0245d2c62e575fd44015ea633862aebf1c62a159d88e81aecda3d5fda648b",
+        "quote_excerpt": "Tê, giảm nhận biết cảm giác đau, nóng lạnh, đặc biệt ở bàn chân.",
+        "quote_lang": "vi"
+      },
+      {
+        "id": "K48",
+        "locator": "Mục: 3.2. Biến chứng thần kinh tự chủ",
+        "text_sha256": "f883ea77f956d013dcc90b5aad40f078094ff64a770506f88b2f4decc71c128a",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.vinmec.com/vie/bai-viet/canh-giac-bien-chung-kinh-o-benh-nhan-dai-thao-duong-vi#main-article",
+        "source_checked": "2026-11-20",
+        "section": "3.2. Biến chứng thần kinh tự chủ",
+        "passage_sha256": "2b7775a4c2ca03248dbb206b876f38f8d7a04f450862f72facc1b2558b21a3e1",
+        "source_sha256": "95d0245d2c62e575fd44015ea633862aebf1c62a159d88e81aecda3d5fda648b"
+      }
+    ],
+    "publisher": "Vinmec"
+  },
+  {
+    "title": "Dấu hiệu và tiêu chuẩn chẩn đoán tiền tiểu đường",
+    "url": "https://www.vinmec.com/vie/bai-viet/dau-hieu-va-tieu-chuan-chan-doan-tien-tieu-duong-vi",
+    "kind": "web",
+    "accessed": "2026-11-20",
+    "cards": [
+      {
+        "id": "K49",
+        "locator": "Mục: 1. Tổng quan về tiền tiểu đường",
+        "text_sha256": "ac2e7a6ca15a40047e011da17f7bb74d011b090b8cd48af92f6056f8c1555e4f",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.vinmec.com/vie/bai-viet/dau-hieu-va-tieu-chuan-chan-doan-tien-tieu-duong-vi#main-article",
+        "source_checked": "2026-11-20",
+        "section": "1. Tổng quan về tiền tiểu đường",
+        "passage_sha256": "a7e9d68b1ba033f93b8bc75da36311950c79fe1391482ca65b0cfd3311568f58",
+        "source_sha256": "06fd81b078810c4a8c564dc1943382c624d5190772171bda8df2caad2b873c5a"
+      },
+      {
+        "id": "K50",
+        "locator": "Mục: 3. Chẩn đoán tiền tiểu đường",
+        "text_sha256": "241e3def8f388b285f70af86d5f97235ac9f8291bea7eae034d7698f16d71b25",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.vinmec.com/vie/bai-viet/dau-hieu-va-tieu-chuan-chan-doan-tien-tieu-duong-vi#main-article",
+        "source_checked": "2026-11-20",
+        "section": "3. Chẩn đoán tiền tiểu đường",
+        "passage_sha256": "f9754f194d78300b0ecf76d3a0cc1062b611e44ab92e4519cd00a3f32c8beb80",
+        "source_sha256": "06fd81b078810c4a8c564dc1943382c624d5190772171bda8df2caad2b873c5a"
+      }
+    ],
+    "publisher": "Vinmec"
+  },
+  {
+    "title": "Những câu người bệnh tiểu đường nên hỏi bác sĩ khi đi khám",
+    "url": "https://www.vinmec.com/vie/bai-viet/nhung-cau-nguoi-benh-tieu-duong-nen-hoi-bac-si-khi-di-kham-vi",
+    "kind": "web",
+    "accessed": "2026-11-20",
+    "cards": [
+      {
+        "id": "K51",
+        "locator": "Mục: 5. Tần suất thử đường máu là bao nhiêu?",
+        "text_sha256": "30d071a1282ad19ea4ba84a809d67779ac8672abd3ba818ea903ac50f004279c",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.vinmec.com/vie/bai-viet/nhung-cau-nguoi-benh-tieu-duong-nen-hoi-bac-si-khi-di-kham-vi#main-article",
+        "source_checked": "2026-11-20",
+        "section": "5. Tần suất thử đường máu là bao nhiêu?",
+        "passage_sha256": "3a1e21a8cba51f55ea3a11d6ead5ba8c31f0849d90faae3b3422be0c7527dab7",
+        "source_sha256": "ca59fa2b8910b03e0f55fb4d75fba6a34f9b91b6a3bd3f82b8290bc3edc6b8fd"
+      },
+      {
+        "id": "K52",
+        "locator": "Mục: 6. Xét nghiệm microalbumin niệu",
+        "text_sha256": "c3acb82336699a663e955cfe2173aadda2707abc2c87d3e4ca6c2cd5515d82ca",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.vinmec.com/vie/bai-viet/nhung-cau-nguoi-benh-tieu-duong-nen-hoi-bac-si-khi-di-kham-vi#main-article",
+        "source_checked": "2026-11-20",
+        "section": "6. Xét nghiệm microalbumin niệu",
+        "passage_sha256": "1f54c99dfd902a805e77b7a2b2aa7c7e60404113c9d87b194cad308f88502a9c",
+        "source_sha256": "ca59fa2b8910b03e0f55fb4d75fba6a34f9b91b6a3bd3f82b8290bc3edc6b8fd"
+      }
+    ],
+    "publisher": "Vinmec"
+  },
+  {
+    "title": "NIDDK Diabetes in America Handout",
+    "url": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/Diabetes-in-America-3rd-Edition/DIA_fact-sheet_508.pdf",
+    "kind": "book",
+    "accessed": "2026-11-20",
+    "cards": [
+      {
+        "id": "K53",
+        "locator": "PDF tr.1 · EYES",
+        "text_sha256": "2e244487a20ac4467b93377805a9df91ab7eda1c09e4210a9fe5f7cc071fc3e6",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/Diabetes-in-America-3rd-Edition/DIA_fact-sheet_508.pdf#page=1",
+        "source_checked": "2026-11-20",
+        "section": "EYES",
+        "pdf_page": 1,
+        "passage_sha256": "169a5a30e793e610f5be036449aeb92f4004dbdb6ae212fff784b1538a95de80",
+        "source_sha256": "d58b543e5f4eb28bec20b182c197514a1dde85794e92d850d0049067ddf122b3",
+        "quote_excerpt": "such as retinopathy, cataracts, and glaucoma",
+        "quote_lang": "en"
+      },
+      {
+        "id": "K54",
+        "locator": "PDF tr.1 · FEET",
+        "text_sha256": "9375559c39274aaceb3ed42084c4132bf8b830b03cd4b4d439bedbb70d86a39e",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/Diabetes-in-America-3rd-Edition/DIA_fact-sheet_508.pdf#page=1",
+        "source_checked": "2026-11-20",
+        "section": "FEET",
+        "pdf_page": 1,
+        "passage_sha256": "d6efc68012e4c49ea2f7041cf1e146fb562cf6ac20c8b4b1cf9df692e941d91e",
+        "source_sha256": "d58b543e5f4eb28bec20b182c197514a1dde85794e92d850d0049067ddf122b3",
+        "quote_excerpt": "Diabetic foot ulcers are common in people with diabetes.",
+        "quote_lang": "en"
+      },
+      {
+        "id": "K55",
+        "locator": "PDF tr.2 · The Good News About Diabetes in America",
+        "text_sha256": "4de80319b0ff2c06747a04e8f65bf59a956314c398e1d13f16cf73e424fe8d04",
+        "extraction": "verified_section_vietnamese_summary",
+        "source_link": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/Diabetes-in-America-3rd-Edition/DIA_fact-sheet_508.pdf#page=2",
+        "source_checked": "2026-11-20",
+        "section": "The Good News About Diabetes in America",
+        "pdf_page": 2,
+        "passage_sha256": "31bf043a94ea0c7adb400aaa13db7ed43e06433ecae2cb5263db067fd1a26d5e",
+        "source_sha256": "d58b543e5f4eb28bec20b182c197514a1dde85794e92d850d0049067ddf122b3",
+        "quote_excerpt": "Type 2 diabetes can be prevented or delayed.",
+        "quote_lang": "en"
+      }
+    ],
+    "publisher": "NIDDK"
+  }
+]

@@ -1,0 +1,1238 @@
+{
+  "backend": "sqlite",
+  "stats": {
+    "backend": "sqlite",
+    "connected": true,
+    "documents": 55,
+    "entities": 138,
+    "sources": 20,
+    "web_sources": 18,
+    "pdf_sources": 2,
+    "imported_cards": 39,
+    "mentions": 185,
+    "semantic_relations": 7,
+    "semantic_relation_types": {
+      "MAY_CAUSE_COMPLICATION": 5,
+      "ASSESSED_WITH": 2
+    },
+    "relation_evidence_links": 9,
+    "web_cards": 47,
+    "book_cards": 8,
+    "dense_ready": false,
+    "embedding_warning": "Chưa có embedding; truy xuất từ khóa và đồ thị vẫn hoạt động.",
+    "schema": "Document -MENTIONS-> Entity; Entity -[typed]-> Entity -SUPPORTED_BY-> Document -SOURCED_FROM-> Source",
+    "namespace": "dialearn-v2"
+  },
+  "results": {
+    "tfidf": {
+      "hit1": 0.9375,
+      "hit3": 0.96875,
+      "mrr3": 0.953125,
+      "ood_refusal_rate": 1.0,
+      "cases": [
+        {
+          "question": "Tiểu đường có liên quan gì tới insulin?",
+          "gold": "K01",
+          "returned": [
+            "K01",
+            "K18",
+            "K15"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Glucose đi vào tế bào nhờ gì?",
+          "gold": "K01",
+          "returned": [
+            "K01",
+            "K51",
+            "K45"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Có những loại bệnh tiểu đường nào?",
+          "gold": "K02",
+          "returned": [
+            "K35",
+            "K43",
+            "K44"
+          ],
+          "rank": 0,
+          "abstained": false
+        },
+        {
+          "question": "Típ 1 típ 2 và thai kỳ khác nhóm không?",
+          "gold": "K02",
+          "returned": [
+            "K02",
+            "K17",
+            "K43"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Máy đo tại nhà có chẩn đoán được không?",
+          "gold": "K03",
+          "returned": [
+            "K03",
+            "K51",
+            "K42"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Bác sĩ xác nhận bệnh bằng xét nghiệm như thế nào?",
+          "gold": "K03",
+          "returned": [
+            "K03",
+            "K38",
+            "K32"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "HbA1c phản ánh bao lâu?",
+          "gold": "K04",
+          "returned": [
+            "K04",
+            "K45",
+            "K46"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "A1c có phải glucose của một thời điểm không?",
+          "gold": "K04",
+          "returned": [
+            "K04",
+            "K05",
+            "K45"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Glucose lúc đói cần nhịn ăn mấy giờ?",
+          "gold": "K05",
+          "returned": [
+            "K05",
+            "K51",
+            "K50"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "FPG là xét nghiệm gì?",
+          "gold": "K05",
+          "returned": [
+            "K50",
+            "K05",
+            "K03"
+          ],
+          "rank": 2,
+          "abstained": false
+        },
+        {
+          "question": "Triệu chứng thường gặp là gì?",
+          "gold": "K06",
+          "returned": [
+            "K06",
+            "K21",
+            "K07"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Khát nhiều và tiểu nhiều có cần kiểm tra không?",
+          "gold": "K06",
+          "returned": [
+            "K06",
+            "K36",
+            "K07"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Không có triệu chứng có chắc không bị bệnh?",
+          "gold": "K07",
+          "returned": [
+            "K07",
+            "K36",
+            "K21"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Típ 2 có thể không có biểu hiện rõ không?",
+          "gold": "K07",
+          "returned": [
+            "K07",
+            "K36",
+            "K21"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Kháng insulin có liên quan nguyên nhân bệnh?",
+          "gold": "K08",
+          "returned": [
+            "K08",
+            "K22",
+            "K43"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Di truyền và lối sống góp phần thế nào?",
+          "gold": "K08",
+          "returned": [
+            "K08",
+            "K35",
+            "K44"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Ăn uống và khẩu phần nên theo kế hoạch nào?",
+          "gold": "K09",
+          "returned": [
+            "K09",
+            "K24",
+            "K16"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Dinh dưỡng có vai trò gì trong quản lý glucose?",
+          "gold": "K09",
+          "returned": [
+            "K09",
+            "K24",
+            "K16"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Tập luyện thể dục có vai trò gì?",
+          "gold": "K10",
+          "returned": [
+            "K10",
+            "K41",
+            "K27"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Vận động nên phù hợp tình trạng sức khỏe không?",
+          "gold": "K10",
+          "returned": [
+            "K10",
+            "K11",
+            "K27"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Giấc ngủ thuộc kế hoạch sinh hoạt không?",
+          "gold": "K11",
+          "returned": [
+            "K11",
+            "K10",
+            "K15"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Ngủ và sống lành mạnh có liên quan không?",
+          "gold": "K11",
+          "returned": [
+            "K11",
+            "K41",
+            "K10"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Trao đổi với nhóm chăm sóc những gì?",
+          "gold": "K12",
+          "returned": [
+            "K12",
+            "K15",
+            "K01"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Bác sĩ và nhóm chăm sóc hỗ trợ ra sao?",
+          "gold": "K12",
+          "returned": [
+            "K12",
+            "K15",
+            "K18"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Mục tiêu HbA1c có thay đổi theo từng người không?",
+          "gold": "K13",
+          "returned": [
+            "K13",
+            "K04",
+            "K50"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Mục tiêu theo dõi phụ thuộc tình trạng nào?",
+          "gold": "K13",
+          "returned": [
+            "K13",
+            "K34",
+            "K15"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Biến chứng có ảnh hưởng bàn chân không?",
+          "gold": "K14",
+          "returned": [
+            "K14",
+            "K39",
+            "K29"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Thận và mắt có thể bị ảnh hưởng không?",
+          "gold": "K14",
+          "returned": [
+            "K14",
+            "K29",
+            "K39"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Thuốc cần dùng theo kế hoạch của ai?",
+          "gold": "K15",
+          "returned": [
+            "K15",
+            "K12",
+            "K01"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Có được tự ý ngừng điều trị không?",
+          "gold": "K15",
+          "returned": [
+            "K15",
+            "K12",
+            "K18"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Ăn đều đặn có được đề cập không?",
+          "gold": "K16",
+          "returned": [
+            "K16",
+            "K24",
+            "K09"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Bữa ăn cân đối được khuyến khích thế nào?",
+          "gold": "K16",
+          "returned": [
+            "K16",
+            "K09",
+            "K24"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Giá vàng hôm nay bao nhiêu?",
+          "gold": null,
+          "returned": [],
+          "rank": 0,
+          "abstained": true
+        },
+        {
+          "question": "Dự đoán cổ phiếu Amazon",
+          "gold": null,
+          "returned": [],
+          "rank": 0,
+          "abstained": true
+        },
+        {
+          "question": "Viết code Java UDP",
+          "gold": null,
+          "returned": [],
+          "rank": 0,
+          "abstained": true
+        },
+        {
+          "question": "Thủ đô nước Pháp",
+          "gold": null,
+          "returned": [],
+          "rank": 0,
+          "abstained": true
+        },
+        {
+          "question": "Thời tiết Hà Nội ngày mai",
+          "gold": null,
+          "returned": [],
+          "rank": 0,
+          "abstained": true
+        },
+        {
+          "question": "Lịch bóng đá tuần này",
+          "gold": null,
+          "returned": [],
+          "rank": 0,
+          "abstained": true
+        },
+        {
+          "question": "Tôi muốn mua máy tính",
+          "gold": null,
+          "returned": [],
+          "rank": 0,
+          "abstained": true
+        },
+        {
+          "question": "Vé máy bay Đà Nẵng",
+          "gold": null,
+          "returned": [],
+          "rank": 0,
+          "abstained": true
+        }
+      ]
+    },
+    "kg": {
+      "hit1": 0.875,
+      "hit3": 0.9375,
+      "mrr3": 0.9010416666666666,
+      "ood_refusal_rate": 1.0,
+      "cases": [
+        {
+          "question": "Tiểu đường có liên quan gì tới insulin?",
+          "gold": "K01",
+          "returned": [
+            "K01",
+            "K15",
+            "K18"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Glucose đi vào tế bào nhờ gì?",
+          "gold": "K01",
+          "returned": [
+            "K01"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Có những loại bệnh tiểu đường nào?",
+          "gold": "K02",
+          "returned": [
+            "K01",
+            "K43"
+          ],
+          "rank": 0,
+          "abstained": false
+        },
+        {
+          "question": "Típ 1 típ 2 và thai kỳ khác nhóm không?",
+          "gold": "K02",
+          "returned": [
+            "K02",
+            "K43",
+            "K17"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Máy đo tại nhà có chẩn đoán được không?",
+          "gold": "K03",
+          "returned": [
+            "K03"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Bác sĩ xác nhận bệnh bằng xét nghiệm như thế nào?",
+          "gold": "K03",
+          "returned": [
+            "K03",
+            "K12",
+            "K19"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "HbA1c phản ánh bao lâu?",
+          "gold": "K04",
+          "returned": [
+            "K04",
+            "K13",
+            "K45"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "A1c có phải glucose của một thời điểm không?",
+          "gold": "K04",
+          "returned": [
+            "K04"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Glucose lúc đói cần nhịn ăn mấy giờ?",
+          "gold": "K05",
+          "returned": [
+            "K05"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "FPG là xét nghiệm gì?",
+          "gold": "K05",
+          "returned": [
+            "K50",
+            "K03",
+            "K05"
+          ],
+          "rank": 3,
+          "abstained": false
+        },
+        {
+          "question": "Triệu chứng thường gặp là gì?",
+          "gold": "K06",
+          "returned": [
+            "K06",
+            "K21"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Khát nhiều và tiểu nhiều có cần kiểm tra không?",
+          "gold": "K06",
+          "returned": [
+            "K06"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Không có triệu chứng có chắc không bị bệnh?",
+          "gold": "K07",
+          "returned": [
+            "K06",
+            "K21"
+          ],
+          "rank": 0,
+          "abstained": false
+        },
+        {
+          "question": "Típ 2 có thể không có biểu hiện rõ không?",
+          "gold": "K07",
+          "returned": [
+            "K02",
+            "K07",
+            "K17"
+          ],
+          "rank": 2,
+          "abstained": false
+        },
+        {
+          "question": "Kháng insulin có liên quan nguyên nhân bệnh?",
+          "gold": "K08",
+          "returned": [
+            "K08",
+            "K01",
+            "K15"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Di truyền và lối sống góp phần thế nào?",
+          "gold": "K08",
+          "returned": [
+            "K08"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Ăn uống và khẩu phần nên theo kế hoạch nào?",
+          "gold": "K09",
+          "returned": [
+            "K09",
+            "K23"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Dinh dưỡng có vai trò gì trong quản lý glucose?",
+          "gold": "K09",
+          "returned": [
+            "K09"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Tập luyện thể dục có vai trò gì?",
+          "gold": "K10",
+          "returned": [
+            "K10"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Vận động nên phù hợp tình trạng sức khỏe không?",
+          "gold": "K10",
+          "returned": [
+            "K10"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Giấc ngủ thuộc kế hoạch sinh hoạt không?",
+          "gold": "K11",
+          "returned": [
+            "K11",
+            "K15"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Ngủ và sống lành mạnh có liên quan không?",
+          "gold": "K11",
+          "returned": [
+            "K11"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Trao đổi với nhóm chăm sóc những gì?",
+          "gold": "K12",
+          "returned": [
+            "K12"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Bác sĩ và nhóm chăm sóc hỗ trợ ra sao?",
+          "gold": "K12",
+          "returned": [
+            "K12"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Mục tiêu HbA1c có thay đổi theo từng người không?",
+          "gold": "K13",
+          "returned": [
+            "K13",
+            "K04",
+            "K45"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Mục tiêu theo dõi phụ thuộc tình trạng nào?",
+          "gold": "K13",
+          "returned": [
+            "K13",
+            "K15"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Biến chứng có ảnh hưởng bàn chân không?",
+          "gold": "K14",
+          "returned": [
+            "K14",
+            "K29",
+            "K39"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Thận và mắt có thể bị ảnh hưởng không?",
+          "gold": "K14",
+          "returned": [
+            "K14",
+            "K39",
+            "K31"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Thuốc cần dùng theo kế hoạch của ai?",
+          "gold": "K15",
+          "returned": [
+            "K15"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Có được tự ý ngừng điều trị không?",
+          "gold": "K15",
+          "returned": [
+            "K15"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Ăn đều đặn có được đề cập không?",
+          "gold": "K16",
+          "returned": [
+            "K16"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Bữa ăn cân đối được khuyến khích thế nào?",
+          "gold": "K16",
+          "returned": [
+            "K16"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Giá vàng hôm nay bao nhiêu?",
+          "gold": null,
+          "returned": [],
+          "rank": 0,
+          "abstained": true
+        },
+        {
+          "question": "Dự đoán cổ phiếu Amazon",
+          "gold": null,
+          "returned": [],
+          "rank": 0,
+          "abstained": true
+        },
+        {
+          "question": "Viết code Java UDP",
+          "gold": null,
+          "returned": [],
+          "rank": 0,
+          "abstained": true
+        },
+        {
+          "question": "Thủ đô nước Pháp",
+          "gold": null,
+          "returned": [],
+          "rank": 0,
+          "abstained": true
+        },
+        {
+          "question": "Thời tiết Hà Nội ngày mai",
+          "gold": null,
+          "returned": [],
+          "rank": 0,
+          "abstained": true
+        },
+        {
+          "question": "Lịch bóng đá tuần này",
+          "gold": null,
+          "returned": [],
+          "rank": 0,
+          "abstained": true
+        },
+        {
+          "question": "Tôi muốn mua máy tính",
+          "gold": null,
+          "returned": [],
+          "rank": 0,
+          "abstained": true
+        },
+        {
+          "question": "Vé máy bay Đà Nẵng",
+          "gold": null,
+          "returned": [],
+          "rank": 0,
+          "abstained": true
+        }
+      ]
+    },
+    "hybrid": {
+      "hit1": 0.90625,
+      "hit3": 0.96875,
+      "mrr3": 0.9270833333333333,
+      "ood_refusal_rate": 1.0,
+      "cases": [
+        {
+          "question": "Tiểu đường có liên quan gì tới insulin?",
+          "gold": "K01",
+          "returned": [
+            "K01",
+            "K18",
+            "K15"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Glucose đi vào tế bào nhờ gì?",
+          "gold": "K01",
+          "returned": [
+            "K01",
+            "K51",
+            "K45"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Có những loại bệnh tiểu đường nào?",
+          "gold": "K02",
+          "returned": [
+            "K43",
+            "K01",
+            "K35"
+          ],
+          "rank": 0,
+          "abstained": false
+        },
+        {
+          "question": "Típ 1 típ 2 và thai kỳ khác nhóm không?",
+          "gold": "K02",
+          "returned": [
+            "K02",
+            "K43",
+            "K17"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Máy đo tại nhà có chẩn đoán được không?",
+          "gold": "K03",
+          "returned": [
+            "K03",
+            "K51",
+            "K42"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Bác sĩ xác nhận bệnh bằng xét nghiệm như thế nào?",
+          "gold": "K03",
+          "returned": [
+            "K03",
+            "K50",
+            "K19"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "HbA1c phản ánh bao lâu?",
+          "gold": "K04",
+          "returned": [
+            "K04",
+            "K45",
+            "K13"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "A1c có phải glucose của một thời điểm không?",
+          "gold": "K04",
+          "returned": [
+            "K04",
+            "K05",
+            "K45"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Glucose lúc đói cần nhịn ăn mấy giờ?",
+          "gold": "K05",
+          "returned": [
+            "K05",
+            "K51",
+            "K50"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "FPG là xét nghiệm gì?",
+          "gold": "K05",
+          "returned": [
+            "K50",
+            "K03",
+            "K05"
+          ],
+          "rank": 3,
+          "abstained": false
+        },
+        {
+          "question": "Triệu chứng thường gặp là gì?",
+          "gold": "K06",
+          "returned": [
+            "K06",
+            "K21",
+            "K07"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Khát nhiều và tiểu nhiều có cần kiểm tra không?",
+          "gold": "K06",
+          "returned": [
+            "K06",
+            "K36",
+            "K07"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Không có triệu chứng có chắc không bị bệnh?",
+          "gold": "K07",
+          "returned": [
+            "K06",
+            "K21",
+            "K07"
+          ],
+          "rank": 3,
+          "abstained": false
+        },
+        {
+          "question": "Típ 2 có thể không có biểu hiện rõ không?",
+          "gold": "K07",
+          "returned": [
+            "K07",
+            "K43",
+            "K17"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Kháng insulin có liên quan nguyên nhân bệnh?",
+          "gold": "K08",
+          "returned": [
+            "K08",
+            "K22",
+            "K01"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Di truyền và lối sống góp phần thế nào?",
+          "gold": "K08",
+          "returned": [
+            "K08",
+            "K35",
+            "K44"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Ăn uống và khẩu phần nên theo kế hoạch nào?",
+          "gold": "K09",
+          "returned": [
+            "K09",
+            "K23",
+            "K24"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Dinh dưỡng có vai trò gì trong quản lý glucose?",
+          "gold": "K09",
+          "returned": [
+            "K09",
+            "K24",
+            "K16"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Tập luyện thể dục có vai trò gì?",
+          "gold": "K10",
+          "returned": [
+            "K10",
+            "K41",
+            "K27"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Vận động nên phù hợp tình trạng sức khỏe không?",
+          "gold": "K10",
+          "returned": [
+            "K10",
+            "K11",
+            "K27"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Giấc ngủ thuộc kế hoạch sinh hoạt không?",
+          "gold": "K11",
+          "returned": [
+            "K11",
+            "K15",
+            "K10"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Ngủ và sống lành mạnh có liên quan không?",
+          "gold": "K11",
+          "returned": [
+            "K11",
+            "K41",
+            "K10"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Trao đổi với nhóm chăm sóc những gì?",
+          "gold": "K12",
+          "returned": [
+            "K12",
+            "K15",
+            "K01"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Bác sĩ và nhóm chăm sóc hỗ trợ ra sao?",
+          "gold": "K12",
+          "returned": [
+            "K12",
+            "K15",
+            "K18"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Mục tiêu HbA1c có thay đổi theo từng người không?",
+          "gold": "K13",
+          "returned": [
+            "K13",
+            "K04",
+            "K50"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Mục tiêu theo dõi phụ thuộc tình trạng nào?",
+          "gold": "K13",
+          "returned": [
+            "K13",
+            "K15",
+            "K34"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Biến chứng có ảnh hưởng bàn chân không?",
+          "gold": "K14",
+          "returned": [
+            "K14",
+            "K39",
+            "K29"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Thận và mắt có thể bị ảnh hưởng không?",
+          "gold": "K14",
+          "returned": [
+            "K14",
+            "K39",
+            "K31"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Thuốc cần dùng theo kế hoạch của ai?",
+          "gold": "K15",
+          "returned": [
+            "K15",
+            "K12",
+            "K01"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Có được tự ý ngừng điều trị không?",
+          "gold": "K15",
+          "returned": [
+            "K15",
+            "K12",
+            "K18"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Ăn đều đặn có được đề cập không?",
+          "gold": "K16",
+          "returned": [
+            "K16",
+            "K24",
+            "K09"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Bữa ăn cân đối được khuyến khích thế nào?",
+          "gold": "K16",
+          "returned": [
+            "K16",
+            "K09",
+            "K24"
+          ],
+          "rank": 1,
+          "abstained": false
+        },
+        {
+          "question": "Giá vàng hôm nay bao nhiêu?",
+          "gold": null,
+          "returned": [],
+          "rank": 0,
+          "abstained": true
+        },
+        {
+          "question": "Dự đoán cổ phiếu Amazon",
+          "gold": null,
+          "returned": [],
+          "rank": 0,
+          "abstained": true
+        },
+        {
+          "question": "Viết code Java UDP",
+          "gold": null,
+          "returned": [],
+          "rank": 0,
+          "abstained": true
+        },
+        {
+          "question": "Thủ đô nước Pháp",
+          "gold": null,
+          "returned": [],
+          "rank": 0,
+          "abstained": true
+        },
+        {
+          "question": "Thời tiết Hà Nội ngày mai",
+          "gold": null,
+          "returned": [],
+          "rank": 0,
+          "abstained": true
+        },
+        {
+          "question": "Lịch bóng đá tuần này",
+          "gold": null,
+          "returned": [],
+          "rank": 0,
+          "abstained": true
+        },
+        {
+          "question": "Tôi muốn mua máy tính",
+          "gold": null,
+          "returned": [],
+          "rank": 0,
+          "abstained": true
+        },
+        {
+          "question": "Vé máy bay Đà Nẵng",
+          "gold": null,
+          "returned": [],
+          "rank": 0,
+          "abstained": true
+        }
+      ]
+    }
+  }
+}

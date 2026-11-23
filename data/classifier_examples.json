@@ -1,0 +1,112 @@
+[
+  {
+    "features": {
+      "age": 40.0,
+      "gender": 0.0,
+      "polyuria": 0.0,
+      "polydipsia": 0.0,
+      "weight_loss": 1.0,
+      "weakness": 1.0,
+      "polyphagia": 0.0,
+      "thrush": 0.0,
+      "blurred_vision": 0.0,
+      "itching": 0.0,
+      "irritability": 0.0,
+      "delayed_healing": 0.0,
+      "paresis": 0.0,
+      "stiffness": 0.0,
+      "alopecia": 0.0,
+      "obesity": 0.0
+    },
+    "truth": 1.0,
+    "test_id": 70
+  },
+  {
+    "features": {
+      "age": 39.0,
+      "gender": 0.0,
+      "polyuria": 1.0,
+      "polydipsia": 1.0,
+      "weight_loss": 0.0,
+      "weakness": 0.0,
+      "polyphagia": 1.0,
+      "thrush": 0.0,
+      "blurred_vision": 1.0,
+      "itching": 0.0,
+      "irritability": 1.0,
+      "delayed_healing": 1.0,
+      "paresis": 1.0,
+      "stiffness": 1.0,
+      "alopecia": 0.0,
+      "obesity": 0.0
+    },
+    "truth": 1.0,
+    "test_id": 108
+  },
+  {
+    "features": {
+      "age": 40.0,
+      "gender": 1.0,
+      "polyuria": 0.0,
+      "polydipsia": 0.0,
+      "weight_loss": 0.0,
+      "weakness": 1.0,
+      "polyphagia": 0.0,
+      "thrush": 0.0,
+      "blurred_vision": 0.0,
+      "itching": 0.0,
+      "irritability": 1.0,
+      "delayed_healing": 0.0,
+      "paresis": 0.0,
+      "stiffness": 0.0,
+      "alopecia": 0.0,
+      "obesity": 0.0
+    },
+    "truth": 0.0,
+    "test_id": 177
+  },
+  {
+    "features": {
+      "age": 34.0,
+      "gender": 0.0,
+      "polyuria": 0.0,
+      "polydipsia": 0.0,
+      "weight_loss": 1.0,
+      "weakness": 0.0,
+      "polyphagia": 0.0,
+      "thrush": 0.0,
+      "blurred_vision": 0.0,
+      "itching": 0.0,
+      "irritability": 0.0,
+      "delayed_healing": 0.0,
+      "paresis": 0.0,
+      "stiffness": 0.0,
+      "alopecia": 0.0,
+      "obesity": 0.0
+    },
+    "truth": 0.0,
+    "test_id": 217
+  },
+  {
+    "features": {
+      "age": 43.0,
+      "gender": 1.0,
+      "polyuria": 0.0,
+      "polydipsia": 0.0,
+      "weight_loss": 0.0,
+      "weakness": 1.0,
+      "polyphagia": 0.0,
+      "thrush": 1.0,
+      "blurred_vision": 0.0,
+      "itching": 1.0,
+      "irritability": 0.0,
+      "delayed_healing": 1.0,
+      "paresis": 0.0,
+      "stiffness": 0.0,
+      "alopecia": 1.0,
+      "obesity": 0.0
+    },
+    "truth": 0.0,
+    "test_id": 186
+  }
+]

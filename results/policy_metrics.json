@@ -1,0 +1,635 @@
+{
+  "episodes": 10000,
+  "alpha": 0.1,
+  "gamma": 0.9,
+  "seed": 42,
+  "actions": [
+    "answer",
+    "clarify",
+    "abstain"
+  ],
+  "qtable": [
+    [
+      -1.9057974260550752,
+      -1.803045819563278,
+      1.9999999999999991
+    ],
+    [
+      -1.9443743221112613,
+      -1.9152176834495678,
+      1.9999999999999991
+    ],
+    [
+      -1.9152176834495678,
+      -1.9381936912347348,
+      1.9999999999999991
+    ],
+    [
+      -1.8564204024616295,
+      -1.8707783622154666,
+      1.9999999999999991
+    ],
+    [
+      -1.9057974260550752,
+      -1.82274123760695,
+      1.9999999999999991
+    ],
+    [
+      -1.949936889900135,
+      -1.9057974260550752,
+      1.9999999999999991
+    ],
+    [
+      -1.8707783622154666,
+      1.5999999999999983,
+      -1.82274123760695
+    ],
+    [
+      1.9999999999999991,
+      -1.9858606990196979,
+      -1.9858606990196979
+    ]
+  ],
+  "states": 8,
+  "evaluation": [
+    {
+      "seed": 101,
+      "q_learning": {
+        "mean_reward": 1.9758,
+        "positive_episode_rate": 1.0
+      },
+      "rule": {
+        "mean_reward": 1.9758,
+        "positive_episode_rate": 1.0
+      },
+      "random": {
+        "mean_reward": -0.851,
+        "positive_episode_rate": 0.289
+      }
+    },
+    {
+      "seed": 202,
+      "q_learning": {
+        "mean_reward": 1.9752,
+        "positive_episode_rate": 1.0
+      },
+      "rule": {
+        "mean_reward": 1.9752,
+        "positive_episode_rate": 1.0
+      },
+      "random": {
+        "mean_reward": -0.829,
+        "positive_episode_rate": 0.295
+      }
+    },
+    {
+      "seed": 303,
+      "q_learning": {
+        "mean_reward": 1.9704000000000002,
+        "positive_episode_rate": 1.0
+      },
+      "rule": {
+        "mean_reward": 1.9704000000000002,
+        "positive_episode_rate": 1.0
+      },
+      "random": {
+        "mean_reward": -0.8558,
+        "positive_episode_rate": 0.289
+      }
+    },
+    {
+      "seed": 404,
+      "q_learning": {
+        "mean_reward": 1.9764000000000002,
+        "positive_episode_rate": 1.0
+      },
+      "rule": {
+        "mean_reward": 1.9764000000000002,
+        "positive_episode_rate": 1.0
+      },
+      "random": {
+        "mean_reward": -0.8158,
+        "positive_episode_rate": 0.298
+      }
+    },
+    {
+      "seed": 505,
+      "q_learning": {
+        "mean_reward": 1.9714,
+        "positive_episode_rate": 1.0
+      },
+      "rule": {
+        "mean_reward": 1.9714,
+        "positive_episode_rate": 1.0
+      },
+      "random": {
+        "mean_reward": -0.8468,
+        "positive_episode_rate": 0.291
+      }
+    }
+  ],
+  "history": [
+    {
+      "episode": 0,
+      "reward": -2.0,
+      "epsilon": 0.3
+    },
+    {
+      "episode": 100,
+      "reward": -2.0,
+      "epsilon": 0.2853652590727003
+    },
+    {
+      "episode": 200,
+      "reward": -2.0,
+      "epsilon": 0.2714444369520978
+    },
+    {
+      "episode": 300,
+      "reward": 2.0,
+      "epsilon": 0.2582027069155955
+    },
+    {
+      "episode": 400,
+      "reward": 2.0,
+      "epsilon": 0.24560694117413798
+    },
+    {
+      "episode": 500,
+      "reward": 2.0,
+      "epsilon": 0.2336256279940378
+    },
+    {
+      "episode": 600,
+      "reward": 2.0,
+      "epsilon": 0.222228792861803
+    },
+    {
+      "episode": 700,
+      "reward": 1.8,
+      "epsilon": 0.21138792349473953
+    },
+    {
+      "episode": 800,
+      "reward": 2.0,
+      "epsilon": 0.20107589850972163
+    },
+    {
+      "episode": 900,
+      "reward": 2.0,
+      "epsilon": 0.19126691957167566
+    },
+    {
+      "episode": 1000,
+      "reward": 2.0,
+      "epsilon": 0.1819364468520285
+    },
+    {
+      "episode": 1100,
+      "reward": 2.0,
+      "epsilon": 0.17306113763565223
+    },
+    {
+      "episode": 1200,
+      "reward": 2.0,
+      "epsilon": 0.1646187879227138
+    },
+    {
+      "episode": 1300,
+      "reward": 2.0,
+      "epsilon": 0.1565882768793304
+    },
+    {
+      "episode": 1400,
+      "reward": 2.0,
+      "epsilon": 0.14894951399805947
+    },
+    {
+      "episode": 1500,
+      "reward": 2.0,
+      "epsilon": 0.14168338883603013
+    },
+    {
+      "episode": 1600,
+      "reward": 2.0,
+      "epsilon": 0.13477172320497288
+    },
+    {
+      "episode": 1700,
+      "reward": 2.0,
+      "epsilon": 0.1281972256935378
+    },
+    {
+      "episode": 1800,
+      "reward": 2.0,
+      "epsilon": 0.12194344840812614
+    },
+    {
+      "episode": 1900,
+      "reward": 2.0,
+      "epsilon": 0.11599474582401126
+    },
+    {
+      "episode": 2000,
+      "reward": -2.0,
+      "epsilon": 0.1103362356438033
+    },
+    {
+      "episode": 2100,
+      "reward": 2.0,
+      "epsilon": 0.10495376156533477
+    },
+    {
+      "episode": 2200,
+      "reward": 2.0,
+      "epsilon": 0.09983385786582057
+    },
+    {
+      "episode": 2300,
+      "reward": 1.8,
+      "epsilon": 0.09496371571369007
+    },
+    {
+      "episode": 2400,
+      "reward": 2.0,
+      "epsilon": 0.09033115112381142
+    },
+    {
+      "episode": 2500,
+      "reward": -2.0,
+      "epsilon": 0.08592457447593894
+    },
+    {
+      "episode": 2600,
+      "reward": 2.0,
+      "epsilon": 0.08173296152012616
+    },
+    {
+      "episode": 2700,
+      "reward": 2.0,
+      "epsilon": 0.07774582579656614
+    },
+    {
+      "episode": 2800,
+      "reward": 2.0,
+      "epsilon": 0.0739531924008604
+    },
+    {
+      "episode": 2900,
+      "reward": 2.0,
+      "epsilon": 0.07034557302908259
+    },
+    {
+      "episode": 3000,
+      "reward": 2.0,
+      "epsilon": 0.0669139422402057
+    },
+    {
+      "episode": 3100,
+      "reward": 2.0,
+      "epsilon": 0.06364971487650667
+    },
+    {
+      "episode": 3200,
+      "reward": 2.0,
+      "epsilon": 0.06054472458545943
+    },
+    {
+      "episode": 3300,
+      "reward": 2.0,
+      "epsilon": 0.05759120338938305
+    },
+    {
+      "episode": 3400,
+      "reward": 2.0,
+      "epsilon": 0.0547817622517329
+    },
+    {
+      "episode": 3500,
+      "reward": 2.0,
+      "epsilon": 0.052109372591416105
+    },
+    {
+      "episode": 3600,
+      "reward": 2.0,
+      "epsilon": 0.049567348698884406
+    },
+    {
+      "episode": 3700,
+      "reward": 2.0,
+      "epsilon": 0.0471493310100134
+    },
+    {
+      "episode": 3800,
+      "reward": 2.0,
+      "epsilon": 0.04484927019592325
+    },
+    {
+      "episode": 3900,
+      "reward": 2.0,
+      "epsilon": 0.042661412028937244
+    },
+    {
+      "episode": 4000,
+      "reward": 2.0,
+      "epsilon": 0.0405802829868163
+    },
+    {
+      "episode": 4100,
+      "reward": 2.0,
+      "epsilon": 0.03860067655925441
+    },
+    {
+      "episode": 4200,
+      "reward": 2.0,
+      "epsilon": 0.03671764022237715
+    },
+    {
+      "episode": 4300,
+      "reward": 2.0,
+      "epsilon": 0.03492646304865618
+    },
+    {
+      "episode": 4400,
+      "reward": 1.8,
+      "epsilon": 0.03322266392124287
+    },
+    {
+      "episode": 4500,
+      "reward": 2.0,
+      "epsilon": 0.03160198032323575
+    },
+    {
+      "episode": 4600,
+      "reward": 2.0,
+      "epsilon": 0.030060357673835157
+    },
+    {
+      "episode": 4700,
+      "reward": 2.0,
+      "epsilon": 0.028593939184706676
+    },
+    {
+      "episode": 4800,
+      "reward": 2.0,
+      "epsilon": 0.027199056211176187
+    },
+    {
+      "episode": 4900,
+      "reward": 2.0,
+      "epsilon": 0.025872219074117433
+    },
+    {
+      "episode": 5000,
+      "reward": 2.0,
+      "epsilon": 0.024610108329570595
+    },
+    {
+      "episode": 5100,
+      "reward": 2.0,
+      "epsilon": 0.02340956646425044
+    },
+    {
+      "episode": 5200,
+      "reward": 1.8,
+      "epsilon": 0.022267589996168076
+    },
+    {
+      "episode": 5300,
+      "reward": 1.8,
+      "epsilon": 0.02118132196060391
+    },
+    {
+      "episode": 5400,
+      "reward": 2.0,
+      "epsilon": 0.020148044762633367
+    },
+    {
+      "episode": 5500,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 5600,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 5700,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 5800,
+      "reward": 1.8,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 5900,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 6000,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 6100,
+      "reward": 1.8,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 6200,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 6300,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 6400,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 6500,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 6600,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 6700,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 6800,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 6900,
+      "reward": 1.8,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 7000,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 7100,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 7200,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 7300,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 7400,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 7500,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 7600,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 7700,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 7800,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 7900,
+      "reward": 1.8,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 8000,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 8100,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 8200,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 8300,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 8400,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 8500,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 8600,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 8700,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 8800,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 8900,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 9000,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 9100,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 9200,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 9300,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 9400,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 9500,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 9600,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 9700,
+      "reward": 1.8,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 9800,
+      "reward": 2.0,
+      "epsilon": 0.02
+    },
+    {
+      "episode": 9900,
+      "reward": 2.0,
+      "epsilon": 0.02
+    }
+  ],
+  "policy_agreement_with_rule": 1.0,
+  "limitation": "Reward và transitions do tác giả thiết kế; bài toán điều phối, không phải hiệu quả lâm sàng."
+}
