@@ -1,0 +1,50 @@
+{
+  "kb_id": "dialearn-v2",
+  "format": "ordered-cypher-v1",
+  "files": [
+    {
+      "name": "00_schema.cypher",
+      "statements": 1,
+      "sha256": "1a7a5b5db838cc81c9f826d642659786b98d3b6e6b512b253b990a15cd0ba360"
+    },
+    {
+      "name": "01_sources.cypher",
+      "statements": 20,
+      "sha256": "6a0a456e52291169d3c1a8b96cc6d0d81f4f78c106673e32ebafa2f7a512a001"
+    },
+    {
+      "name": "02_entities.cypher",
+      "statements": 138,
+      "sha256": "9af685e7bfab07e57d21a4de9c81ae826bebe9fb0b34fd70c37feba729e21c96"
+    },
+    {
+      "name": "03_web.cypher",
+      "statements": 47,
+      "sha256": "089d82949910c66d63026dc4594ef7e2eeac4836468304f89133d06e4919df24"
+    },
+    {
+      "name": "04_pdf.cypher",
+      "statements": 8,
+      "sha256": "179003a725cd9270f30003018dbb394734c456b5e139ef64aac2ec9399e8e287"
+    },
+    {
+      "name": "05_provenance.cypher",
+      "statements": 242,
+      "sha256": "36fd0457a2478b2192de21540ad474f2686e3c4132baadf322b84045bbbfacb3"
+    },
+    {
+      "name": "06_relations.cypher",
+      "statements": 7,
+      "sha256": "fec3fa0f568e63ec47a9a498a2631e8e3a3f119ebca618eb63422b8f74b4c99a"
+    },
+    {
+      "name": "07_evidence.cypher",
+      "statements": 9,
+      "sha256": "42618a8c7d36a52efe49c1c0670bc77a7fee0742e75110708c63d33b0536d3eb"
+    }
+  ],
+  "cards": 55,
+  "sources": 20,
+  "typed_relations": 7,
+  "note": "Generated from curated JSON inputs. Import in listed order into the demo database."
+}

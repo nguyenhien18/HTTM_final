@@ -1,6 +1,48 @@
 # DiaLearn MAS 2.3
 
+## Báo cáo mới nhất
+
+[Tải báo cáo Word cập nhật ngày 27/11/2026](reports/Bao_cao_DiaLearn_MAS_Nguyen_Van_Hien_Nguon_KB_Anh_Code.docx).
+Bản này có bảng link của 18 nguồn web và 2 tài liệu PDF dùng xây dựng KB,
+nguồn của hai bộ dữ liệu huấn luyện, ảnh chụp code trong JupyterLab và ảnh demo ứng dụng.
+
 Nguyễn Văn Hiển · B23DCCN290 · Project 01.
+
+## Làm việc bằng Jupyter Notebook và KB Cypher
+
+Chạy **`run_notebooks.bat`** để mở bốn notebook trong JupyterLab, chọn kernel
+**Python (DiaLearn MAS)**. Máy mới cài thêm bằng `setup_notebooks.bat`.
+
+1. **P1**: dữ liệu, MLP phân loại/hồi quy, baseline và năm seed.
+2. **P2**: biên soạn KB, tạo tám tệp Cypher, nạp Neo4j và đánh giá truy xuất.
+3. **P3**: Masked MLP, huấn luyện Q-learning và so sánh khảo sát.
+4. **P4**: hệ agent, hội thoại, API, audit và demo dịch vụ thật.
+
+Code thực nghiệm, bảng và biểu đồ nằm trong các cell. Xem hướng dẫn ở
+[notebooks/README.md](notebooks/README.md). Notebook đã có output của lần chạy
+kiểm chứng; mặc định các phần demo dịch vụ ngoài được tắt và ghi rõ trong output.
+
+Ứng dụng lấy **nội dung KB và quan hệ bằng chứng từ `data/kb/*.cypher`**, theo thứ
+tự trong manifest. `app/cypher_kb.py` dựng đồ thị từ tập con Cypher được hỗ trợ,
+khôi phục snapshot rồi đồng bộ Neo4j khi chạy chế độ đầy đủ. Các JSON tri thức là
+tư liệu đầu vào của P2, không còn là nguồn KB ứng dụng đọc khi khởi động.
+
+Tám tệp: `00_schema`, `01_sources`, `02_entities`, `03_web`, `04_pdf`,
+`05_provenance`, `06_relations`, `07_evidence` (đuôi `.cypher`). Có 472 câu lệnh,
+213 nút và 256 cạnh; bản gộp cũ vẫn được xuất để tương thích kiểm chứng trước đây.
+Xem [data/kb/README.md](data/kb/README.md).
+
+```bat
+.venv\Scripts\python scripts\export_kb.py
+.venv\Scripts\python scripts\import_kb.py
+.venv\Scripts\python scripts\import_kb.py --load
+.venv\Scripts\python tools\verify_cypher_bundle.py
+.venv\Scripts\python tools\verify_notebooks.py
+```
+
+`--load` nạp vào Neo4j đã cấu hình; không có cờ này chỉ kiểm tra file/hash.
+Truy vấn demo nằm riêng trong `data/cypher_queries.cypher`. Các artifact mô hình
+đang phục vụ được giữ nguyên; đổi cách tổ chức không làm thay đổi số liệu mô hình.
 
 Bản 2.0 bổ sung RAG có LLM cục bộ, embedding đa ngôn ngữ, kho Neo4j có đường dẫn nguồn, Supervisor và Critic với vòng truy xuất/sửa có giới hạn, hội thoại tổng hợp và tiến trình SSE. MLP, Masked MLP và hai chính sách Q-learning đã huấn luyện tiếp tục phục vụ dự đoán và khảo sát. Không cần API key.
 
@@ -36,7 +78,10 @@ KB gồm **55 thẻ tiếng Việt từ 18 trang web và 2 tài liệu PDF**. Da
 
 Schema: `Document -MENTIONS-> Entity` và `Document -SOURCED_FROM-> Source`. Bản 2.2 thêm 7 quan hệ chuyên ngành được biên soạn từ thẻ bằng chứng, gồm `MAY_CAUSE_COMPLICATION` và `ASSESSED_WITH`. Khi chọn Đồ thị hoặc Kết hợp, truy xuất có thể đi từ thực thể qua quan hệ, cạnh `SUPPORTED_BY`, thẻ kiến thức và nguồn. Chỉ thẻ đi vào kết quả truy xuất mới hiện trong **Đường đi tìm bằng chứng**. Các nút thuộc namespace `dialearn-v2` và đồng bộ trong một giao dịch.
 
-- `data/knowledge.json`: 16 thẻ gốc.
+- `data/kb/*.cypher`: tám tệp KB mà ứng dụng nạp khi khởi động.
+- `data/kb/manifest.json`: thứ tự, số câu lệnh và hash của từng tệp Cypher.
+- `data/cypher_queries.cypher`: truy vấn chỉ đọc để trình diễn trên Neo4j Browser.
+- `data/knowledge.json`: tư liệu biên soạn của 16 thẻ gốc.
 - `data/kb_ingest_sources.json`: danh mục URL nguồn của pipeline.
 - `data/kb_passages.json`: mục/trang được chọn, bản tóm lược tiếng Việt và thực thể của từng thẻ.
 - `data/kb_imported.json`: 39 thẻ nhập được và vị trí nguồn bổ sung của K04/K09.
@@ -45,9 +90,10 @@ Schema: `Document -MENTIONS-> Entity` và `Document -SOURCED_FROM-> Source`. B�
 - `data/knowledge_graph.cypher`: bản xuất có thể đọc/nhập bằng Cypher.
 - `scripts/build_kb.py`: tái tạo các bản tóm lược đã biên soạn.
 - `scripts/ingest_kb.py`: tải nguồn, lọc cấu trúc HTML, đọc PDF theo trang, kiểm tra đoạn được chọn và tạo dữ liệu nhập.
-- `scripts/export_kb.py`: xuất Cypher và danh mục nguồn.
+- `scripts/export_kb.py`: xuất tám tệp Cypher, bản gộp và danh mục nguồn.
+- `scripts/import_kb.py`: kiểm tra bộ tệp hoặc nạp vào Neo4j thật.
 
-Ứng dụng sử dụng dữ liệu đã tạo sẵn. Khi muốn nhập lại từ nguồn, cài gói bổ sung một lần và chạy:
+Ứng dụng sử dụng bộ Cypher đã tạo sẵn. Khi muốn nhập lại từ nguồn, cài gói bổ sung một lần và chạy:
 
 ```bat
 .venv\Scripts\python -m pip install -r requirements-kb.txt

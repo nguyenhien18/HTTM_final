@@ -9,7 +9,7 @@ from uuid import uuid4
 from .agents import Context, NOTICE
 from .intake import IntakeAgent, parse_answer, validate_partial
 from .models import ValidationError
-from .retrieval import normalize
+from .retrieval import in_domain, normalize
 import re
 
 
@@ -230,8 +230,10 @@ class ConversationCoordinator:
                 return result | {'trace': ctx.trace, 'request_id': ctx.request_id}
         if session.finished:
             prediction = self.intake.model.predict(session.features)
-            question = session.original_question if wants_assessment else message
-            if not any(x in normalize(question) for x in ['xet nghiem', 'an ', 'trieu chung', 'hba1c', 'thuoc', 'van dong']):
+            question = session.original_question if decision is not None else message
+            # Supply general knowledge only when completing an assessment without
+            # a domain question. Later messages must keep their requested subject.
+            if decision is not None and not in_domain(question):
                 question = 'Triệu chứng và xét nghiệm chẩn đoán tiểu đường'
             result = self._qa(session, question, method, on_event, prediction)
             result.update(profile=dict(session.features), pending_field=None, assessment_complete=True)
@@ -252,6 +254,11 @@ PROFILE_ALIASES = {
     'stiffness': ['cung co'], 'alopecia': ['rung toc'], 'obesity': ['beo phi'],
 }
 
+PROFILE_QUESTION = re.compile(
+    r'\?|\b(?:lieu|co phai|tai sao|vi sao|the nao|la gi|bao nhieu|may tuoi)\b'
+    r'|\b(?:khong|chua|a|ha|nhi)(?:\s+(?:a|ha|nhi|vay|the|bac si))*\s*[.!;,]*$'
+)
+
 
 def extract_profile(message):
     """Extract explicitly stated facts only; unknown features stay unknown."""
@@ -259,22 +266,30 @@ def extract_profile(message):
     features = {}
     if not re.search(r'\b(toi|minh|em|benh nhan|\d+\s*tuoi)\b', text):
         return features
-    age = re.search(r'\b(\d{1,3})\s*tuoi\b', text)
-    if age:
-        features['age'] = int(age[1])
-    gender = re.search(r'(?:^|[,;]|gioi tinh|toi la|\d{1,3}\s*tuoi)\s*(nam|nu)\b', text)
-    if gender:
-        features['gender'] = int(gender[1] == 'nam')
-    for field, aliases in PROFILE_ALIASES.items():
-        for alias in aliases:
-            found = re.search(r'\b' + alias + r'\b', text)
-            if not found:
+    for sentence in re.split(r'(?<=[.!?;])', text):
+        question = bool(PROFILE_QUESTION.search(sentence))
+        for statement in re.split(r'(?<=,)', sentence):
+            if PROFILE_QUESTION.search(statement):
                 continue
-            prefix = text[max(0, found.start() - 30):found.start()]
-            negative = re.search(r'\b(khong|chua)\s+(?:(?:bi|co|thay|cam thay)\s+){0,3}$', prefix)
-            # Questions and uncertainty must not become measured facts.
-            if re.search(r'co le|co the|khong chac|khong biet|khong ro|neu toi', prefix):
+            age = re.search(r'\b(\d{1,3})\s*tuoi\b', statement)
+            if age:
+                features['age'] = int(age[1])
+            gender = re.search(r'(?:^|gioi tinh|toi la|\d{1,3}\s*tuoi)\s*(nam|nu)\b', statement)
+            if gender:
+                features['gender'] = int(gender[1] == 'nam')
+            # A question may enumerate symptoms across commas. Keep separately
+            # stated demographics, but never turn that list into symptom facts.
+            if question:
                 continue
-            features[field] = 0 if negative else 1
-            break
+            for field, aliases in PROFILE_ALIASES.items():
+                for alias in aliases:
+                    found = re.search(r'\b' + alias + r'\b', statement)
+                    if not found:
+                        continue
+                    prefix = statement[max(0, found.start() - 30):found.start()]
+                    negative = re.search(r'\b(khong|chua)\s+(?:(?:bi|co|thay|cam thay)\s+){0,3}$', prefix)
+                    if re.search(r'co le|co the|khong chac|khong biet|khong ro|neu toi', prefix):
+                        continue
+                    features[field] = 0 if negative else 1
+                    break
     return dict(validate_partial(features))

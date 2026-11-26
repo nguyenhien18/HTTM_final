@@ -176,6 +176,95 @@ def test_profile_extraction_does_not_fill_unknowns():
     assert extract_profile('Tôi có thể bị khát nhiều không?') == {}
 
 
+@pytest.mark.parametrize('message,expected', [
+    ('Tôi có tiểu nhiều không?', {}),
+    ('Tôi có tiểu nhiều không', {}),
+    ('Tôi có khát nhiều và nhìn mờ không?', {}),
+    ('Tôi có tiểu nhiều, khát nhiều không?', {}),
+    ('Liệu tôi có tiểu nhiều', {}),
+    ('Có phải tôi tiểu nhiều', {}),
+    ('Tôi tiểu nhiều là gì?', {}),
+    ('Tôi 45 tuổi, nam. Tôi có tiểu nhiều không?', {'age': 45, 'gender': 1}),
+    ('Tôi 45 tuổi, nam, tôi có tiểu nhiều không?', {'age': 45, 'gender': 1}),
+    ('Tôi không tiểu nhiều. Tôi có khát nhiều không?', {'polyuria': 0}),
+    ('Tôi có tiểu nhiều không? Tôi có khát nhiều.', {'polydipsia': 1}),
+    ('Tôi có tiểu nhiều không? Tôi có tiểu nhiều.', {'polyuria': 1}),
+    ('Tôi có tiểu nhiều và khát nhiều.', {'polyuria': 1, 'polydipsia': 1}),
+    ('Tôi không bị tiểu nhiều.', {'polyuria': 0}),
+])
+def test_profile_questions_are_not_recorded_as_facts(message, expected):
+    assert extract_profile(message) == expected
+
+
+def test_consult_question_does_not_start_a_survey_or_modify_profile(client):
+    state = client.post('/api/sessions', json={'kind': 'consult'}).json()
+    id = state['session_id']
+    try:
+        response = client.post(f'/api/sessions/{id}/messages', json={
+            'turn': 1, 'message': 'Tôi có tiểu nhiều không?'})
+        assert response.status_code == 200
+        result = response.json()
+        assert result.get('profile', {}) == {}
+        assert result['status'] == 'answer'
+        assert result['resolved_question'] == 'Tôi có tiểu nhiều không?'
+        assert not result.get('pending_field')
+        assert client.get(f'/api/sessions/{id}').json()['profile'] == {}
+    finally:
+        client.delete(f'/api/sessions/{id}')
+
+
+def test_consult_question_does_not_consume_a_pending_answer(client):
+    state = client.post('/api/sessions', json={'kind': 'consult', 'strategy': 'fixed'}).json()
+    id = state['session_id']
+    try:
+        state = client.post(f'/api/sessions/{id}/messages', json={
+            'turn': 1, 'message': 'Tôi 45 tuổi, nam, không tiểu nhiều, có khát nhiều.'}).json()
+        assert state['pending_field'] == 'weight_loss'
+        response = client.post(f'/api/sessions/{id}/messages', json={
+            'turn': 2, 'message': 'Tôi có sụt cân không?'})
+        assert response.status_code == 422
+        snapshot = client.get(f'/api/sessions/{id}').json()
+        assert snapshot['profile'] == state['profile']
+        assert snapshot['pending_field'] == state['pending_field']
+        assert snapshot['turn'] == 1
+    finally:
+        client.delete(f'/api/sessions/{id}')
+
+
+@pytest.mark.parametrize('initial_message,expected_query', [
+    ('Tôi muốn làm khảo sát.', 'Triệu chứng và xét nghiệm chẩn đoán tiểu đường'),
+    ('Biến chứng mắt là gì?', 'Biến chứng mắt là gì?'),
+    ('Insulin là gì?', 'Insulin là gì?'),
+])
+def test_consult_preserves_questions_after_assessment(client, initial_message, expected_query):
+    sample = client.get('/api/examples/classifier').json()[0]
+    state = client.post('/api/sessions', json={
+        'kind': 'consult', 'features': sample['features']}).json()
+    id = state['session_id']
+    try:
+        state = client.post(f'/api/sessions/{id}/messages', json={
+            'turn': 1, 'message': initial_message}).json()
+        assert state['assessment_complete'] and state['sources']
+        assert state['resolved_question'] == expected_query
+        prediction = state['prediction']
+        for question in ['Biến chứng mắt là gì?', 'Insulin là gì?',
+                         'Tôi có bị tiểu nhiều không?', 'Giá vàng hôm nay bao nhiêu?']:
+            response = client.post(f'/api/sessions/{id}/messages', json={
+                'turn': state['turn'] + 1, 'message': question})
+            assert response.status_code == 200
+            state = response.json()
+            assert state['resolved_question'] == question
+            assert state['prediction'] == prediction
+            assert state['profile'] == sample['features']
+            if question.startswith('Giá vàng'):
+                assert state['status'] == 'abstain' and not state['sources']
+            else:
+                assert state['status'] == 'answer' and state['sources']
+                assert state['retrieval']['query'] == question
+    finally:
+        client.delete(f'/api/sessions/{id}')
+
+
 def test_unrelated_sessions_do_not_share_a_long_running_lock():
     store = SessionStore()
     first, second = store.create('qa', 'rl'), store.create('qa', 'rl')

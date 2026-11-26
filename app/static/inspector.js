@@ -113,7 +113,7 @@ window.renderInspector = function(result) {
     const groups = [...sourceGroups.values()];
     const catalog = $('#kb-catalog');
     const counts = kb.stats;
-    catalog.innerHTML = `<p class="small">${counts.web_sources} trang web · ${counts.pdf_sources} tài liệu PDF · ${counts.documents} thẻ</p><label for="kb-source-filter">Lọc theo nguồn</label><select id="kb-source-filter"><option value="">Tất cả nguồn</option>${groups.map((cards, i) => `<option value="${i}">${esc(cards[0].source_title)} (${cards.length})</option>`).join('')}</select><div id="kb-cards"></div>`;
+    catalog.innerHTML = `<p class="small">${counts.web_sources} trang web · ${counts.pdf_sources} tài liệu PDF · ${counts.documents} thẻ${counts.kb_source === 'cypher' ? ` · KB nạp từ ${Number(counts.kb_files)} tệp Cypher` : ''}</p><label for="kb-source-filter">Lọc theo nguồn</label><select id="kb-source-filter"><option value="">Tất cả nguồn</option>${groups.map((cards, i) => `<option value="${i}">${esc(cards[0].source_title)} (${cards.length})</option>`).join('')}</select><div id="kb-cards"></div>`;
     const sourceFilter = $('#kb-source-filter');
     const renderCards = () => {
       const cards = sourceFilter.value === '' ? kb.cards : groups[Number(sourceFilter.value)];

@@ -3,16 +3,17 @@ import hashlib
 import json
 import re
 import sqlite3
-import unicodedata
 
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 from . import settings
 from .llm import LLMUnavailable, Ollama
+from .kb_text import normalize, canonical_query
+from .cypher_kb import load_snapshot
 from .semantic_graph import (
     BROAD_QUESTION, PATH_MATCH, PATH_RETURN, RELATION_LABELS, TYPED_EDGES,
-    graph_link_counts, load_relations, local_paths, relation_terms,
+    graph_link_counts, validate_relations, local_paths, relation_terms,
 )
 
 KB_ID = 'dialearn-v2'
@@ -28,21 +29,6 @@ TOPICS = {
 OUTSIDE = re.compile(r'\b(gia vang|lai suat|co phieu|chung khoan|bong da|thoi tiet|ve may bay|thu do|lap trinh|viet code|java udp|mua may tinh)\b')
 
 
-def normalize(value):
-    value = unicodedata.normalize('NFD', str(value).lower().replace('đ', 'd'))
-    return re.sub(r'\s+', ' ', ''.join(c for c in value if unicodedata.category(c) != 'Mn')).strip()
-
-
-def canonical_query(value):
-    text = normalize(value)
-    for before, after in [('benh dai thao duong', 'tieu duong'), ('dai thao duong', 'tieu duong'),
-                          ('diabetes', 'tieu duong'), ('an gi', 'an uong dinh duong'),
-                          ('tap gi', 'van dong the duc'), ('duong huyet', 'glucose'),
-                          ('am tham', 'khong trieu chung tien trien cham')]:
-        text = re.sub(r'(?<!\w)' + re.escape(before) + r'(?!\w)', after, text)
-    return text
-
-
 def query_topics(question):
     text = canonical_query(question)
     return [name for name, (pattern, _) in TOPICS.items() if re.search(r'\b(?:' + pattern + r')\b', text)]
@@ -54,24 +40,18 @@ def in_domain(question):
 
 
 def load_cards(data_dir):
-    originals = json.loads((data_dir / 'knowledge.json').read_text(encoding='utf-8'))
-    imported = data_dir / 'kb_imported.json'
-    if not imported.is_file():
-        return originals
-    extra = json.loads(imported.read_text(encoding='utf-8'))
-    locators = extra['original_locators']
-    return [c | locators.get(c['id'], {}) for c in originals] + extra['cards']
+    return load_snapshot(data_dir / 'kb')[0]
 
 
 class KnowledgeStore:
     def __init__(self, backend=None, llm=None):
         self.backend = backend or settings.GRAPH_BACKEND
         self.llm = llm or Ollama()
-        self.cards = load_cards(settings.DATA)
+        self.cards, relations = load_snapshot(settings.DATA / 'kb')
         if len({c['id'] for c in self.cards}) != len(self.cards):
             raise ValueError('ID tri thức bị trùng.')
         self.by_id = {c['id']: c for c in self.cards}
-        self.relations = load_relations(settings.DATA / 'kb_relations.json', self.by_id, canonical_query)
+        self.relations = validate_relations(relations, self.by_id, canonical_query)
         self.card_topics = {c['id']: [t for t, (_, ids) in TOPICS.items() if c['id'] in ids] or c.get('topics', ['overview']) for c in self.cards}
         self.aliases = sorted({canonical_query(e) for c in self.cards for e in c['entities']} |
                               {r[k] for r in self.relations for k in ('subject_key', 'object_key')})
@@ -382,6 +362,7 @@ class KnowledgeStore:
             except Exception:
                 connected = False
         return {'backend': self.backend, 'connected': connected, 'documents': len(self.cards),
+                'kb_source': 'cypher', 'kb_files': 8,
                 'entities': len(self.aliases), 'sources': len({c['url'] for c in self.cards}),
                 'web_sources': len({c['url'] for c in self.cards if c['kind'] == 'web'}),
                 'pdf_sources': len({c['url'] for c in self.cards if c['kind'] == 'book'}),

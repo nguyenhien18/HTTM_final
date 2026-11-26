@@ -7,3 +7,5 @@ node_modules/
 submission/
 tmp/
 .runtime-v2/
+.ipynb_checkpoints/
+~$*

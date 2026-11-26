@@ -5,7 +5,8 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from app.knowledge import KB_ID, canonical_query, load_cards
+from app.knowledge import KB_ID, canonical_query
+from scripts.kb_authoring import load_curated_cards
 from app.semantic_graph import TYPED_EDGES, load_relations
 from app.settings import DATA
 
@@ -14,8 +15,85 @@ def literal(value):
     return json.dumps(value, ensure_ascii=False)
 
 
+def modular_exports(cards, relations):
+    """Order declarations before edges so all eight files can be imported in order."""
+    names = ['00_schema', '01_sources', '02_entities', '03_web', '04_pdf',
+             '05_provenance', '06_relations', '07_evidence']
+    groups = {name + '.cypher': [] for name in names}
+    groups['00_schema.cypher'].append(
+        'CREATE CONSTRAINT dl_uid IF NOT EXISTS FOR (n:DLNode) REQUIRE n.uid IS UNIQUE;')
+    sources, entities = {}, {}
+    for card in cards:
+        source = KB_ID + ':source:' + hashlib.sha256(card['url'].encode()).hexdigest()[:16]
+        uid = KB_ID + ':doc:' + card['id']
+        sources[source] = card
+        for entity in card['entities']:
+            entities[canonical_query(entity)] = entity
+        group = '04_pdf.cypher' if card['kind'] == 'book' else '03_web.cypher'
+        groups[group].append(
+            f'MERGE (d:DLNode:DLDocument {{uid:{literal(uid)}}}) SET d.kb_id={literal(KB_ID)},'
+            f'd.kind="document",d.card_id={literal(card["id"])},d.label={literal(card["title"])},'
+            f'd.text={literal(card["text"])},d.url={literal(card["url"])},'
+            f'd.body={literal(json.dumps(card, ensure_ascii=False))},d.locator={literal(card["locator"])},'
+            f'd.source_link={literal(card.get("source_link"))},d.passage_sha256={literal(card.get("passage_sha256"))};')
+        groups['05_provenance.cypher'].append(
+            f'MATCH (d:DLDocument {{uid:{literal(uid)}}}),(s:DLSource {{uid:{literal(source)}}}) '
+            'MERGE (d)-[:SOURCED_FROM]->(s);')
+        for entity in card['entities']:
+            entity_uid = KB_ID + ':entity:' + canonical_query(entity)
+            groups['05_provenance.cypher'].append(
+                f'MATCH (d:DLDocument {{uid:{literal(uid)}}}),(e:DLEntity {{uid:{literal(entity_uid)}}}) '
+                'MERGE (d)-[:MENTIONS]->(e);')
+    for row in relations:
+        entities[row['subject_key']] = row['subject']
+        entities[row['object_key']] = row['object']
+    for source, card in sources.items():
+        groups['01_sources.cypher'].append(
+            f'MERGE (s:DLNode:DLSource {{uid:{literal(source)}}}) SET s.kb_id={literal(KB_ID)},'
+            f's.kind="source",s.label={literal(card["source_title"])},s.url={literal(card["url"])},'
+            f's.source_kind={literal(card["kind"])};')
+    for normalized, label in entities.items():
+        uid = KB_ID + ':entity:' + normalized
+        groups['02_entities.cypher'].append(
+            f'MERGE (e:DLNode:DLEntity {{uid:{literal(uid)}}}) SET e.kb_id={literal(KB_ID)},'
+            f'e.kind="entity",e.name={literal(normalized)},e.label={literal(label)};')
+    for row in relations:
+        source = literal(KB_ID + ':entity:' + row['subject_key'])
+        target = literal(KB_ID + ':entity:' + row['object_key'])
+        key = f'kb_id:{literal(KB_ID)},relation_id:{literal(row["id"])}'
+        groups['06_relations.cypher'].append(
+            f'MATCH (a:DLEntity {{uid:{source}}}),(b:DLEntity {{uid:{target}}}) '
+            f'MERGE (a)-[r:{row["type"]} {{{key}}}]->(b) SET r.keywords={literal(row["keywords"])};')
+        for card_id in row['evidence']:
+            doc = literal(KB_ID + ':doc:' + card_id)
+            groups['07_evidence.cypher'].append(
+                f'MATCH (b:DLEntity {{uid:{target}}}),(d:DLDocument {{uid:{doc}}}) '
+                f'MERGE (b)-[:SUPPORTED_BY {{{key}}}]->(d);')
+    return groups
+
+
+def write_modular_exports(cards, relations, directory=None):
+    """Generate the notebook/demo bundle without changing the legacy export."""
+    directory = Path(directory) if directory is not None else DATA / 'kb'
+    directory.mkdir(parents=True, exist_ok=True)
+    groups = modular_exports(cards, relations)
+    manifest = {'kb_id': KB_ID, 'format': 'ordered-cypher-v1', 'files': [],
+                'cards': len(cards), 'sources': len({c['url'] for c in cards}),
+                'typed_relations': len(relations),
+                'note': 'Generated from curated JSON inputs. Import in listed order into the demo database.'}
+    for name, statements in groups.items():
+        text = (f'// DiaLearn MAS | {name} | namespace {KB_ID}\n'
+                '// Import files in manifest order. MERGE allows repeated import.\n\n'
+                + '\n\n'.join(statements) + '\n')
+        (directory / name).write_bytes(text.encode('utf-8'))
+        manifest['files'].append({'name': name, 'statements': len(statements),
+                                  'sha256': hashlib.sha256(text.encode('utf-8')).hexdigest()})
+    (directory / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding='utf-8')
+    return manifest
+
+
 def main():
-    cards = load_cards(DATA)
+    cards = load_curated_cards(DATA)
     lines = ['// DiaLearn 2.2: web/PDF sources, typed links and evidence paths.',
              '// Upserts only. Runtime loader performs atomic namespace-scoped synchronization.',
              'CREATE CONSTRAINT dl_uid IF NOT EXISTS FOR (n:DLNode) REQUIRE n.uid IS UNIQUE;']
@@ -57,7 +135,9 @@ def main():
     lines.append(f'MATCH p=(a:DLEntity {{kb_id:{literal(KB_ID)}}})-[r:{TYPED_EDGES}]->(b:DLEntity)-[e:SUPPORTED_BY]->(d:DLDocument)-[:SOURCED_FROM]->(s:DLSource) WHERE r.relation_id=e.relation_id RETURN p;')
     (DATA / 'knowledge_graph.cypher').write_text('\n\n'.join(lines) + '\n', encoding='utf-8')
     (DATA / 'knowledge_sources.json').write_text(json.dumps(list(sources.values()), ensure_ascii=False, indent=2), encoding='utf-8')
+    manifest = write_modular_exports(cards, relations)
     print(f'Exported {len(cards)} cards from {len(sources)} sources.')
+    print(f'Also wrote {len(manifest["files"])} ordered Cypher files in {DATA / "kb"}.')
 
 
 if __name__ == '__main__':

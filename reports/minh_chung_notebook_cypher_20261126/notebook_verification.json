@@ -1,0 +1,45 @@
+{
+  "checked_at": "2026-11-26T22:08:51.104262+07:00",
+  "python": "3.13.6",
+  "passed": true,
+  "checks": [
+    {
+      "notebook": "P1_Du_lieu_va_Deep_Learning.ipynb",
+      "passed": true,
+      "seconds": 6.357,
+      "code_cells": 8,
+      "code_sha256": "56d38b95785e8651a72e0c21fc76c20adce33b10d8a21a7cb171c10b4f667a27",
+      "outputs": 13
+    },
+    {
+      "notebook": "P2_KB_Cypher_va_RAG.ipynb",
+      "passed": true,
+      "seconds": 3.459,
+      "code_cells": 9,
+      "code_sha256": "87cad2262f6e6c3e6b47a3d8f07bb9e815d31157b5038f10d0dfc8c706060fba",
+      "outputs": 22
+    },
+    {
+      "notebook": "P3_Masked_MLP_va_Q_Learning.ipynb",
+      "passed": true,
+      "seconds": 7.568,
+      "code_cells": 12,
+      "code_sha256": "0216a014c37cf84cb129a5aac12d3349276f88c51b53dbbc28eeba6f1ea9cd19",
+      "outputs": 9
+    },
+    {
+      "notebook": "P4_He_Agent_Demo_va_Danh_gia.ipynb",
+      "passed": true,
+      "seconds": 3.715,
+      "code_cells": 9,
+      "code_sha256": "a2b4c06b5636b257ff7cdc87b5439aaeaf552e0f84e9c3eb037783775005f573",
+      "outputs": 15
+    }
+  ],
+  "output_isolation": true,
+  "verification_directory": "tmp\\notebook_verification\\20261126_220829",
+  "production_models_changed": false,
+  "saved_predictions_reproduced": true,
+  "prediction_absolute_tolerance": 1e-10,
+  "live_services_in_notebook_run": false
+}

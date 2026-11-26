@@ -21,7 +21,10 @@ BROAD_QUESTION = re.compile(r'\b(?:bien chung (?:nao|gi|thuong gap)|cac bien chu
 def load_relations(path, by_id, canonicalize):
     if not path.exists():
         return []
-    relations = json.loads(path.read_text(encoding='utf-8'))
+    return validate_relations(json.loads(path.read_text(encoding='utf-8')), by_id, canonicalize)
+
+
+def validate_relations(relations, by_id, canonicalize):
     ids = set()
     for row in relations:
         evidence = row['evidence']
