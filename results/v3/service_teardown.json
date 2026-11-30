@@ -1,0 +1,15 @@
+{
+  "version": "3.0.0",
+  "checked_on": "2026-11-30",
+  "status": "PASS",
+  "scope": "Only the Neo4j/Ollama portable processes started for this task; original services were not running.",
+  "identity_verified": true,
+  "method": "scripts/services.py stop: check recorded PID and project command path before stopping descendants; fail on PowerShell errors; handle parent exit races.",
+  "command_exit_code": 0,
+  "http_after_stop": {
+    "http://127.0.0.1:7474": "URLError (not listening)",
+    "http://127.0.0.1:11434/api/tags": "URLError (not listening)"
+  },
+  "permission_note": "Windows sandbox could not stop the background processes; verified stop completed with process permissions. No unrelated services stopped.",
+  "temporary_api_servers": "Owned local/full audit servers were terminated after verification. Launch run_local.bat or run_full.bat to use the application."
+}

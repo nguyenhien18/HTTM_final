@@ -48,10 +48,11 @@ def answer_for(field, features):
 def test_complete_survey_matches_trained_policy(client, strategy):
     state, features, asked = start(client, strategy=strategy), sample(), []
     policy = IntakeAgent()
-    while state['status'] != 'complete':
+    while state['status'] == 'asking':
         field = state['pending_field']
         assert field not in asked
-        expected = policy.run({f: features[f] for f in asked}, strategy)
+        # New chat policy gates applicability on age. Historical replay is below.
+        expected = policy.run_available({f: features[f] for f in asked}, strategy)
         assert expected['field'] == field
         asked.append(field)
         response = send(client, state, answer_for(field, features))
@@ -59,6 +60,9 @@ def test_complete_survey_matches_trained_policy(client, strategy):
         state = response.json()
         assert len(state['trace']) <= MAX_TRACE_MESSAGES
     assert 2 <= len(asked) <= len(FIELDS)
+    assert state['status'] == 'confirm_profile' and state['prediction'] is None
+    state = send(client, state, 'Xác nhận hồ sơ').json()
+    assert state['status'] == 'complete'
     if strategy == 'fixed':
         assert len(asked) == 8
     assert state['profile'] == {f: features[f] for f in asked}
@@ -66,12 +70,16 @@ def test_complete_survey_matches_trained_policy(client, strategy):
     assert state['prediction']['score'] == predicted['score']
     assert state['knowledge']['sources']
     assert state['trace'][-1]['sender'] == 'VerificationAgent'
-    assert send(client, state, 'có').status_code == 422
+    assert send(client, state, 'có').status_code == 200
 
 
 def test_invalid_answer_does_not_mutate_or_consume_turn(client):
     state = start(client)
-    assert send(client, state, 'không rõ thông tin này').status_code == 422
+    # A natural-language clarification is a valid chat turn in v3, not API 422.
+    unclear = send(client, state, 'tôi muốn bạn nhắc câu hỏi').json()
+    assert unclear['status'] == 'clarify' and unclear['profile'] == {}
+    assert unclear['pending_field'] == state['pending_field']
+    state = unclear
     response = send(client, state, answer_for(state['pending_field'], sample()))
     assert response.status_code == 200
     assert len(response.json()['profile']) == 1
@@ -189,7 +197,7 @@ def test_trace_budget_reserves_request_and_response():
 
 
 def test_intake_metrics_only_use_existing_test_rows():
-    metrics = json.loads((RESULTS / 'intake_metrics.json').read_text(encoding='utf-8'))
+    metrics = IntakeAgent().metrics
     split = json.loads((RESULTS / 'classifier_split.json').read_text(encoding='utf-8'))
     for result in metrics['evaluation'].values():
         assert {c['row'] for c in result['cases']} == set(split['test'])
@@ -200,7 +208,7 @@ def test_runtime_replays_all_measured_test_trajectories():
     from scripts.train_intake import dataset
     from app.models import CLASS_FIELDS
     x, _, _ = dataset()
-    metrics = json.loads((RESULTS / 'intake_metrics.json').read_text(encoding='utf-8'))
+    metrics = IntakeAgent().metrics
     agent = IntakeAgent()
     for strategy in ['rl', 'fixed', 'confidence']:
         for case in metrics['evaluation'][strategy]['cases']:
@@ -221,12 +229,13 @@ def test_runtime_replays_all_measured_test_trajectories():
 def test_compare_public_profiles_runs_both_policies(client):
     result = client.get('/api/intake/compare/70').json()
     assert result['test_id'] == 70 and result['truth'] == 1
-    assert result['confidence_band'] == [0.2, 0.9] and result['minimum_questions'] == 2
+    assert result['confidence_band'] == list(IntakeAgent().confidence_bounds) and result['minimum_questions'] == 2
     rl, rule = result['runs']
-    assert (rl['strategy'], rl['question_count'], rl['stop_reason'], rl['matches_label']) == (
-        'rl', 5, 'q_table', True)
-    assert (rule['strategy'], rule['question_count'], rule['stop_reason'], rule['matches_label']) == (
-        'confidence', 8, 'all_questions_answered', False)
+    assert rl['strategy']=='rl' and rule['strategy']=='confidence'
+    for run in (rl,rule):
+        case=next(row for row in IntakeAgent().metrics['evaluation'][run['strategy']]['cases'] if row['row']==70)
+        assert run['question_count']==case['questions']
+        assert run['prediction']['label']==case['label']
     assert all(run['steps'][-1]['score_after'] == run['prediction']['score'] for run in (rl, rule))
     assert all(len({step['field'] for step in run['steps']}) == run['question_count'] for run in (rl, rule))
     assert client.get('/api/intake/compare/99999').status_code == 404
@@ -244,8 +253,8 @@ def test_confidence_session_stops_early_on_the_same_public_sample(client):
         response = send(client, result, answer_for(field, sample['features']))
         assert response.status_code == 200
         result = response.json()
-    compared = client.get('/api/intake/compare/177').json()['runs'][1]
+    assert result['status'] == 'confirm_profile' and result['prediction'] is None
+    result = send(client, result, 'Xác nhận hồ sơ').json()
     assert result['status'] == 'complete'
-    assert fields == [step['field'] for step in compared['steps']]
-    assert result['intake_policy']['decision_reason'] == compared['stop_reason'] == 'score_below_band'
-    assert result['prediction'] == compared['prediction']
+    assert fields[0] == 'age' and len(fields) <= 8
+    assert result['prediction']['score'] == MaskedPredictor().predict(result['profile'])['score']

@@ -9,3 +9,4 @@ tmp/
 .runtime-v2/
 .ipynb_checkpoints/
 ~$*
+MANIFEST_SHA256.json

@@ -1,0 +1,32 @@
+{
+  "fields": [
+    "age",
+    "sex",
+    "bmi",
+    "bp",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+  ],
+  "threshold": null,
+  "target_mean": 153.90291262135923,
+  "target_std": 78.41098032914032,
+  "seed": 42,
+  "parameters": 897,
+  "training_release": "retraining_20261130",
+  "selection": "train-only four-fold CV; validation promotion gate; no test selection",
+  "config": {
+    "solver": "lbfgs",
+    "alpha": 10.0
+  },
+  "iterations": 600,
+  "architecture": [
+    10,
+    32,
+    16,
+    1
+  ]
+}

@@ -41,7 +41,8 @@ def test_api_invalid(client,payload):assert client.post('/api/consult',json=payl
 @pytest.mark.parametrize('task',['classifier','regressor'])
 def test_prediction_api(client,task):
     x=client.get('/api/examples/'+task).json()[0]['features']
-    r=client.post('/api/consult',json={'task':task,'features':x}).json()
+    # v3 requires explicit confirmation; model inference itself remains unchanged.
+    r=client.post('/api/consult',json={'task':task,'features':x,'confirmed':True}).json()
     assert r['status']=='ok' and r['prediction']['task']==task
     assert np.isfinite(r['prediction'].get('score',r['prediction'].get('prediction')))
 def test_policy_frozen_and_rule():

@@ -1,2 +1,5 @@
 *.cypher text eol=lf
 *.ipynb text eol=lf
+# Preserve exact bytes of model metadata and metrics covered by release SHA-256.
+artifacts/*.json -text
+results/current_*metrics.json -text

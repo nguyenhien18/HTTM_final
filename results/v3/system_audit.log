@@ -1,0 +1,17 @@
+{
+  "retrieval_only": {
+    "n": 22,
+    "correct": 16,
+    "accuracy": 0.7272727272727273
+  },
+  "without_safety": {
+    "n": 22,
+    "correct": 17,
+    "accuracy": 0.7727272727272727
+  },
+  "full": {
+    "n": 22,
+    "correct": 22,
+    "accuracy": 1.0
+  }
+}

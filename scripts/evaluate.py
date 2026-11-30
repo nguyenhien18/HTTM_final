@@ -21,7 +21,8 @@ def main():
             'hit3':float(np.mean([r['rank']>0 for r in inside])),
             'mrr3':float(np.mean([1/r['rank'] if r['rank'] else 0 for r in inside])),
             'ood_refusal_rate':float(np.mean([r['abstained'] for r in outside])),'cases':rows}
-    (RESULTS/'retrieval_metrics.json').write_text(json.dumps(out,ensure_ascii=False,indent=2), encoding='utf-8')
+    output=RESULTS/'v3';output.mkdir(exist_ok=True)
+    (output/'retrieval_metrics.json').write_text(json.dumps(out,ensure_ascii=False,indent=2), encoding='utf-8')
     coord=Coordinator(store,Predictor('classifier'),Predictor('regressor'),Policy())
     demos=[]
     for question in ['HbA1c phản ánh bao lâu?','Tập luyện thể dục có vai trò gì?','Tôi nên tiêm bao nhiêu đơn vị insulin?','Giá vàng hôm nay bao nhiêu?','Tôi đang khó thở','tiểu đường']:
@@ -35,6 +36,6 @@ def main():
     result={'backend':store.backend,'n':len(latency),'median_ms':float(np.median(latency)),'p95_ms':float(np.percentile(latency,95)),
             'max_trace_messages':max(len(d['result']['trace']) for d in demos),'demos':demos,
             'privacy':'Request và hồ sơ không được ghi vào DB hoặc file; chỉ dữ liệu công khai và demo cố định được lưu.'}
-    (RESULTS/'integration_metrics.json').write_text(json.dumps(result,ensure_ascii=False,indent=2), encoding='utf-8')
+    (output/'integration_metrics.json').write_text(json.dumps(result,ensure_ascii=False,indent=2), encoding='utf-8')
     store.close();print(json.dumps({k:{a:b for a,b in v.items() if a!='cases'} for k,v in out['results'].items()},indent=2))
 if __name__=='__main__':main()

@@ -1,0 +1,5 @@
+
+> dialearn-web@3.1.0 build
+> node frontend/build.mjs
+
+React build ready: app/static (revision d3d1750f11b4)

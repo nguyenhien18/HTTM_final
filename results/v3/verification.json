@@ -1,0 +1,219 @@
+{
+  "version": "3.1.0",
+  "frontend": "React 19.3.1, esbuild",
+  "checked_at": "2026-11-30T21:52:08.461421+07:00",
+  "base_commit": "a0969222d62efbe88c333b15bf7dab70f676aa11",
+  "working_tree": "uncommitted local implementation; user changes preserved",
+  "tracked_diff_sha256": "5816f3901997c6b22db39afa2d966f2272363d22659bafab7ae41ed17b34a698",
+  "python": "3.13.6",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "backend": "sqlite",
+  "llm": "off",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "frontend_build",
+      "status": "PASS",
+      "started_at": "2026-11-30T21:51:44.822118+07:00",
+      "exit_code": 0,
+      "log": "results/v3/frontend_build.log"
+    },
+    {
+      "name": "compile",
+      "status": "PASS",
+      "started_at": "2026-11-30T21:51:46.006623+07:00",
+      "exit_code": 0,
+      "log": "results/v3/compile.log"
+    },
+    {
+      "name": "pytest",
+      "status": "PASS",
+      "started_at": "2026-11-30T21:51:46.112334+07:00",
+      "exit_code": 0,
+      "log": "results/v3/pytest.log"
+    },
+    {
+      "name": "dom",
+      "status": "PASS",
+      "started_at": "2026-11-30T21:51:51.072860+07:00",
+      "exit_code": 0,
+      "log": "results/v3/dom.log"
+    },
+    {
+      "name": "syntax_bundle",
+      "status": "PASS",
+      "started_at": "2026-11-30T21:51:57.927634+07:00",
+      "exit_code": 0,
+      "log": "results/v3/syntax_bundle.log"
+    },
+    {
+      "name": "chat_metrics",
+      "status": "PASS",
+      "started_at": "2026-11-30T21:51:57.988374+07:00",
+      "exit_code": 0,
+      "log": "results/v3/chat_metrics.log"
+    },
+    {
+      "name": "development_eval",
+      "status": "PASS",
+      "started_at": "2026-11-30T21:51:59.709306+07:00",
+      "exit_code": 0,
+      "log": "results/v3/development_eval.log"
+    },
+    {
+      "name": "retrieval",
+      "status": "PASS",
+      "started_at": "2026-11-30T21:52:02.550021+07:00",
+      "exit_code": 0,
+      "log": "results/v3/retrieval.log"
+    },
+    {
+      "name": "system_audit",
+      "status": "PASS",
+      "started_at": "2026-11-30T21:52:04.477711+07:00",
+      "exit_code": 0,
+      "log": "results/v3/system_audit.log"
+    },
+    {
+      "name": "protected_data_models_kb",
+      "status": "PASS",
+      "files": [
+        {
+          "path": "data/kb/00_schema.cypher",
+          "unchanged": true,
+          "git_blob": "8fbcd547ce1aad8466cd280d6a9bf36c4bce2b73",
+          "sha256": "1a7a5b5db838cc81c9f826d642659786b98d3b6e6b512b253b990a15cd0ba360"
+        },
+        {
+          "path": "data/kb/01_sources.cypher",
+          "unchanged": true,
+          "git_blob": "a62598ff3bf6bff4c837a5d9834c142ecd8a0728",
+          "sha256": "6a0a456e52291169d3c1a8b96cc6d0d81f4f78c106673e32ebafa2f7a512a001"
+        },
+        {
+          "path": "data/kb/02_entities.cypher",
+          "unchanged": true,
+          "git_blob": "362ad42a042a07b3aac687fcfad7c09f24d0f17a",
+          "sha256": "9af685e7bfab07e57d21a4de9c81ae826bebe9fb0b34fd70c37feba729e21c96"
+        },
+        {
+          "path": "data/kb/03_web.cypher",
+          "unchanged": true,
+          "git_blob": "c8cb7d05245cf9155a557319b6aa25a6753a94f4",
+          "sha256": "089d82949910c66d63026dc4594ef7e2eeac4836468304f89133d06e4919df24"
+        },
+        {
+          "path": "data/kb/04_pdf.cypher",
+          "unchanged": true,
+          "git_blob": "f55bfd920fd16d509208096825f6fe39d0bd72af",
+          "sha256": "179003a725cd9270f30003018dbb394734c456b5e139ef64aac2ec9399e8e287"
+        },
+        {
+          "path": "data/kb/05_provenance.cypher",
+          "unchanged": true,
+          "git_blob": "5da550bf3db0fe02bcebeb9b1c83ed5817ba7e9d",
+          "sha256": "36fd0457a2478b2192de21540ad474f2686e3c4132baadf322b84045bbbfacb3"
+        },
+        {
+          "path": "data/kb/06_relations.cypher",
+          "unchanged": true,
+          "git_blob": "dcacc49760587e776884f30b008da2c3d4bfd920",
+          "sha256": "fec3fa0f568e63ec47a9a498a2631e8e3a3f119ebca618eb63422b8f74b4c99a"
+        },
+        {
+          "path": "data/kb/07_evidence.cypher",
+          "unchanged": true,
+          "git_blob": "808e78b2c5a07759f114da892bc1b82b31114d6e",
+          "sha256": "42618a8c7d36a52efe49c1c0670bc77a7fee0742e75110708c63d33b0536d3eb"
+        },
+        {
+          "path": "data/kb/manifest.json",
+          "unchanged": true,
+          "git_blob": "a1edf76695fef758a4687ddbf9c5e3c7392e3403",
+          "sha256": "54cc95f8e19211b5627c0a734574c7684083af892af8de2eb9b51a7d59fa9541"
+        },
+        {
+          "path": "data/kb/README.md",
+          "unchanged": true,
+          "git_blob": "62d111e26c0c7d93b86328943a48d4c2a5f48f42",
+          "sha256": "2561522f5927f566ee2f8e7a7d13199257fd0211e556ec9338648f8287fed593"
+        },
+        {
+          "path": "data/early_stage.csv",
+          "unchanged": true,
+          "git_blob": "3ba8d90c4a260b44e4d7351098aa13ae11dd18b2",
+          "sha256": "7889d9d0beb7dd1ccc58da99f72763f16afb259b5dbbaa086f8195366ff66137"
+        },
+        {
+          "path": "data/progression.csv",
+          "unchanged": true,
+          "git_blob": "d0f6f2f0b1c342a93b9a9de5479adb1d4344752c",
+          "sha256": "d0b14a7a6a4015e4291e82705a7dd34906afb0b87bf5f67037bf1ec2f51e663f"
+        },
+        {
+          "path": "results/model_metrics.json",
+          "unchanged": true,
+          "git_blob": "f0dedd3c392108f07efa928b77fcadea00c823bd",
+          "sha256": "2751ffe0c264303df06574880994f99d5acb4aebeb6bb62d2081242199eee37e"
+        },
+        {
+          "path": "results/intake_metrics.json",
+          "unchanged": true,
+          "git_blob": "6958319e1ae4d1d5853a6402545d1a75e901432e",
+          "sha256": "9ba825d1e85f796699e823ae4a8f6859b4e7942e831d5f03d9fe8ff38178e570"
+        }
+      ]
+    },
+    {
+      "name": "trained_release_integrity",
+      "status": "PASS",
+      "files": [
+        {
+          "path": "artifacts/classifier.npz",
+          "matches_release": true
+        },
+        {
+          "path": "artifacts/classifier.json",
+          "matches_release": true
+        },
+        {
+          "path": "artifacts/regressor.npz",
+          "matches_release": true
+        },
+        {
+          "path": "artifacts/regressor.json",
+          "matches_release": true
+        },
+        {
+          "path": "artifacts/masked_classifier.npz",
+          "matches_release": true
+        },
+        {
+          "path": "artifacts/masked_classifier.json",
+          "matches_release": true
+        },
+        {
+          "path": "artifacts/intake_qtable.npy",
+          "matches_release": true
+        },
+        {
+          "path": "artifacts/intake_visits.npy",
+          "matches_release": true
+        },
+        {
+          "path": "results/current_model_metrics.json",
+          "matches_release": true
+        },
+        {
+          "path": "results/current_intake_metrics.json",
+          "matches_release": true
+        }
+      ]
+    }
+  ],
+  "not_covered": [
+    "Real browser at 390px and 1440px: CUA browser access host unavailable.",
+    "For actual full services see results/v3/full_verification.json.",
+    "No independent clinical or medical factuality evaluation."
+  ]
+}

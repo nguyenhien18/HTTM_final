@@ -1,0 +1,135 @@
+{
+  "cv": [
+    {
+      "config": {
+        "solver": "lbfgs",
+        "alpha": 0.01
+      },
+      "threshold": null,
+      "oof_metrics": {
+        "mae": 76.17439818399353,
+        "rmse": 98.12644859785797,
+        "r2": -0.5660960526844545
+      },
+      "convergence_warnings": 4
+    },
+    {
+      "config": {
+        "solver": "lbfgs",
+        "alpha": 0.1
+      },
+      "threshold": null,
+      "oof_metrics": {
+        "mae": 68.79462165784892,
+        "rmse": 88.57900710482647,
+        "r2": -0.27616799436700945
+      },
+      "convergence_warnings": 4
+    },
+    {
+      "config": {
+        "solver": "lbfgs",
+        "alpha": 1.0
+      },
+      "threshold": null,
+      "oof_metrics": {
+        "mae": 62.098803407593,
+        "rmse": 78.11256062252615,
+        "r2": 0.007597197137932943
+      },
+      "convergence_warnings": 4
+    },
+    {
+      "config": {
+        "solver": "lbfgs",
+        "alpha": 10.0
+      },
+      "threshold": null,
+      "oof_metrics": {
+        "mae": 46.160901517691194,
+        "rmse": 56.669640432066984,
+        "r2": 0.4776673821613995
+      },
+      "convergence_warnings": 2
+    },
+    {
+      "config": {
+        "solver": "lbfgs",
+        "alpha": 100.0
+      },
+      "threshold": null,
+      "oof_metrics": {
+        "mae": 66.89687899809195,
+        "rmse": 78.62405092139734,
+        "r2": -0.00544209715904298
+      },
+      "convergence_warnings": 0
+    },
+    {
+      "config": {
+        "solver": "adam",
+        "alpha": 0.1,
+        "learning_rate_init": 0.001
+      },
+      "threshold": null,
+      "oof_metrics": {
+        "mae": 54.54713256429618,
+        "rmse": 70.48576790732905,
+        "r2": 0.19192977650236542
+      },
+      "convergence_warnings": 0
+    },
+    {
+      "config": {
+        "solver": "adam",
+        "alpha": 1.0,
+        "learning_rate_init": 0.001
+      },
+      "threshold": null,
+      "oof_metrics": {
+        "mae": 46.533999646038644,
+        "rmse": 57.081243074188066,
+        "r2": 0.470052219837628
+      },
+      "convergence_warnings": 0
+    },
+    {
+      "config": {
+        "solver": "adam",
+        "alpha": 0.1,
+        "learning_rate_init": 0.003
+      },
+      "threshold": null,
+      "oof_metrics": {
+        "mae": 55.34888544857451,
+        "rmse": 70.70369122363289,
+        "r2": 0.18692537430012401
+      },
+      "convergence_warnings": 0
+    }
+  ],
+  "selected": {
+    "config": {
+      "solver": "lbfgs",
+      "alpha": 10.0
+    },
+    "threshold": null,
+    "oof_metrics": {
+      "mae": 46.160901517691194,
+      "rmse": 56.669640432066984,
+      "r2": 0.4776673821613995
+    },
+    "convergence_warnings": 2
+  },
+  "validation": {
+    "mae": 36.60436717685192,
+    "rmse": 47.85287517423055,
+    "r2": 0.5522143550069899
+  },
+  "old_validation": {
+    "mae": 38.92887878787878,
+    "rmse": 49.77744355842434,
+    "r2": 0.5154715635796011
+  },
+  "promote": true
+}

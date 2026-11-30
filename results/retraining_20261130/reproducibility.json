@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "scope": "Reproducibility only; no new model selection or independent test evidence",
+  "workspace": "tmp\\training_replay_20261130_215144_020445",
+  "serving_unchanged": true,
+  "array_absolute_tolerance": 1e-10,
+  "checks": [
+    {
+      "script": "retrain_demo.py",
+      "passed": true
+    },
+    {
+      "script": "train_classifier_ensemble.py",
+      "passed": true
+    },
+    {
+      "script": "confirm_validation_threshold.py",
+      "passed": true
+    },
+    {
+      "script": "promote_retrained.py",
+      "passed": true
+    },
+    {
+      "artifact": "classifier.npz",
+      "passed": true
+    },
+    {
+      "artifact": "regressor.npz",
+      "passed": true
+    },
+    {
+      "artifact": "masked_classifier.npz",
+      "passed": true
+    },
+    {
+      "artifact": "intake_qtable.npy",
+      "passed": true
+    },
+    {
+      "artifact": "intake_visits.npy",
+      "passed": true
+    }
+  ]
+}

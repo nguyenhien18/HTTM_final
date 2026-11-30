@@ -218,15 +218,15 @@ def test_consult_question_does_not_consume_a_pending_answer(client):
     id = state['session_id']
     try:
         state = client.post(f'/api/sessions/{id}/messages', json={
-            'turn': 1, 'message': 'Tôi 45 tuổi, nam, không tiểu nhiều, có khát nhiều.'}).json()
+            'turn': 1, 'message': 'Tôi 45 tuổi, nam, không tiểu nhiều, có khát nhiều. Tôi muốn làm khảo sát.'}).json()
         assert state['pending_field'] == 'weight_loss'
         response = client.post(f'/api/sessions/{id}/messages', json={
             'turn': 2, 'message': 'Tôi có sụt cân không?'})
-        assert response.status_code == 422
+        assert response.status_code == 200
         snapshot = client.get(f'/api/sessions/{id}').json()
         assert snapshot['profile'] == state['profile']
         assert snapshot['pending_field'] == state['pending_field']
-        assert snapshot['turn'] == 1
+        assert snapshot['turn'] == 2
     finally:
         client.delete(f'/api/sessions/{id}')
 
@@ -244,8 +244,13 @@ def test_consult_preserves_questions_after_assessment(client, initial_message, e
     try:
         state = client.post(f'/api/sessions/{id}/messages', json={
             'turn': 1, 'message': initial_message}).json()
-        assert state['assessment_complete'] and state['sources']
-        assert state['resolved_question'] == expected_query
+        if initial_message != 'Tôi muốn làm khảo sát.':
+            assert state['status'] == 'answer' and state['resolved_question'] == expected_query
+            assert state['prediction'] is None
+            state = client.post(f'/api/sessions/{id}/messages', json={'turn':state['turn']+1,'message':'Bắt đầu khảo sát'}).json()
+        assert state['status'] == 'confirm_profile' and state['prediction'] is None
+        state = client.post(f'/api/sessions/{id}/messages', json={'turn':state['turn']+1,'message':'Xác nhận hồ sơ'}).json()
+        assert state['assessment_complete'] and state['knowledge']['sources']
         prediction = state['prediction']
         for question in ['Biến chứng mắt là gì?', 'Insulin là gì?',
                          'Tôi có bị tiểu nhiều không?', 'Giá vàng hôm nay bao nhiêu?']:
@@ -254,7 +259,7 @@ def test_consult_preserves_questions_after_assessment(client, initial_message, e
             assert response.status_code == 200
             state = response.json()
             assert state['resolved_question'] == question
-            assert state['prediction'] == prediction
+            assert state['prediction'] is None  # a knowledge turn does not publish another score
             assert state['profile'] == sample['features']
             if question.startswith('Giá vàng'):
                 assert state['status'] == 'abstain' and not state['sources']
@@ -302,8 +307,10 @@ def test_consult_extracts_profile_and_resumes_to_prediction(client):
     assert 'polyuria' in state['profile'] and state['profile']['polyuria'] == 0
     while state.get('pending_field'):
         state = client.post(f'/api/sessions/{id}/messages', json={'turn': state['turn'] + 1, 'message': 'không'}).json()
+    assert state['status'] == 'confirm_profile' and state['prediction'] is None
+    state = client.post(f'/api/sessions/{id}/messages', json={'turn':state['turn']+1,'message':'Xác nhận hồ sơ'}).json()
     assert state['assessment_complete'] and state['prediction']['task'] == 'masked_classifier'
-    assert state['sources']
+    assert state['knowledge']['sources']
     snapshot = client.get(f'/api/sessions/{id}').json()
     assert snapshot['turn'] == state['turn'] and snapshot['profile'] == state['profile']
     result = client.post(f'/api/sessions/{id}/messages', json={'turn': state['turn'] + 1, 'message': 'HbA1c phản ánh bao lâu?'}).json()
@@ -326,7 +333,8 @@ def test_stream_contains_real_steps_then_final_result(client):
 def test_stream_error_does_not_commit_a_bad_turn(client):
     state = client.post('/api/sessions', json={'kind': 'survey'}).json()
     id = state['session_id']
-    response = client.post(f'/api/sessions/{id}/messages/stream', json={'message': 'không rõ', 'turn': 1})
-    assert 'event: error' in response.text and '"status": 422' in response.text
+    # An invalid API turn/schema still errors; free text now commits clarification.
+    response = client.post(f'/api/sessions/{id}/messages/stream', json={'message': 'không rõ', 'turn': 2})
+    assert 'event: error' in response.text and '"status": 409' in response.text
     assert client.get(f'/api/sessions/{id}').json()['turn'] == 0
     client.delete(f'/api/sessions/{id}')

@@ -1,0 +1,48 @@
+{
+  "fields": [
+    "age",
+    "gender",
+    "polyuria",
+    "polydipsia",
+    "weight_loss",
+    "weakness",
+    "polyphagia",
+    "thrush",
+    "blurred_vision",
+    "itching",
+    "irritability",
+    "delayed_healing",
+    "paresis",
+    "stiffness",
+    "alopecia",
+    "obesity"
+  ],
+  "threshold": 0.2,
+  "target_mean": 0.0,
+  "target_std": 1.0,
+  "seed": 42,
+  "parameters": 5445,
+  "training_release": "retraining_20261130",
+  "selection": "Weights/config chosen by train-only CV. Threshold chosen by validation balanced accuracy subject to fixed recall guardrail. See ensemble/threshold_protocol.json.",
+  "config": {
+    "alpha": 0.01,
+    "lr": 0.001,
+    "epochs": 150
+  },
+  "iterations": 150,
+  "architecture": [
+    16,
+    32,
+    16,
+    1
+  ],
+  "ensemble_members": 5,
+  "seeds": [
+    42,
+    11,
+    22,
+    33,
+    44
+  ],
+  "model": "MLP ensemble 5 × (16–32–16–1)"
+}

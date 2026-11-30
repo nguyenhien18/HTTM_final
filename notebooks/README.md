@@ -1,5 +1,11 @@
 # Thực nghiệm DiaLearn bằng Jupyter Notebook
 
+Bản ứng dụng v3: P3 giữ benchmark lịch sử và thêm đánh giá tuổi-trước ở cuối;
+P4 thu tuổi và chờ xác nhận hồ sơ trước khi công bố kết quả. Kết quả mới nằm ở
+`results/v3/`. Chạy `python tools/verify_notebooks.py` để thực thi cả bốn notebook
+trong đầu ra cách ly; mặc định không ghi đè notebook nguồn, chỉ dùng `--write-back`
+khi chủ động muốn thay output. Notebook P2 đang được chỉnh sửa được giữ nguyên.
+
 Chạy `run_notebooks.bat` ở thư mục gốc. Máy này đã cài JupyterLab và kernel
 **Python (DiaLearn MAS)** trong `.venv`. Máy mới chạy `setup_notebooks.bat` trước.
 Cũng có thể mở `.ipynb` trong VS Code và chọn Python của `.venv`.
@@ -18,9 +24,9 @@ P2 chứa mã tạo các tệp Cypher tương ứng với exporter CLI và dùng
 của ứng dụng để đối chiếu dữ liệu ngay sau khi xuất.
 
 P1/P3 ghi đè artifact và kết quả thí nghiệm khi chạy trong workspace chính.
-`python tools/verify_notebooks.py` chạy cả bốn bằng kernel thật, giữ output trong
-notebook nhưng chuyển các file dữ liệu/mô hình sinh ra vào `tmp/` để đối chiếu với
-kết quả đang phục vụ. Bằng chứng ở `results/notebook_verification.json`.
+`python tools/verify_notebooks.py` chạy cả bốn bằng kernel thật, giữ bản notebook
+đã thực thi cùng dữ liệu/mô hình sinh ra trong `tmp/` để đối chiếu với kết quả
+đang phục vụ. Bằng chứng mới ở `results/v3/notebook_verification.json`.
 
 Để demo dịch vụ thật, bật `RUN_NEO4J` trong P2 hoặc `RUN_LIVE` trong P4 sau khi
 Neo4j/Ollama đã chạy. Output mặc định ghi rõ các cell này chưa gọi dịch vụ ngoài.

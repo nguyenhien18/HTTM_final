@@ -1,0 +1,15 @@
+{
+  "version": "3.1.0 React",
+  "checked_on": "2026-11-30",
+  "status": "NOT_RUN",
+  "required_viewports": [390, 1440],
+  "attempts": [
+    {"tool": "mcp__cua_repl.js", "operation": "await cua.getState()", "result": {"apps": [], "browsers": [], "errors": ["Browsers: Error: The browser access host is unavailable"]}},
+    {"tool": "mcp__cua_repl.js", "operation": "await cua.createBrowserTab('iab', 'http://127.0.0.1:8013', {visible:true})", "result": "The browser access host is unavailable"}
+  ],
+  "not_verified": ["Real browser rendering at 390px and 1440px", "Horizontal page overflow", "Keyboard/focus in a real browser", "Citation interaction and download in a real browser"],
+  "separate_functional_evidence": "results/v3/dom.log contains real-server/jsdom tests; these do not replace browser/layout QA.",
+  "screenshots": [],
+  "manual_steps": "See docs/ACCEPTANCE.md T24 and docs/DEMO.md. Update status only after observing the actual browser.",
+  "react_recheck": {"operation": "await cua.getState()", "apps": [], "browsers": [], "error": "Browsers: Error: The browser access host is unavailable", "result": "NOT_RUN; DOM tests do not replace visual QA"}
+}

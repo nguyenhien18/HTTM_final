@@ -1,8 +1,9 @@
 {
-  "name": "dialearn-interface-tests",
+  "name": "dialearn-web",
   "private": true,
-  "version": "1.1.0",
-  "description": "Optional DOM tests. The application itself only needs Python.",
-  "scripts": {"test": "node --test tests/interface.test.cjs"},
-  "devDependencies": {"jsdom": "^26.1.0"}
+  "version": "3.1.0",
+  "description": "React frontend, served locally by FastAPI.",
+  "scripts": {"build": "node frontend/build.mjs", "watch": "node frontend/build.mjs --watch", "pretest": "npm run build", "test": "node --test tests/interface.test.cjs"},
+  "dependencies": {"react": "19.3.1", "react-dom": "19.3.1"},
+  "devDependencies": {"esbuild": "0.28.2", "jsdom": "26.1.0"}
 }

@@ -1,0 +1,23 @@
+✔ loads main chat, four product tabs and historical metrics without errors (2363.1338ms)
+✔ comparison renders both current policy runs and replaces the selected sample (214.1956ms)
+✔ technical QA and confirmed classifier/regressor forms use explicit public sample buttons (302.7085ms)
+✔ QA clarification persists through turns and deletion clears the interface (254.6215ms)
+✔ survey uses age first, explicit sample, confirmation and real classifier sources (265.1016ms)
+✔ unclear natural text is a chat clarification and preserves pending age (226.5328ms)
+✔ knowledge catalogue supports search, PDF location and provenance graph (183.9076ms)
+✔ graph retrieval retains technical trace and citation opens original excerpt (190.8417ms)
+✔ combined conversation accepts interruptions and confirmation before masked prediction (521.318ms)
+✔ reload restores transcript and profile using only session IDs in storage (289.0021ms)
+✔ new session and selector preserve isolated conversations in same tab (304.8166ms)
+✔ profile editor updates value and retains source evidence (220.4057ms)
+✔ partial React form transfers known values to the main conversation without filling unknowns (259.9964ms)
+✔ lost SSE preserves draft and sync restores a committed turn exactly once (231.538ms)
+✔ React tab navigation keeps the current conversation and typed form values (219.3573ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6797.622

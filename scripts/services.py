@@ -151,9 +151,52 @@ def pull_models():
                     last = status
 
 
+def stop(runtime, component):
+    """Stop only recorded, command-verified project processes and their children."""
+    if os.name != 'nt':
+        raise RuntimeError('Portable service stop is for Windows; use docker compose down for Docker.')
+    path = runtime / 'processes.json'
+    pids = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+    quoted_runtime = str(runtime).replace("'", "''")
+    for name in components(component):
+        record = pids.get(name)
+        if not record:
+            print(name, 'has no recorded project process; nothing stopped.')
+            continue
+        pid = int(record['pid'])
+        # One PowerShell scope checks process identity before stopping anything.
+        command = f"""$ErrorActionPreference='Stop'
+$taskRoot='{quoted_runtime}'
+$taskProcess=Get-CimInstance Win32_Process -Filter 'ProcessId = {pid}'
+if ($null -eq $taskProcess) {{ exit 0 }}
+if (-not $taskProcess.CommandLine -or $taskProcess.CommandLine.IndexOf($taskRoot,[StringComparison]::OrdinalIgnoreCase) -lt 0 -or $taskProcess.CommandLine.IndexOf('{name}',[StringComparison]::OrdinalIgnoreCase) -lt 0) {{ Write-Error 'Recorded PID no longer belongs to this project; refused to stop it.'; exit 3 }}
+function Stop-ExistingProjectProcess([int]$taskId) {{
+  try {{ Stop-Process -Id $taskId -Force -Confirm:$false -ErrorAction Stop }}
+  catch {{ if (Get-Process -Id $taskId -ErrorAction SilentlyContinue) {{ throw }} }}
+}}
+function Stop-ProjectChildren([int]$parentTaskId) {{
+  foreach ($childTask in @(Get-CimInstance Win32_Process -Filter ('ParentProcessId = ' + $parentTaskId))) {{
+    if ($childTask.CommandLine -and $childTask.CommandLine.IndexOf($taskRoot,[StringComparison]::OrdinalIgnoreCase) -ge 0) {{
+      Stop-ProjectChildren $childTask.ProcessId
+      Stop-ExistingProjectProcess $childTask.ProcessId
+    }}
+  }}
+}}
+Stop-ProjectChildren {pid}
+Stop-ExistingProjectProcess {pid}
+"""
+        result = subprocess.run(['powershell.exe', '-NoProfile', '-NonInteractive', '-Command', command],
+                                capture_output=True, text=True, creationflags=subprocess.CREATE_NO_WINDOW, timeout=30)
+        if result.returncode:
+            raise RuntimeError(result.stderr.strip() or 'Could not stop project service.')
+        pids.pop(name, None)
+        print(name, 'recorded project process stopped or already exited.')
+    path.write_text(json.dumps(pids, indent=2), encoding='utf-8')
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('action', choices=['install', 'start', 'models', 'status', 'wait'])
+    parser.add_argument('action', choices=['install', 'start', 'stop', 'models', 'status', 'wait'])
     parser.add_argument('--component', choices=['all', 'neo4j', 'ollama'], default='all')
     parser.add_argument('--runtime-root', type=Path, default=ROOT / '.runtime-v2')
     parser.add_argument('--java-home', default='')
@@ -165,6 +208,8 @@ def main():
         install(runtime, args.component)
     elif args.action == 'start':
         start(runtime, args.component, args.java_home)
+    elif args.action == 'stop':
+        stop(runtime, args.component)
     elif args.action == 'models':
         pull_models()
     elif args.action == 'wait':

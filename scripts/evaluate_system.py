@@ -54,7 +54,7 @@ def main():
             session = Session(kind='survey')
             response = conversation.welcome(session)
             steps = []
-            while not session.finished:
+            while response['status'] == 'asking':
                 field = session.pending
                 value = example['features'][field]
                 text = str(int(value)) if field == 'age' else (
@@ -62,6 +62,8 @@ def main():
                 response = conversation.run(session, text)
                 steps.append({'field': field, 'trace_messages': len(response['trace'])})
                 assert len(steps) <= 8
+            assert response['status'] == 'confirm_profile'
+            response = conversation.run(session, 'Xác nhận hồ sơ')
             expected = conversation.intake.model.predict(session.features)
             assert response['prediction']['score'] == expected['score']
             sessions.append({'test_id': example['test_id'], 'steps': steps,
@@ -70,7 +72,10 @@ def main():
         result = {'backend': store.backend, 'audit_file': 'data/system_audit.json',
                   'limitation': 'Development audit authored during implementation. Source overlap is not factual or clinical answer grading. No independent-user claim.',
                   'architectures': results, 'multi_turn_public_examples': sessions}
-        (RESULTS / 'system_metrics.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
+        result['version'] = '3.0.0'
+        output = RESULTS / 'v3'
+        output.mkdir(exist_ok=True)
+        (output / 'system_metrics.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
         print(json.dumps({k: {a: b for a, b in v.items() if a != 'cases'} for k, v in results.items()}, indent=2))
     finally:
         store.close()

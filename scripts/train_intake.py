@@ -48,6 +48,8 @@ def masks(rng, n, repeats):
 
 
 def main():
+    if (ARTIFACTS/'release.json').exists():
+        raise SystemExit('A trained demo release is active. Run the legacy notebook study in isolation; see docs/MODEL_TRAINING.md.')
     seed = 42
     rng = np.random.default_rng(seed)
     x, y, split = dataset()

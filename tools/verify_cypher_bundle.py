@@ -59,7 +59,8 @@ def main():
             'edge_endpoints_properties_match':True,'reimport_idempotent':True,'trial_rolled_back':True,
             'runtime_kb_source':stats['kb_source'],'retrieval_content_backend':result['content_backend'],
             'G01_cards':sorted({p['card_id'] for p in result['semantic_paths'] if p['relation_id']=='G01'})}
-    (settings.RESULTS/'cypher_bundle_verification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+    (settings.RESULTS/'v3').mkdir(exist_ok=True)
+    (settings.RESULTS/'v3/cypher_bundle_verification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps(report,ensure_ascii=False,indent=2))
 
 

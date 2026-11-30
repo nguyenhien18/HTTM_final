@@ -1,0 +1,124 @@
+{
+  "classifier": [
+    {
+      "seed": 42,
+      "train_n": 175,
+      "validation_n": 37,
+      "test_n": 38,
+      "best_epoch": null,
+      "epochs_run": 150,
+      "threshold": 0.2,
+      "mlp": {
+        "accuracy": 0.8157894736842105,
+        "balanced_accuracy": 0.7756410256410255,
+        "precision": 0.8518518518518519,
+        "recall": 0.8846153846153846,
+        "specificity": 0.6666666666666666,
+        "f1": 0.8679245283018868,
+        "auc": 0.9391025641025641,
+        "log_loss": 0.38882032364084607,
+        "brier": 0.09802671664523685,
+        "confusion": [
+          [
+            8,
+            4
+          ],
+          [
+            3,
+            23
+          ]
+        ]
+      },
+      "baselines": {
+        "LogisticRegression": {
+          "threshold": 0.125,
+          "accuracy": 0.7894736842105263,
+          "precision": 0.8,
+          "recall": 0.9230769230769231,
+          "f1": 0.8571428571428571,
+          "auc": 0.9391025641025641,
+          "confusion": [
+            [
+              6,
+              6
+            ],
+            [
+              2,
+              24
+            ]
+          ]
+        },
+        "RandomForest": {
+          "threshold": 0.3749999999999999,
+          "accuracy": 0.8947368421052632,
+          "precision": 0.9230769230769231,
+          "recall": 0.9230769230769231,
+          "f1": 0.9230769230769231,
+          "auc": 0.9583333333333334,
+          "confusion": [
+            [
+              10,
+              2
+            ],
+            [
+              2,
+              24
+            ]
+          ]
+        },
+        "Majority": {
+          "accuracy": 0.6842105263157895,
+          "f1": 0.8125
+        }
+      },
+      "training_release": "retraining_20261130",
+      "model": "MLP ensemble 5 × (16–32–16–1)",
+      "model_version": "1fc84601fda6a597",
+      "seeds": [
+        42,
+        11,
+        22,
+        33,
+        44
+      ],
+      "selection": "Weights/config chosen by train-only CV. Threshold chosen by validation balanced accuracy subject to fixed recall guardrail. See ensemble/threshold_protocol.json.",
+      "iterations": 150
+    }
+  ],
+  "regressor": [
+    {
+      "seed": 42,
+      "train_n": 309,
+      "validation_n": 66,
+      "test_n": 67,
+      "best_epoch": null,
+      "epochs_run": 600,
+      "threshold": null,
+      "mlp": {
+        "mae": 44.8871982540443,
+        "rmse": 54.7745473785985,
+        "r2": 0.47159874238936894
+      },
+      "baselines": {
+        "Ridge": {
+          "mae": 45.86104092110739,
+          "rmse": 56.54807681492708,
+          "r2": 0.4368268694492051
+        },
+        "Mean": {
+          "mae": 66.45254310969426,
+          "rmse": 75.54209637460046,
+          "r2": -0.005042236370198738
+        }
+      },
+      "training_release": "retraining_20261130",
+      "model": "MLP 10–32–16–1",
+      "model_version": "476cee34e1ffc02c",
+      "seeds": [
+        42
+      ],
+      "selection": "train-only four-fold CV; validation promotion gate; no test selection",
+      "iterations": 600
+    }
+  ]
+}

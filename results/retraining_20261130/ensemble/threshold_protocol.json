@@ -1,0 +1,5 @@
+{
+  "reason": "OOF threshold fails the validation recall guardrail. Fix weights and choose threshold on validation subject to the SAME pre-existing guardrail; never change coefficients/seeds or gate using test.",
+  "objective": "Maximum validation balanced accuracy among thresholds with recall >= incumbent recall - 0.10; threshold grid .1 to .9 step .025.",
+  "caveat": "Small validation and already exposed regression test; development model selection, no independent clinical evidence."
+}

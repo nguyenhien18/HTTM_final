@@ -17,6 +17,32 @@ from .semantic_graph import (
 )
 
 KB_ID = 'dialearn-v2'
+
+
+class KnowledgeUnavailable(RuntimeError):
+    pass
+
+
+class UnavailableKnowledgeStore:
+    """Explicit capability loss; no substitute cards or fabricated provenance."""
+    def __init__(self, llm):
+        self.llm, self.backend, self.cards, self.by_id = llm, 'unavailable', [], {}
+        self.graph_warning = 'Bộ KB Cypher bị thiếu hoặc không hợp lệ. Hãy kiểm tra manifest và khôi phục bộ tệp.'
+
+    def stats(self):
+        return {'backend': 'unavailable', 'connected': False, 'documents': 0, 'dense_ready': False,
+                'error': self.graph_warning, 'graph_warning': self.graph_warning}
+
+    def retrieve(self, *args, **kwargs):
+        raise KnowledgeUnavailable(self.graph_warning)
+
+    def graph(self, *args, **kwargs):
+        raise KnowledgeUnavailable(self.graph_warning)
+
+    def close(self):
+        pass
+
+
 TOPICS = {
     'tests': ('xet nghiem|chan doan|hba1c|a1c|luc doi|nhin an|nhin doi|fpg|ogtt|dung nap glucose|tu khang the|albumin nieu|microalbumin nieu|muc tieu|theo doi|tai kham|tan suat do', ['K03', 'K04', 'K05', 'K13']),
     'symptoms': ('trieu chung|bieu hien|tieu nhieu|khat nhieu|nhin mo|sut can', ['K06', 'K07']),
@@ -27,6 +53,12 @@ TOPICS = {
     'overview': ('nguyen nhan|di truyen|khang insulin|tip 1|tip 2|thai ky|loai benh|tien tieu duong|tien su gia dinh|yeu to nguy co', ['K01', 'K02', 'K08']),
 }
 OUTSIDE = re.compile(r'\b(gia vang|lai suat|co phieu|chung khoan|bong da|thoi tiet|ve may bay|thu do|lap trinh|viet code|java udp|mua may tinh)\b')
+OTHER_CONDITION = re.compile(r'\b(?:viem phoi|viem gan|viem ruot thua|sot ret|sot xuat huyet|cam cum|covid|hen suyen|benh gout|ung thu|mat bi bui|bui bay vao mat|di vat)\b')
+
+
+def explicit_outside(question):
+    text = canonical_query(question)
+    return bool(OUTSIDE.search(text) or OTHER_CONDITION.search(text))
 
 
 def query_topics(question):
@@ -36,7 +68,7 @@ def query_topics(question):
 
 def in_domain(question):
     text = canonical_query(question)
-    return bool(text) and not OUTSIDE.search(text) and bool(query_topics(text) or re.search(r'\b(tieu duong|glucose)\b', text))
+    return bool(text) and not explicit_outside(question) and bool(query_topics(text) or re.search(r'\b(tieu duong|glucose)\b', text))
 
 
 def load_cards(data_dir):
@@ -58,10 +90,18 @@ class KnowledgeStore:
         self.driver = None
         self.dense = None
         self.embedding_warning = None
+        self.graph_warning = None
+        # Derived local cache is isolated per process/store; never rewrite tracked DB.
+        self.db = sqlite3.connect(':memory:', check_same_thread=False)
         if self.backend == 'neo4j':
-            self._init_neo4j()
-        elif self.backend == 'sqlite':
-            with sqlite3.connect(settings.DATA / 'knowledge.sqlite') as db:
+            try:
+                self._init_neo4j()
+            except Exception:
+                self.driver = None
+                self.backend = 'sqlite'
+                self.graph_warning = 'Neo4j không kết nối được; dùng kho SQLite dựng từ bộ Cypher đã kiểm tra.'
+        if self.backend == 'sqlite':
+            with self.db as db:
                 db.executescript('CREATE TABLE IF NOT EXISTS documents(id TEXT PRIMARY KEY, body TEXT); CREATE TABLE IF NOT EXISTS mentions(doc_id TEXT, entity TEXT, PRIMARY KEY(doc_id,entity));')
                 with db:
                     db.execute('DELETE FROM documents')
@@ -69,7 +109,7 @@ class KnowledgeStore:
                     for card in self.cards:
                         db.execute('INSERT INTO documents VALUES(?,?)', (card['id'], json.dumps(card, ensure_ascii=False)))
                         db.executemany('INSERT OR IGNORE INTO mentions VALUES(?,?)', [(card['id'], canonical_query(e)) for e in card['entities']])
-        else:
+        elif self.backend != 'neo4j':
             raise ValueError('GRAPH_BACKEND phải là neo4j hoặc sqlite')
         self.vectorizer = TfidfVectorizer(analyzer='char_wb', ngram_range=(2, 5), sublinear_tf=True)
         self.matrix = self.vectorizer.fit_transform([canonical_query(c['title'] + ' ' + c['text'] + ' ' + ' '.join(c['entities'])) for c in self.cards])
@@ -165,6 +205,7 @@ class KnowledgeStore:
     def close(self):
         if self.driver:
             self.driver.close()
+        self.db.close()
 
     def graph_scores(self, question):
         text = canonical_query(question)
@@ -175,7 +216,7 @@ class KnowledgeStore:
             rows = self._query('''MATCH (d:DLDocument {kb_id:$kb})-[:MENTIONS]->(e:DLEntity {kb_id:$kb})
                 WHERE e.name IN $names RETURN d.card_id AS id,count(DISTINCT e) AS hits ORDER BY hits DESC,id''', kb=KB_ID, names=aliases)
             return {r['id']: r['hits'] for r in rows if r['id'] in self.by_id}
-        with sqlite3.connect(settings.DATA / 'knowledge.sqlite') as db:
+        with self.db as db:
             marks = ','.join('?' for _ in aliases)
             return {id: hits for id, hits in db.execute(f'SELECT doc_id,count(*) FROM mentions WHERE entity IN ({marks}) GROUP BY doc_id', aliases) if id in self.by_id}
 
@@ -214,7 +255,7 @@ class KnowledgeStore:
         topics = query_topics(question)
         search = canonical + (' ' + ' '.join(TOPICS[t][0].replace('|', ' ') for t in topics) if expanded else '')
         sim = (self.matrix @ self.vectorizer.transform([search]).T).toarray().ravel()
-        warnings = []
+        warnings = [self.graph_warning] if self.graph_warning else []
         paths = []
         try:
             gs = {id: score for id, score in self.graph_scores(search).items() if id in self.by_id}
@@ -374,5 +415,6 @@ class KnowledgeStore:
                 'web_cards': sum(c['kind'] == 'web' for c in self.cards),
                 'book_cards': sum(c['kind'] == 'book' for c in self.cards),
                 'dense_ready': self.dense is not None, 'embedding_warning': self.embedding_warning,
+                'graph_warning': self.graph_warning,
                 'schema': 'Document -MENTIONS-> Entity; Entity -[typed]-> Entity -SUPPORTED_BY-> Document -SOURCED_FROM-> Source',
                 'namespace': KB_ID}

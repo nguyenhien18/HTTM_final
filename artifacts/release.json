@@ -1,0 +1,24 @@
+{
+  "name": "retraining_20261130",
+  "approvals": {
+    "classifier": true,
+    "regressor": true,
+    "masked_classifier": true
+  },
+  "files": {
+    "artifacts/classifier.npz": "1fc84601fda6a59778d0de8b427fba2120927a3c83b09ce5eeb361006ac248fc",
+    "artifacts/classifier.json": "b972dd1a9ae047eda3eb684e6b48a7f1b99bc473f0dfd2a0107c24d7c92d6d81",
+    "artifacts/regressor.npz": "476cee34e1ffc02c06c740f6d9f805b2e4fffb7eaea053b98ae9fffb4ca611df",
+    "artifacts/regressor.json": "232f7a85ccec1fa98332e2b27eeb6511382c4966d4587296f6d8ce1b4b770f99",
+    "artifacts/masked_classifier.npz": "8b1fe1d06ab9660f226aa38ef17c3af0d7cff5a5b834ad16f66bb8144fd7c683",
+    "artifacts/masked_classifier.json": "e6af13d092c39ae438b45c0824ebf02580c214f3471e1c086770140fada248b7",
+    "artifacts/intake_qtable.npy": "c41ba1dc037fe64dd85a23d203174af5415fbdea49e5d7e2029277d0602b3a41",
+    "artifacts/intake_visits.npy": "9573029115c80061d92c8999a7d530bec280413197f6c4427e4b6720e0e846a9",
+    "results/current_model_metrics.json": "e6075be9793f60bda3933eea03d5e69ed3a4c88d40dc9a42a69013bea193c4a2",
+    "results/current_intake_metrics.json": "231a10653e7c6135075a869f19c7767320cb26a311908b007e482435a8f965c8"
+  },
+  "backup": "results/retraining_20261130/before",
+  "evidence": "results/retraining_20261130/evaluation.json",
+  "classifier_evidence": "results/retraining_20261130/ensemble/serving_evaluation.json",
+  "test_scope": "Previously exposed regression holdout, not independent clinical validation."
+}

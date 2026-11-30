@@ -1,182 +1,122 @@
-# DiaLearn MAS 2.3
+# DiaLearn MAS 3.1 · React
 
-## Báo cáo mới nhất
+**Trợ lý hội thoại hỗ trợ tìm hiểu và dự đoán tiểu đường bằng đồ thị tri thức, RAG và Deep Learning.**
 
-[Tải báo cáo Word cập nhật ngày 27/11/2026](reports/Bao_cao_DiaLearn_MAS_Nguyen_Van_Hien_Nguon_KB_Anh_Code.docx).
-Bản này có bảng link của 18 nguồn web và 2 tài liệu PDF dùng xây dựng KB,
-nguồn của hai bộ dữ liệu huấn luyện, ảnh chụp code trong JupyterLab và ảnh demo ứng dụng.
+Nguyễn Văn Hiển · B23DCCN290 · Project 01. Ứng dụng tiếng Việt phục vụ học tập trên Windows/localhost. Điểm mô hình dự đoán nhãn khảo sát Sylhet; chưa hiệu chuẩn thành xác suất mắc bệnh. Nhãn Negative không kết luận không mắc bệnh. Không kê đơn, chẩn đoán hoặc điều chỉnh điều trị.
 
-Nguyễn Văn Hiển · B23DCCN290 · Project 01.
+Giao diện React 19.3.1 dùng nền trắng/xám, chữ tối và một màu nhấn xanh trầm. Bốn màn hình: Hội thoại, Dự đoán, Kiến thức và Thực nghiệm. Mã nguồn nằm trong `frontend/src/`; bản build đi kèm ở `app/static/`. Các script DOM và CSS giao diện cũ đã được thay thế, không chạy song song hai giao diện.
 
-## Làm việc bằng Jupyter Notebook và KB Cypher
+## Cài và chạy
 
-Chạy **`run_notebooks.bat`** để mở bốn notebook trong JupyterLab, chọn kernel
-**Python (DiaLearn MAS)**. Máy mới cài thêm bằng `setup_notebooks.bat`.
+### Local — không cần Neo4j/Ollama
 
-1. **P1**: dữ liệu, MLP phân loại/hồi quy, baseline và năm seed.
-2. **P2**: biên soạn KB, tạo tám tệp Cypher, nạp Neo4j và đánh giá truy xuất.
-3. **P3**: Masked MLP, huấn luyện Q-learning và so sánh khảo sát.
-4. **P4**: hệ agent, hội thoại, API, audit và demo dịch vụ thật.
-
-Code thực nghiệm, bảng và biểu đồ nằm trong các cell. Xem hướng dẫn ở
-[notebooks/README.md](notebooks/README.md). Notebook đã có output của lần chạy
-kiểm chứng; mặc định các phần demo dịch vụ ngoài được tắt và ghi rõ trong output.
-
-Ứng dụng lấy **nội dung KB và quan hệ bằng chứng từ `data/kb/*.cypher`**, theo thứ
-tự trong manifest. `app/cypher_kb.py` dựng đồ thị từ tập con Cypher được hỗ trợ,
-khôi phục snapshot rồi đồng bộ Neo4j khi chạy chế độ đầy đủ. Các JSON tri thức là
-tư liệu đầu vào của P2, không còn là nguồn KB ứng dụng đọc khi khởi động.
-
-Tám tệp: `00_schema`, `01_sources`, `02_entities`, `03_web`, `04_pdf`,
-`05_provenance`, `06_relations`, `07_evidence` (đuôi `.cypher`). Có 472 câu lệnh,
-213 nút và 256 cạnh; bản gộp cũ vẫn được xuất để tương thích kiểm chứng trước đây.
-Xem [data/kb/README.md](data/kb/README.md).
+Python 3.12/3.13. Chạy `setup.bat` một lần rồi `run_local.bat`. Hoặc:
 
 ```bat
-.venv\Scripts\python scripts\export_kb.py
-.venv\Scripts\python scripts\import_kb.py
-.venv\Scripts\python scripts\import_kb.py --load
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements-lock.txt
+run_local.bat
+```
+
+Mở **http://127.0.0.1:8000**. Chế độ local dùng SQLite trong RAM dựng từ KB Cypher, TF-IDF/đồ thị và trích đoạn có nguồn. Có thể chạy offline sau khi dependency đã cài; mở tài liệu gốc trên Internet vẫn cần mạng. Dữ liệu, trọng số NPZ và Q-table đã đi kèm; không phải train lại để demo.
+
+### Full — dịch vụ và mô hình thật
+
+Cần Python 3.12/3.13, Java 21, Internet và vài GB dung lượng cho lần chuẩn bị đầu. Chạy `setup_full.bat` rồi `run_full.bat`. Launcher giữ Neo4j/Ollama/model trong `.runtime-v2/` và chỉ lắng nghe localhost. File `.env.example` là cấu hình mẫu; `setup_full.bat` tạo `.env` nếu chưa có và không ghi đè `.env` hiện hữu.
+
+Mô hình chat: `qwen2.5:3b`; embedding: `bge-m3`; Neo4j 5.26. Sau khi chuẩn bị đủ runtime, model và dependency, chạy lại `run_full.bat` không cần tải model. Không đưa `.runtime-v2/`, `.venv/` hoặc model lớn vào gói nguồn.
+
+Kiểm tra **Kiến thức → Trạng thái thực tế** hoặc `/api/health`. `full` chỉ biểu thị Neo4j, chat và embedding sẵn sàng. Mỗi phản hồi còn ghi dịch vụ thực sự được dùng: một lượt trích đoạn dự phòng vẫn được ghi `degraded`/`local`, dù dịch vụ toàn cục đang sẵn sàng. Neo4j lỗi có thể chuyển sang SQLite; Ollama lỗi chuyển sang trích đoạn có nguồn. Mô hình dự đoán thiếu/hỏng bị tắt riêng, không sinh điểm giả. KB Cypher thiếu/hỏng được báo rõ, không thay bằng nguồn giả.
+
+Ctrl+C dừng ứng dụng. Neo4j/Ollama portable tiếp tục chạy để dùng lại; dừng riêng bằng:
+
+```bat
+.venv\Scripts\python scripts\services.py stop
+```
+
+Lệnh dừng chỉ kiểm tra và dừng đúng PID/command của runtime dự án được ghi trong `.runtime-v2/processes.json`; không dừng một dịch vụ ngoài dự án.
+
+## Sử dụng
+
+- **Hội thoại** là màn hình đầu tiên, không yêu cầu chọn thuật toán hay loại phiên. Hỏi HbA1c, mở trích dẫn, hỏi tiếp và yêu cầu tóm tắt.
+- Nói “Tôi muốn làm khảo sát”. Tuổi được thu trước để kiểm tra phạm vi người trưởng thành. Hồ sơ có nguồn từng dữ kiện; Có, Không và Chưa biết khác nhau. Hỏi xen, tạm dừng, tiếp tục hoặc hủy đều là lượt chat hợp lệ.
+- Kiểm tra và **xác nhận hồ sơ** trước khi công bố dự đoán. Đủ 16 biến dùng classifier, thiếu biến dùng Masked MLP. Sửa dữ kiện sau kết quả làm kết quả cũ hết hiệu lực; cần xác nhận lại phiên bản mới.
+- **Dự đoán** cho nhập tay và chạy lại; các trường bắt đầu trống. Mẫu test công khai chỉ nạp khi bấm nút, có nhãn riêng. Hồ sơ thiếu có thể chuyển sang hội thoại để bổ sung.
+- **Kiến thức** tìm/lọc 55 thẻ, xem nguồn web/PDF, vị trí, hash và đồ thị bằng chứng. Ví dụ Vinmec: hỏi “Microalbumin niệu có ý nghĩa gì?”. Ví dụ PDF: hỏi về DPP trong *Diabetes in America*, mở K55 tại trang 2.
+- **Thực nghiệm** chứa phương pháp truy xuất, trace agent, baseline, confusion matrix, hồi quy, hai chính sách Q-learning và so sánh khảo sát. Kết quả lưu lịch sử v2 được phân biệt với đánh giá mới v3 và kết quả mẫu vừa chạy.
+
+Trong một tab có thể tạo/chuyển nhiều phiên. F5 khôi phục phiên còn hạn qua ID trong `sessionStorage`; hồ sơ/tin nhắn không nằm trong browser storage. Phiên giữ RAM, TTL 30 phút, tối đa 200 phiên; khởi động lại máy chủ sẽ xóa phiên. Khi lỗi/mất SSE, **Đồng bộ** trước khi gửi lại. Kết thúc/xóa một phiên không ảnh hưởng phiên khác. “Tải tóm tắt” chỉ tải khi người dùng bấm; nội dung tệp có hồ sơ và nguồn của phiên đó.
+
+## Kiến trúc và dữ liệu
+
+FastAPI + React; scikit-learn huấn luyện, NumPy/NPZ suy luận. Một Coordinator trung tâm gọi module an toàn, hồ sơ, hội thoại, truy xuất, dự đoán và kiểm chứng. Đây là **MAS tập trung cùng tiến trình**, không phải các dịch vụ agent độc lập.
+
+`app/profile.py`: dữ kiện, chủ thể, phủ định, đề xuất và lịch sử chứng cứ. `app/dialogue.py`: ý định/ngữ cảnh/tóm tắt. `app/conversation.py`: trạng thái khảo sát, xác nhận và dự đoán. `app/sessions.py`: giao dịch/khóa/TTL. `app/workflow.py`: Safety → Supervisor → Retrieval → Policy → Answer → Critic → Verification, tối đa hai vòng truy xuất và hai lần sửa bản nháp.
+
+KB phục vụ vẫn là **tám file `data/kb/*.cypher`**: 55 thẻ, 18 nguồn web + 2 PDF, 138 thực thể, 7 quan hệ chuyên ngành. Manifest kiểm tra hash, thứ tự và số câu lệnh. JSON là tư liệu biên soạn; không tự chấp nhận hash mới từ website. Bộ dự đoán đã được train lại ngày 30/11/2026; KB giữ nguyên. Quy trình và giới hạn được ghi trong [docs/MODEL_TRAINING.md](docs/MODEL_TRAINING.md).
+
+Bộ đang phục vụ `retraining_20261130`: classifier là ensemble 5 MLP 16–32–16–1, cùng split 175/37/38; accuracy **81,58%**, balanced accuracy **77,56%**, recall **88,46%**, specificity **66,67%**, AUC **0,9391**, threshold **0,2**. Accuracy không tăng; recall giảm so với bản trước. Random Forest trên cùng split vẫn có accuracy **89,47%**. Đây là đầu ra ensemble thật, không phải trung bình accuracy của năm seed.
+
+Hồi quy MLP 10–32–16–1 mới có **MAE 44,89, RMSE 54,77, R² 0,4716**, cải thiện từ MAE 48,94/RMSE 59,94. Đích là chỉ số tiến triển sau một năm, không phải glucose/phần trăm.
+
+Masked MLP và Q-table cũng đã train lại. Luồng chat thu tuổi trước: RL trung bình **5,63 câu**, balanced accuracy **87,82%**, reward **0,6882**; confidence **3,39 câu**, **85,90%**, reward **0,6914** trên 38 hàng. Một số chỉ số Masked MLP/khảo sát giảm so với bản cũ; không tuyên bố mọi mô hình đều tốt hơn. Bảng đang phục vụ: `results/current_model_metrics.json`, `results/current_intake_metrics.json`, `results/v3/chat_metrics.json`. Bảng gốc ở `results/model_metrics.json`/`intake_metrics.json` là lịch sử. Test nhỏ và đã được xem ở các vòng phát triển trước, chưa phải đánh giá độc lập.
+
+## Kiểm chứng và bàn giao
+
+```bat
+.venv\Scripts\python scripts\verify_v3.py
+.venv\Scripts\python scripts\verify_full_v3.py
 .venv\Scripts\python tools\verify_cypher_bundle.py
 .venv\Scripts\python tools\verify_notebooks.py
 ```
 
-`--load` nạp vào Neo4j đã cấu hình; không có cờ này chỉ kiểm tra file/hash.
-Truy vấn demo nằm riêng trong `data/cypher_queries.cypher`. Các artifact mô hình
-đang phục vụ được giữ nguyên; đổi cách tổ chức không làm thay đổi số liệu mô hình.
+`verify.bat` và `scripts/verify_submission.py` chuyển tới kiểm chứng local v3; `scripts/verify_live.py --require-llm` chuyển tới kiểm chứng full v3. Kiểm chứng hiện tại build React rồi chạy DOM test, cần Node.js và `npm.cmd ci --ignore-scripts`; ứng dụng không cần Node khi vận hành với bản build đã đi kèm. Notebook cần `setup_notebooks.bat`. Công cụ notebook mặc định chỉ ghi đầu ra chạy thật vào thư mục kiểm chứng, không ghi đè notebook nguồn; chỉ dùng `--write-back` khi chủ động muốn cập nhật output.
 
-Bản 2.0 bổ sung RAG có LLM cục bộ, embedding đa ngôn ngữ, kho Neo4j có đường dẫn nguồn, Supervisor và Critic với vòng truy xuất/sửa có giới hạn, hội thoại tổng hợp và tiến trình SSE. MLP, Masked MLP và hai chính sách Q-learning đã huấn luyện tiếp tục phục vụ dự đoán và khảo sát. Không cần API key.
-
-## Chạy trên máy đang làm dự án
-
-1. Chạy **`run_full.bat`** để bật Neo4j/Ollama portable và ứng dụng.
-2. Mở **http://127.0.0.1:8000**. Tab **Kho tri thức** cho biết backend, mô hình và embedding thực tế.
-3. Neo4j Browser: **http://127.0.0.1:7474**; tài khoản `neo4j`, mật khẩu demo cục bộ `demo-local-2026`, hoặc mật khẩu trong `.env`.
-
-Runtime portable, model và log nằm trong `.runtime-v2/`, không nằm trong gói mã nộp. Java 21 cần cho Neo4j 5.26; launcher tự tìm `C:\Program Files\Java\jdk-21*`, hoặc nhận `--java-home` trong script dịch vụ. Các dịch vụ chỉ lắng nghe localhost. Dừng Uvicorn bằng Ctrl+C; Neo4j/Ollama portable tiếp tục chạy cho lần demo sau. PID và lệnh khởi động nằm trong `.runtime-v2/processes.json`.
-
-Máy mới: cài Python 3.12/3.13 và Java 21, chạy **`setup_full.bat`** một lần, sau đó `run_full.bat`. Lần đầu tải khoảng vài GB cho runtime và hai model, nên cần Internet và dung lượng trống. Không đóng gói các model vào ZIP mã nguồn.
-
-Chạy tối giản không dùng dịch vụ ngoài: `run_local.bat`. Chế độ này dùng SQLite + TF-IDF + trích đoạn có nguồn; giao diện ghi rõ chế độ thực thi. Chế độ này không chứng minh đã chạy Neo4j hoặc LLM.
-
-## Luồng và tác tử
-
-`Safety → Supervisor → Retrieval → Policy → Answer → Critic → Verification`.
-
-- Supervisor có thể viết lại truy vấn bằng LLM, nhưng không được đổi chủ đề ngoài các điều kiện hợp lệ.
-- Retrieval kết hợp TF-IDF, quan hệ thực thể và embedding `bge-m3`. Trên Neo4j, vector được truy vấn trong vector index, còn nội dung tài liệu và đường dẫn nguồn được đọc trực tiếp từ DB.
-- Nếu bằng chứng yếu, thử mở rộng truy vấn tối đa hai vòng. Policy Q-learning cũ tiếp tục chọn trả lời/hỏi rõ/từ chối.
-- Answer dùng `qwen2.5:3b` soạn tiếng Việt từ tối đa ba đoạn bằng chứng. Mỗi ý phải có ID trích dẫn.
-- Critic kiểm ID, con số, khẳng định cá nhân và liều; dùng LLM kiểm căn cứ khi bản nháp do LLM sinh. Lỗi cố định vẫn được giữ khi dịch vụ mô hình lỗi. Cho phép sửa hai lần.
-- Bản nháp vẫn lỗi hoặc dịch vụ lỗi được thay bằng trích đoạn có nguồn. Provider và lý do dự phòng hiện trong phản hồi; không gắn nhãn Ollama cho câu mẫu.
-- Data/Prediction xử lý hai mô hình đầy đủ. Intake dùng Masked MLP và Q-table chọn câu hỏi; không đưa hồ sơ thiếu vào mạng 16 biến đầy đủ.
-
-Các vai trò chạy cùng tiến trình, dùng trạng thái có cấu trúc và lời gọi công cụ; chưa phải MAS phân tán. Mỗi lượt có ngân sách 48 bản ghi REQUEST/INFORM/FAILURE. SSE phát sự kiện ngay tại bước thực thi.
-
-## Kho tri thức và dữ liệu
-
-KB gồm **55 thẻ tiếng Việt từ 18 trang web và 2 tài liệu PDF**. Danh mục web gồm 10 trang NIDDK, 4 trang NHS và 4 trang Vinmec. Bản 2.1 giữ 16 thẻ ban đầu và thêm 39 thẻ từ các mục web cùng trang PDF NIDDK đã trích đối chiếu. Năm thẻ từ PDF WHO vẫn giữ đường dẫn và chỉ dẫn trang cũ. Mỗi thẻ mới có vị trí, liên kết nguồn, hash đoạn gốc và hash nội dung tiếng Việt.
-
-Schema: `Document -MENTIONS-> Entity` và `Document -SOURCED_FROM-> Source`. Bản 2.2 thêm 7 quan hệ chuyên ngành được biên soạn từ thẻ bằng chứng, gồm `MAY_CAUSE_COMPLICATION` và `ASSESSED_WITH`. Khi chọn Đồ thị hoặc Kết hợp, truy xuất có thể đi từ thực thể qua quan hệ, cạnh `SUPPORTED_BY`, thẻ kiến thức và nguồn. Chỉ thẻ đi vào kết quả truy xuất mới hiện trong **Đường đi tìm bằng chứng**. Các nút thuộc namespace `dialearn-v2` và đồng bộ trong một giao dịch.
-
-- `data/kb/*.cypher`: tám tệp KB mà ứng dụng nạp khi khởi động.
-- `data/kb/manifest.json`: thứ tự, số câu lệnh và hash của từng tệp Cypher.
-- `data/cypher_queries.cypher`: truy vấn chỉ đọc để trình diễn trên Neo4j Browser.
-- `data/knowledge.json`: tư liệu biên soạn của 16 thẻ gốc.
-- `data/kb_ingest_sources.json`: danh mục URL nguồn của pipeline.
-- `data/kb_passages.json`: mục/trang được chọn, bản tóm lược tiếng Việt và thực thể của từng thẻ.
-- `data/kb_imported.json`: 39 thẻ nhập được và vị trí nguồn bổ sung của K04/K09.
-- `data/kb_relations.json`: quan hệ chuyên ngành và ID thẻ hỗ trợ từng quan hệ.
-- `data/knowledge_sources.json`: danh mục nguồn và vị trí.
-- `data/knowledge_graph.cypher`: bản xuất có thể đọc/nhập bằng Cypher.
-- `scripts/build_kb.py`: tái tạo các bản tóm lược đã biên soạn.
-- `scripts/ingest_kb.py`: tải nguồn, lọc cấu trúc HTML, đọc PDF theo trang, kiểm tra đoạn được chọn và tạo dữ liệu nhập.
-- `scripts/export_kb.py`: xuất tám tệp Cypher, bản gộp và danh mục nguồn.
-- `scripts/import_kb.py`: kiểm tra bộ tệp hoặc nạp vào Neo4j thật.
-
-Ứng dụng sử dụng bộ Cypher đã tạo sẵn. Khi muốn nhập lại từ nguồn, cài gói bổ sung một lần và chạy:
+### Phát triển giao diện React
 
 ```bat
-.venv\Scripts\python -m pip install -r requirements-kb.txt
-.venv\Scripts\python scripts\ingest_kb.py
-.venv\Scripts\python scripts\export_kb.py
+npm.cmd ci --ignore-scripts
+npm.cmd run build
+npm.cmd test
 ```
 
-Script dùng curl có sẵn trên Windows để tải. Có thể chạy `--inspect` để xem mục/trang của nguồn đã tải, và `--offline` để dùng lại file trong `tmp/kb_sources`. Dữ liệu nhập chỉ được thay khi toàn bộ nguồn và vị trí được kiểm tra. Khi hash đoạn nguồn đổi, đọc lại nội dung và cập nhật bản tóm lược trước khi chạy `--accept-source-changes`. Các bản tóm lược, chủ đề và thực thể được biên soạn có chủ đích. Script tự động hóa tải, trích và xác định vị trí, kiểm tra trùng và chuyển thành thẻ. Không cần tải lại nguồn để chạy demo.
+`npm.cmd run watch` tự build lại khi sửa `frontend/src/`; chạy FastAPI bằng `run_local.bat` và tải lại trang để xem thay đổi. React/React DOM được bundle nội bộ bằng esbuild, không tải thư viện từ CDN. `frontend/index.html` là template; `app/static/index.html` và `app/static/assets/app.js`, `app.css` là đầu ra build, không sửa tay. Tệp CSS nguồn được chia theo bố cục/component và có quy tắc responsive; không thêm thư viện giao diện hoặc icon nặng.
 
-Neo4j Browser có thể mở quan hệ từ thẻ PDF mới tới thực thể và nguồn bằng truy vấn chỉ đọc:
-
-```cypher
-MATCH (d:DLDocument {kb_id:'dialearn-v2', card_id:'K55'})-[r:MENTIONS|SOURCED_FROM]->(n)
-RETURN d,r,n;
-```
-
-Trong tab **Kho tri thức**, lọc theo **NIDDK Diabetes in America Handout**, chọn **K55** và mở nguồn tới trang 2. Có thể hỏi “Nghiên cứu DPP trong tài liệu Diabetes in America nói gì?” để xem đoạn PDF trong bằng chứng RAG.
-
-Demo luồng mới: mở **Hỏi đáp → Tùy chọn tìm kiếm → Đồ thị tri thức**. Hỏi “Tiểu đường liên quan thế nào đến bệnh võng mạc?”. Mục **Đường đi tìm bằng chứng** hiển thị G01 và thẻ tìm được qua quan hệ. Bấm trích dẫn trong câu trả lời để mở bản tóm lược cạnh trích đoạn gốc đã đối chiếu. Bản này chuẩn bị trích đoạn cho 11 thẻ; các thẻ còn lại mở được tài liệu tại liên kết nguồn hiện có. Chọn **Từ khóa (TF-IDF)** để chạy cùng câu hỏi bằng phương pháp từ khóa.
-
-Cypher kiểm tra riêng đường đi G01 trong Neo4j Browser:
-
-```cypher
-MATCH p=(a:DLEntity {kb_id:'dialearn-v2'})
-    -[r:MAY_CAUSE_COMPLICATION {relation_id:'G01'}]->(b:DLEntity)
-    -[e:SUPPORTED_BY]->(d:DLDocument)-[:SOURCED_FROM]->(s:DLSource)
-WHERE e.relation_id = r.relation_id AND e.kb_id = r.kb_id
-RETURN p, d.card_id;
-```
-
-Phân loại: 520 dòng UCI gốc → bỏ trùng và người dưới 18 tuổi → 250 dòng; seed 42 chia 175/37/38. Hồi quy: 442 dòng Diabetes, chia 309/66/67. Scaler fit trên train; checkpoint và ngưỡng chọn trên validation. Kết quả cũ của các mạng/Q-table được giữ trong `results/model_metrics.json`, `results/intake_metrics.json`. Không thay đổi số liệu bằng cách lấy kết quả của bài tham khảo.
-
-## Hội thoại và giao diện
-
-Tab Hội thoại có ba chế độ:
-
-1. Hỏi đáp có ngữ cảnh: làm rõ chủ đề và nối các lượt hỏi tiếp được hỗ trợ.
-2. Hội thoại tổng hợp: nhận câu như “Tôi 45 tuổi, nam, không tiểu nhiều, có khát nhiều. Tôi muốn đánh giá khảo sát.” Hệ thống chỉ ghi nhận dữ kiện tường minh, hỏi phần còn lại, dự đoán bằng Masked MLP và bổ sung kiến thức có nguồn. Sau đó có thể hỏi tiếp.
-3. Khảo sát minh họa: Q-learning, luật dừng theo độ tin cậy hoặc hỏi đủ tám câu. Có mẫu công khai để demo.
-
-Tab **So sánh khảo sát** chạy Q-learning và luật dừng theo độ tin cậy trên cùng một hồ sơ công khai. Hai bên dùng chung Masked MLP và bắt đầu với các trường đều chưa biết. Mỗi lượt chỉ lấy câu trả lời cho trường mà chiến lược đã chọn. Luật hỏi theo thứ tự cố định, hỏi ít nhất hai câu và dừng nếu điểm nhỏ hơn 20 hoặc lớn hơn 90 trên thang 100, hoặc khi đã hỏi đủ tám câu. Hai ngưỡng dừng lấy từ kết quả lựa chọn trên validation. Ngưỡng quyết định nhãn phân loại của Masked MLP là 72,5 điểm.
-
-Với mẫu #70, RL hỏi 5 câu và khớp nhãn, còn luật hỏi 8 câu và khác nhãn. Với mẫu #177, RL hỏi 8 câu, luật dừng sau 4 câu và cả hai khớp nhãn. Bảng 38 mẫu bên dưới là kết quả thực nghiệm đã lưu, tách biệt với kết quả chạy lại từng hồ sơ trong demo.
-
-Mỗi kết quả có mục **Cách xử lý và bằng chứng**: đường đi agent, số vòng, nguồn dữ liệu, các đoạn được lấy và graph của lượt đó. Tab Kho tri thức có danh mục nguồn và graph tổng. Đây là đồ thị đọc trực tiếp Neo4j khi backend Neo4j hoạt động; SQLite được ghi nhãn riêng.
-
-Phiên giữ RAM, tối đa 200 phiên, TTL 30 phút; không ghi hồ sơ/lịch sử người dùng vào file hoặc DB. Giao dịch dùng khóa theo phiên để các phiên không chờ chung một khóa khi LLM chạy. Nhập sai không tiêu thụ lượt; gửi trùng trả 409. Khi kết nối SSE bị ngắt, dùng **Đồng bộ phiên** trước khi gửi lại. Xóa phiên đang xử lý không làm nó xuất hiện lại khi lượt hoàn tất. Khởi động lại ứng dụng xóa các phiên.
+Kết quả mới nằm riêng trong **`results/v3/`**. Báo cáo chấp nhận: [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md); kịch bản 5–7 phút: [docs/DEMO.md](docs/DEMO.md); lựa chọn kỹ thuật: [docs/DECISIONS.md](docs/DECISIONS.md). Kiểm tra trình duyệt thật 390/1440 px chưa chạy vì host trình duyệt không khả dụng; DOM không được dùng để thay thế phần đó. Các ảnh/report cũ là lịch sử.
 
 ## API
 
-- GET `/api/health`: backend và trạng thái model thật.
-- GET `/api/knowledge`, `/api/graph?ids=K04,K13`: kho và đồ thị nguồn.
-- GET `/api/intake/compare/{test_id}`: chạy lại hai chiến lược trên hồ sơ mẫu công khai, trả các câu đã hỏi, điểm từng bước, lý do dừng và nhãn dự đoán.
-- POST `/api/consult`, `/api/consult/stream`: hỏi đáp hoặc mô hình đầy đủ; `method`: hybrid/tfidf/kg/dense.
-- POST `/api/sessions`: `kind` qa/consult/survey, `strategy` rl/confidence/fixed và `features` tùy chọn cho thông tin khảo sát đã biết.
-- POST `/api/sessions/{id}/messages`, `/api/sessions/{id}/messages/stream`: `message` và `turn` kế tiếp.
-- GET `/api/sessions/{id}`: khôi phục phản hồi/trạng thái lượt đã commit.
-- DELETE `/api/sessions/{id}`: xóa phiên.
+Swagger: `/docs`. Giữ các route consult, stream, session, knowledge, graph, health, metrics và intake comparison.
 
-SSE dùng `start`, `step`, `done`, `error`, kèm heartbeat. Lỗi sau khi stream mở nằm trong sự kiện `error` với trường `status`; không thể đổi mã HTTP khi header đã gửi. Swagger: `/docs`.
+`POST /api/sessions` mặc định `kind=consult`; các giá trị `qa/survey` và chiến lược `rl/fixed/confidence` vẫn dùng được cho thực nghiệm. Tin nhắn nhận `message` và `turn` kế tiếp. `GET /api/sessions/{id}` trả history, hồ sơ, nguồn, trạng thái khảo sát và phiên bản để phục hồi UI. `PATCH /api/sessions/{id}/profile` nhận `{turn, values, deletes}` hoặc `{turn, public_sample_id}`. `GET .../summary` xuất JSON theo thao tác tải của người dùng.
 
-## Kiểm chứng
+`POST /api/consult` với task dự đoán cần `confirmed=true` và đối tượng áp dụng hợp lệ; dữ liệu thiếu không được đi vào classifier đầy đủ. HTTP 422 dành cho schema/giá trị API sai; 409 cho lượt trùng/xung đột; 404 cho phiên hết hạn; 503 cho chức năng chưa sẵn sàng. Lỗi sau khi mở SSE ở event `error` với trường `status`. Hồ sơ, lịch sử và kết quả commit nguyên tử; lỗi không làm tiêu thụ lượt hoặc sửa một phần hồ sơ.
 
-```bat
-.venv\Scripts\python scripts\verify_submission.py
-.venv\Scripts\python scripts\verify_live.py --require-llm
-```
+## Lỗi thường gặp
 
-Lệnh đầu dùng SQLite và LLM off cho kiểm thử xác định, cú pháp, DOM tùy chọn và HTTP. Node/jsdom chỉ cần khi chạy test giao diện: `npm ci --ignore-scripts`.
+- Port 8000 bận: dừng server cũ hoặc dùng `python -m uvicorn app.main:app --host 127.0.0.1 --port 8001` với biến môi trường mong muốn.
+- Thiếu Java: cài Java 21 hoặc truyền `--java-home` cho `scripts/services.py start`.
+- Ollama thiếu model: chạy `scripts/services.py models` khi có Internet. Dịch vụ không sẵn sàng được ghi đúng trên UI.
+- KB báo hash sai: kiểm tra/khôi phục đủ bộ Cypher và manifest; không tự sửa hash để bỏ qua kiểm tra.
+- Phiên hết hạn/khởi động lại: bấm **Phiên mới**. SSE lỗi: **Đồng bộ** để xem lượt đã commit trước khi thử lại.
+- PowerShell chặn `npm.ps1`: dùng `npm.cmd`; không cần đổi ExecutionPolicy.
 
-Lệnh thứ hai cần Neo4j/Ollama thật và hai model sẵn sàng. Nó kiểm tra đồng bộ namespace, nội dung Neo4j, vector và LLM thực, câu hỏi ngoài phạm vi, gián đoạn an toàn, hội thoại tích lũy, SSE, lượt trùng và xóa phiên. Bằng chứng: `results/verification_current.json`, `results/live_verification_v2.json`. Các file browser/Neo4j bản 1.0 là lịch sử, không thay thế kết quả 2.0.
+Báo cáo Word, ảnh giao diện cũ và tài liệu nhiều phiên bản đã được đưa ra khỏi thư mục dự án; bản sao lưu ở thư mục cha: `../DiaLearn_removed_files_20261130.zip`. Các tài liệu hiện tại giữ trong `docs/`.
 
-Đóng gói: `python scripts/package_submission.py`. ZIP 2.3 loại môi trường cục bộ, runtime, cache nguồn và log. Các báo cáo Word cũ vẫn cần cập nhật theo kho tri thức, khảo sát và kiểm thử phiên bản hiện tại.
+## Cấu trúc dự án sau dọn dẹp
 
-## Giới hạn
+| Thư mục | Nội dung cần giữ |
+|---|---|
+| `app/` | Backend Python và bản build React chạy sẵn |
+| `frontend/` | Mã nguồn React và công cụ build |
+| `data/` | Dataset, KB Cypher, nguồn biên soạn và bộ đánh giá |
+| `artifacts/` | Trọng số mô hình và Q-table đã huấn luyện |
+| `scripts/` | Huấn luyện, xây KB, đánh giá, dịch vụ và đóng gói |
+| `notebooks/` | P1–P4 để học, chạy lại và trình bày thực nghiệm |
+| `tests/`, `tools/` | Test và công cụ kiểm chứng KB/notebook |
+| `results/` | Chỉ số mô hình, split, dự đoán và bằng chứng kiểm chứng hiện tại |
+| `docs/` | Hướng dẫn demo, nghiệm thu, quyết định và ghi nhận dọn dẹp |
 
-KB nhỏ và được biên soạn cùng bộ câu hỏi, chưa có benchmark độc lập. Từ khóa an toàn, chuẩn hóa ngôn ngữ và tự chấm bằng LLM còn có thể sai. Kiểm ID/URL và kiểm số không xác minh mọi ý đúng hay mọi nguồn đủ liên quan. Các ca chạy thật kiểm hành vi kỹ thuật, không phải hiệu quả y khoa.
+`.venv/`, `node_modules/`, `.runtime-v2/` và `.env` giữ nguyên để máy hiện tại chạy được ngay; đây là môi trường cục bộ, không đưa vào Git/gói nguồn. Các thư mục `tmp/`, `submission/`, `.pytest_cache/`, `__pycache__/` có thể được tạo lại khi chạy kiểm thử/đóng gói và không phải mã nguồn. Xem [docs/CLEANUP.md](docs/CLEANUP.md) để biết phần đã dọn và thư mục Windows còn khóa quyền.
 
-Điểm phân loại/Masked MLP chưa hiệu chuẩn thành nguy cơ cá nhân. Hồi quy trả chỉ số tiến triển sau một năm, không phải đường huyết hay phần trăm. Reward RL do tác giả thiết kế; baseline dừng theo điểm vẫn tốt hơn ở một số tiêu chí. Ứng dụng phục vụ học tập, không chẩn đoán, kê đơn hoặc điều chỉnh điều trị.
-
-## Tài liệu API sử dụng
-
-- [Ollama chat và structured output](https://docs.ollama.com/api/chat).
-- [Ollama embeddings](https://docs.ollama.com/api/embed).
-- [Neo4j managed transactions](https://neo4j.com/docs/python-manual/current/transactions/).
-- [Neo4j 5 vector indexes](https://neo4j.com/docs/cypher-manual/5/indexes/semantic-indexes/vector-indexes/).
+Đóng gói nguồn và artifact nhẹ: `python scripts/package_submission.py`, tạo `submission/DiaLearn_MAS_NguyenVanHien_v3.1_React.zip` và manifest hash. Gói không chứa `.env`, runtime/model Ollama, môi trường Python/Node hoặc log vận hành. Các log kiểm thử công khai trong `results/v3/` được giữ để đối chiếu. `python scripts/package_submission.py --check` kiểm hash của gói đã giải nén.

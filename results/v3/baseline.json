@@ -1,0 +1,10 @@
+{
+  "version": "2.3.0 baseline before implementation",
+  "checked_on": "2026-11-30",
+  "base_commit": "a0969222d62efbe88c333b15bf7dab70f676aa11",
+  "python_tests": {"passed": 111, "failed": 0, "source": "Observed pytest tests -q -p no:cacheprovider tool result before source changes"},
+  "environment_issue": "First sandbox run had 109 passes and two tmp_path setup errors (WinError 5). Rerun with filesystem permission passed all 111.",
+  "preexisting_user_changes": ["notebooks/P2_KB_Cypher_va_RAG.ipynb", "Untracked reports/*.docx and reports/minh_chung_20261126/"],
+  "services_initially_available": false,
+  "models_retrained_in_production": false
+}

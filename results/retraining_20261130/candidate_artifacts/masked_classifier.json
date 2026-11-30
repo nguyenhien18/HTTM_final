@@ -1,0 +1,43 @@
+{
+  "fields": [
+    "age",
+    "gender",
+    "polyuria",
+    "polydipsia",
+    "weight_loss",
+    "weakness",
+    "polyphagia",
+    "thrush",
+    "blurred_vision",
+    "itching",
+    "irritability",
+    "delayed_healing",
+    "paresis",
+    "stiffness",
+    "alopecia",
+    "obesity"
+  ],
+  "threshold": 0.625,
+  "target_mean": 0.0,
+  "target_std": 1.0,
+  "seed": 42,
+  "parameters": 1601,
+  "training_release": "retraining_20261130",
+  "selection": "validation mean balanced accuracy across 2/4/6/8 known questionnaire fields",
+  "config": {
+    "alpha": 0.1,
+    "learning_rate_init": 0.001,
+    "best_epoch": 18
+  },
+  "iterations": 18,
+  "architecture": [
+    32,
+    32,
+    16,
+    1
+  ],
+  "input": "16 standardized values multiplied by mask + 16 mask flags",
+  "scaler_fit": "train only",
+  "split_file": "results/classifier_split.json",
+  "iteration_unit": "epochs (partial_fit calls)"
+}

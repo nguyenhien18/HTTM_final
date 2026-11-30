@@ -1,4 +1,5 @@
--r requirements-figures.txt
+-r requirements.txt
+matplotlib>=3.8,<4
 jupyterlab>=4,<5
 ipykernel>=6.29,<8
 nbclient>=0.10,<0.11

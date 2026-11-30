@@ -91,6 +91,8 @@ def train(task, X, y, fields, seed):
     return out
 
 def main():
+    if (ARTIFACTS/'release.json').exists():
+        raise SystemExit('A trained demo release is active. This legacy experiment must run in an isolated output directory through tools/verify_notebooks.py; see docs/MODEL_TRAINING.md.')
     with sqlite3.connect(DATA/'datasets.sqlite') as db:
         pd.read_csv(DATA/'early_stage.csv').to_sql('early_stage',db,if_exists='replace',index=False)
         df=pd.read_sql_query('SELECT * FROM early_stage',db)

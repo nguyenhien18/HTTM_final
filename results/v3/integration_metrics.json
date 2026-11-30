@@ -1,0 +1,3600 @@
+{
+  "backend": "sqlite",
+  "n": 40,
+  "median_ms": 2.443849924020469,
+  "p95_ms": 2.7589299250394106,
+  "max_trace_messages": 18,
+  "demos": [
+    {
+      "question": "HbA1c phản ánh bao lâu?",
+      "result": {
+        "status": "answer",
+        "task": "qa",
+        "plan": {
+          "intent": "knowledge",
+          "query": "HbA1c phản ánh bao lâu?",
+          "topics": [
+            "tests"
+          ],
+          "provider": "rules",
+          "legal_routes": [
+            "retrieval",
+            "answer",
+            "critic"
+          ]
+        },
+        "answer": "HbA1c phản ánh mức glucose trung bình khoảng ba tháng. Đây là chỉ số khác với một lần đo glucose tại một thời điểm. Một số tình trạng máu hoặc thai kỳ có thể ảnh hưởng kết quả. [K04]\n\nHbA1c là một dạng hemoglobin có glucose gắn vào. Xét nghiệm dựa vào phần hemoglobin này để phản ánh glucose trong thời gian trước đó. [K45]",
+        "sources": [
+          {
+            "id": "K04",
+            "title": "HbA1c phản ánh thời gian nào",
+            "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+            "source_title": "NIDDK Diabetes Tests and Diagnosis",
+            "kind": "web",
+            "locator": "Mục: A1C test",
+            "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis#a1c",
+            "section": "A1C test",
+            "quote_excerpt": "provides your average levels of blood glucose over the last 3 months.",
+            "quote_lang": "en",
+            "summary": "HbA1c phản ánh mức glucose trung bình khoảng ba tháng. Đây là chỉ số khác với một lần đo glucose tại một thời điểm. Một số tình trạng máu hoặc thai kỳ có thể ảnh hưởng kết quả."
+          },
+          {
+            "id": "K45",
+            "title": "HbA1c hình thành từ glucose và hemoglobin",
+            "url": "https://www.vinmec.com/vie/bai-viet/tai-sao-can-kiem-soat-chi-so-hba1c-o-benh-nhan-tieu-duong-vi",
+            "source_title": "Tại sao cần kiểm soát chỉ số HbA1c ở bệnh nhân tiểu đường?",
+            "kind": "web",
+            "locator": "Mục: 1. HbA1c là gì?",
+            "source_link": "https://www.vinmec.com/vie/bai-viet/tai-sao-can-kiem-soat-chi-so-hba1c-o-benh-nhan-tieu-duong-vi#main-article",
+            "section": "1. HbA1c là gì?",
+            "summary": "HbA1c là một dạng hemoglobin có glucose gắn vào. Xét nghiệm dựa vào phần hemoglobin này để phản ánh glucose trong thời gian trước đó."
+          }
+        ],
+        "generation": {
+          "provider": "extractive",
+          "model": null
+        },
+        "policy": {
+          "state": 7,
+          "action": "answer",
+          "q": [
+            2.0,
+            -1.98586,
+            -1.98586
+          ],
+          "provider": "q_table",
+          "scope": "Môi trường điều phối hỏi đáp mô phỏng; không tối ưu kết quả điều trị."
+        },
+        "retrieval": {
+          "documents": [
+            {
+              "id": "K04",
+              "title": "HbA1c phản ánh thời gian nào",
+              "text": "HbA1c phản ánh mức glucose trung bình khoảng ba tháng. Đây là chỉ số khác với một lần đo glucose tại một thời điểm. Một số tình trạng máu hoặc thai kỳ có thể ảnh hưởng kết quả.",
+              "entities": [
+                "hba1c",
+                "a1c",
+                "ba tháng"
+              ],
+              "kind": "web",
+              "source_title": "NIDDK Diabetes Tests and Diagnosis",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+              "locator": "Mục: A1C test",
+              "accessed": "2026-11-05",
+              "content_sha256": "fc8bd51706a10b59f6439411334832f65bda748b81002f0265e0d4dee0c3dd62",
+              "source_id": "niddk-tests",
+              "publisher": "NIDDK",
+              "section": "A1C test",
+              "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis#a1c",
+              "source_sha256": "a00cc55db8ae140939baccb2df2a45033d8ffc7ff5b9d5218423cabd717ceb1c",
+              "passage_sha256": "c0de8b0dc5be5f43e7b92ac0c2e0d4225c86b7b1476c87a41212f8be74fc1102",
+              "source_checked": "2026-11-20",
+              "quote_excerpt": "provides your average levels of blood glucose over the last 3 months.",
+              "quote_lang": "en",
+              "rank": 1,
+              "rank_score": 0.095238,
+              "cosine": 0.467674,
+              "dense_score": 0,
+              "topics": [
+                "tests"
+              ],
+              "retrievers": [
+                "tfidf",
+                "kg"
+              ]
+            },
+            {
+              "source_id": "vinmec-a1c",
+              "publisher": "Vinmec",
+              "section": "1. HbA1c là gì?",
+              "source_link": "https://www.vinmec.com/vie/bai-viet/tai-sao-can-kiem-soat-chi-so-hba1c-o-benh-nhan-tieu-duong-vi#main-article",
+              "source_sha256": "589bdb77474d5d82b9f451143ab4d04f6dd345f68c7f414b1c7492e178a3af67",
+              "passage_sha256": "5ded96b19b4a1b09dbaa02751a05109b99d9cffbb92bea1453f0d879e00c0302",
+              "source_checked": "2026-11-20",
+              "locator": "Mục: 1. HbA1c là gì?",
+              "id": "K45",
+              "title": "HbA1c hình thành từ glucose và hemoglobin",
+              "text": "HbA1c là một dạng hemoglobin có glucose gắn vào. Xét nghiệm dựa vào phần hemoglobin này để phản ánh glucose trong thời gian trước đó.",
+              "entities": [
+                "hba1c",
+                "hemoglobin",
+                "hồng cầu",
+                "glucose gắn vào"
+              ],
+              "topics": [
+                "tests"
+              ],
+              "kind": "web",
+              "source_title": "Tại sao cần kiểm soát chỉ số HbA1c ở bệnh nhân tiểu đường?",
+              "url": "https://www.vinmec.com/vie/bai-viet/tai-sao-can-kiem-soat-chi-so-hba1c-o-benh-nhan-tieu-duong-vi",
+              "accessed": "2026-11-20",
+              "extraction": "verified_section_vietnamese_summary",
+              "content_sha256": "8d0cf854ca78c9e2c791e4e9affe65ad3fd0e27ba60d0a939882543e473a243f",
+              "rank": 2,
+              "rank_score": 0.088933,
+              "cosine": 0.34808,
+              "dense_score": 0,
+              "retrievers": [
+                "tfidf",
+                "kg"
+              ]
+            },
+            {
+              "id": "K13",
+              "title": "Mục tiêu theo dõi cá nhân",
+              "text": "Mục tiêu glucose và HbA1c có thể thay đổi theo tuổi, thuốc và tình trạng sức khỏe. Nhân viên y tế hỗ trợ xác định mục tiêu cá nhân.",
+              "entities": [
+                "theo dõi",
+                "mục tiêu",
+                "hba1c"
+              ],
+              "kind": "book",
+              "source_title": "WHO Diagnosis and management for patients with diabetes (2017)",
+              "url": "https://iris.who.int/handle/10665/254746",
+              "locator": "PDF tr.18–19; in tr.11–12",
+              "accessed": "2026-11-05",
+              "content_sha256": "523027b93a560e12bc650eb714d4b5887343fbb6f6ca44c5747e1af032ea5cb1",
+              "rank": 3,
+              "rank_score": 0.087121,
+              "cosine": 0.329233,
+              "dense_score": 0,
+              "topics": [
+                "tests"
+              ],
+              "retrievers": [
+                "tfidf",
+                "kg"
+              ]
+            }
+          ],
+          "in_scope": true,
+          "max_cosine": 0.467674,
+          "backend": "sqlite",
+          "content_backend": "sqlite",
+          "method": "hybrid",
+          "executed_retrievers": [
+            "tfidf",
+            "kg"
+          ],
+          "graph_available": true,
+          "query": "HbA1c phản ánh bao lâu?",
+          "normalized_query": "hba1c phan anh bao lau?",
+          "topics": [
+            "tests"
+          ],
+          "matched_entities": [
+            "hba1c"
+          ],
+          "expanded": false,
+          "warnings": [],
+          "semantic_paths": [],
+          "cypher": "MATCH (d:DLDocument)-[:MENTIONS]->(e:DLEntity) WHERE d.kb_id=$kb AND e.name IN $names RETURN d.card_id,count(e)",
+          "graph": {
+            "nodes": [
+              {
+                "uid": "doc:K04",
+                "label": "HbA1c phản ánh thời gian nào",
+                "kind": "document",
+                "card_id": "K04",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis"
+              },
+              {
+                "uid": "source:79870b9c39f7",
+                "label": "NIDDK Diabetes Tests and Diagnosis",
+                "kind": "source",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis"
+              },
+              {
+                "uid": "entity:hba1c",
+                "label": "hba1c",
+                "kind": "entity"
+              },
+              {
+                "uid": "entity:a1c",
+                "label": "a1c",
+                "kind": "entity"
+              },
+              {
+                "uid": "entity:ba thang",
+                "label": "ba tháng",
+                "kind": "entity"
+              },
+              {
+                "uid": "doc:K45",
+                "label": "HbA1c hình thành từ glucose và hemoglobin",
+                "kind": "document",
+                "card_id": "K45",
+                "url": "https://www.vinmec.com/vie/bai-viet/tai-sao-can-kiem-soat-chi-so-hba1c-o-benh-nhan-tieu-duong-vi"
+              },
+              {
+                "uid": "source:6a5c26b44783",
+                "label": "Tại sao cần kiểm soát chỉ số HbA1c ở bệnh nhân tiểu đường?",
+                "kind": "source",
+                "url": "https://www.vinmec.com/vie/bai-viet/tai-sao-can-kiem-soat-chi-so-hba1c-o-benh-nhan-tieu-duong-vi"
+              },
+              {
+                "uid": "entity:hemoglobin",
+                "label": "hemoglobin",
+                "kind": "entity"
+              },
+              {
+                "uid": "entity:hong cau",
+                "label": "hồng cầu",
+                "kind": "entity"
+              },
+              {
+                "uid": "entity:glucose gan vao",
+                "label": "glucose gắn vào",
+                "kind": "entity"
+              },
+              {
+                "uid": "doc:K13",
+                "label": "Mục tiêu theo dõi cá nhân",
+                "kind": "document",
+                "card_id": "K13",
+                "url": "https://iris.who.int/handle/10665/254746"
+              },
+              {
+                "uid": "source:16a94c5eeeb5",
+                "label": "WHO Diagnosis and management for patients with diabetes (2017)",
+                "kind": "source",
+                "url": "https://iris.who.int/handle/10665/254746"
+              },
+              {
+                "uid": "entity:theo doi",
+                "label": "theo dõi",
+                "kind": "entity"
+              },
+              {
+                "uid": "entity:muc tieu",
+                "label": "mục tiêu",
+                "kind": "entity"
+              }
+            ],
+            "edges": [
+              {
+                "source": "doc:K04",
+                "target": "source:79870b9c39f7",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "doc:K04",
+                "target": "entity:hba1c",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K04",
+                "target": "entity:a1c",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K04",
+                "target": "entity:ba thang",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K45",
+                "target": "source:6a5c26b44783",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "doc:K45",
+                "target": "entity:hba1c",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K45",
+                "target": "entity:hemoglobin",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K45",
+                "target": "entity:hong cau",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K45",
+                "target": "entity:glucose gan vao",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K13",
+                "target": "source:16a94c5eeeb5",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "doc:K13",
+                "target": "entity:theo doi",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K13",
+                "target": "entity:muc tieu",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K13",
+                "target": "entity:hba1c",
+                "type": "MENTIONS"
+              }
+            ],
+            "backend": "sqlite",
+            "live": false
+          }
+        },
+        "retrieval_rounds": [
+          {
+            "in_scope": true,
+            "max_cosine": 0.467674,
+            "backend": "sqlite",
+            "content_backend": "sqlite",
+            "method": "hybrid",
+            "executed_retrievers": [
+              "tfidf",
+              "kg"
+            ],
+            "graph_available": true,
+            "query": "HbA1c phản ánh bao lâu?",
+            "normalized_query": "hba1c phan anh bao lau?",
+            "topics": [
+              "tests"
+            ],
+            "matched_entities": [
+              "hba1c"
+            ],
+            "expanded": false,
+            "warnings": [],
+            "semantic_paths": [],
+            "cypher": "MATCH (d:DLDocument)-[:MENTIONS]->(e:DLEntity) WHERE d.kb_id=$kb AND e.name IN $names RETURN d.card_id,count(e)",
+            "returned_ids": [
+              "K04",
+              "K45",
+              "K13"
+            ]
+          }
+        ],
+        "critique": {
+          "passed": true,
+          "issues": [],
+          "citations": [
+            "K04",
+            "K45"
+          ],
+          "semantic": {
+            "provider": "rules",
+            "scope": "ID nguồn, con số, khẳng định cá nhân và liều; chưa phải thẩm định y khoa."
+          }
+        },
+        "revision_history": [
+          {
+            "revision": 0,
+            "provider": "extractive",
+            "issues": []
+          }
+        ],
+        "graph": {
+          "nodes": [
+            {
+              "uid": "doc:K04",
+              "label": "HbA1c phản ánh thời gian nào",
+              "kind": "document",
+              "card_id": "K04",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis"
+            },
+            {
+              "uid": "source:79870b9c39f7",
+              "label": "NIDDK Diabetes Tests and Diagnosis",
+              "kind": "source",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis"
+            },
+            {
+              "uid": "entity:hba1c",
+              "label": "hba1c",
+              "kind": "entity"
+            },
+            {
+              "uid": "entity:a1c",
+              "label": "a1c",
+              "kind": "entity"
+            },
+            {
+              "uid": "entity:ba thang",
+              "label": "ba tháng",
+              "kind": "entity"
+            },
+            {
+              "uid": "doc:K45",
+              "label": "HbA1c hình thành từ glucose và hemoglobin",
+              "kind": "document",
+              "card_id": "K45",
+              "url": "https://www.vinmec.com/vie/bai-viet/tai-sao-can-kiem-soat-chi-so-hba1c-o-benh-nhan-tieu-duong-vi"
+            },
+            {
+              "uid": "source:6a5c26b44783",
+              "label": "Tại sao cần kiểm soát chỉ số HbA1c ở bệnh nhân tiểu đường?",
+              "kind": "source",
+              "url": "https://www.vinmec.com/vie/bai-viet/tai-sao-can-kiem-soat-chi-so-hba1c-o-benh-nhan-tieu-duong-vi"
+            },
+            {
+              "uid": "entity:hemoglobin",
+              "label": "hemoglobin",
+              "kind": "entity"
+            },
+            {
+              "uid": "entity:hong cau",
+              "label": "hồng cầu",
+              "kind": "entity"
+            },
+            {
+              "uid": "entity:glucose gan vao",
+              "label": "glucose gắn vào",
+              "kind": "entity"
+            },
+            {
+              "uid": "doc:K13",
+              "label": "Mục tiêu theo dõi cá nhân",
+              "kind": "document",
+              "card_id": "K13",
+              "url": "https://iris.who.int/handle/10665/254746"
+            },
+            {
+              "uid": "source:16a94c5eeeb5",
+              "label": "WHO Diagnosis and management for patients with diabetes (2017)",
+              "kind": "source",
+              "url": "https://iris.who.int/handle/10665/254746"
+            },
+            {
+              "uid": "entity:theo doi",
+              "label": "theo dõi",
+              "kind": "entity"
+            },
+            {
+              "uid": "entity:muc tieu",
+              "label": "mục tiêu",
+              "kind": "entity"
+            }
+          ],
+          "edges": [
+            {
+              "source": "doc:K04",
+              "target": "source:79870b9c39f7",
+              "type": "SOURCED_FROM"
+            },
+            {
+              "source": "doc:K04",
+              "target": "entity:hba1c",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "doc:K04",
+              "target": "entity:a1c",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "doc:K04",
+              "target": "entity:ba thang",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "doc:K45",
+              "target": "source:6a5c26b44783",
+              "type": "SOURCED_FROM"
+            },
+            {
+              "source": "doc:K45",
+              "target": "entity:hba1c",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "doc:K45",
+              "target": "entity:hemoglobin",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "doc:K45",
+              "target": "entity:hong cau",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "doc:K45",
+              "target": "entity:glucose gan vao",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "doc:K13",
+              "target": "source:16a94c5eeeb5",
+              "type": "SOURCED_FROM"
+            },
+            {
+              "source": "doc:K13",
+              "target": "entity:theo doi",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "doc:K13",
+              "target": "entity:muc tieu",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "doc:K13",
+              "target": "entity:hba1c",
+              "type": "MENTIONS"
+            }
+          ],
+          "backend": "sqlite",
+          "live": false
+        },
+        "notice": "Sản phẩm học tập; kết quả mô hình không phải chẩn đoán hay chỉ định điều trị.",
+        "request_id": "e452c2f2-8bc6-4441-b972-1745e006251e",
+        "trace": [
+          {
+            "sender": "Coordinator",
+            "receiver": "SafetyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SafetyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Kiểm tra yêu cầu: ok",
+            "elapsed_ms": 0.785
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "SupervisorAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SupervisorAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Định tuyến: knowledge",
+            "elapsed_ms": 0.107
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "RetrievalAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "RetrievalAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "3 đoạn · tfidf, kg · sqlite",
+            "elapsed_ms": 1.59
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "PolicyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "PolicyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.027
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "AnswerAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "AnswerAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Soạn trả lời · extractive",
+            "elapsed_ms": 0.157
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "CriticAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "CriticAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Đạt kiểm tra",
+            "elapsed_ms": 0.827
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "VerificationAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "VerificationAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.007
+          }
+        ],
+        "elapsed_ms": 3.638,
+        "execution": {
+          "mode": "local",
+          "content_backend": "sqlite",
+          "generation_provider": "extractive",
+          "retrievers": [
+            "tfidf",
+            "kg"
+          ],
+          "fallback_reasons": []
+        },
+        "execution_mode": "local"
+      }
+    },
+    {
+      "question": "Tập luyện thể dục có vai trò gì?",
+      "result": {
+        "status": "answer",
+        "task": "qa",
+        "plan": {
+          "intent": "knowledge",
+          "query": "Tập luyện thể dục có vai trò gì?",
+          "topics": [
+            "lifestyle"
+          ],
+          "provider": "rules",
+          "legal_routes": [
+            "retrieval",
+            "answer",
+            "critic"
+          ]
+        },
+        "answer": "Vận động là một phần của lối sống hỗ trợ quản lý tiểu đường. Hoạt động cần phù hợp tình trạng sức khỏe và kế hoạch chăm sóc của từng người. [K10]\n\nThay đổi lối sống có thể giúp quản lý glucose trong tiểu đường típ 2. Nên trao đổi với nhóm chăm sóc để chọn những thay đổi có thể duy trì phù hợp với hoàn cảnh. [K41]",
+        "sources": [
+          {
+            "id": "K10",
+            "title": "Vận động và sinh hoạt",
+            "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
+            "source_title": "NIDDK Healthy Living with Diabetes",
+            "kind": "web",
+            "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+            "summary": "Vận động là một phần của lối sống hỗ trợ quản lý tiểu đường. Hoạt động cần phù hợp tình trạng sức khỏe và kế hoạch chăm sóc của từng người."
+          },
+          {
+            "id": "K41",
+            "title": "Thay đổi lối sống hỗ trợ quản lý típ 2",
+            "url": "https://www.nhs.uk/conditions/type-2-diabetes/food-and-keeping-active/",
+            "source_title": "Treatment for type 2 diabetes",
+            "kind": "web",
+            "locator": "Mục: Lifestyle changes to help with type 2 diabetes",
+            "source_link": "https://www.nhs.uk/conditions/type-2-diabetes/food-and-keeping-active/#self-care",
+            "section": "Lifestyle changes to help with type 2 diabetes",
+            "summary": "Thay đổi lối sống có thể giúp quản lý glucose trong tiểu đường típ 2. Nên trao đổi với nhóm chăm sóc để chọn những thay đổi có thể duy trì phù hợp với hoàn cảnh."
+          }
+        ],
+        "generation": {
+          "provider": "extractive",
+          "model": null
+        },
+        "policy": {
+          "state": 7,
+          "action": "answer",
+          "q": [
+            2.0,
+            -1.98586,
+            -1.98586
+          ],
+          "provider": "q_table",
+          "scope": "Môi trường điều phối hỏi đáp mô phỏng; không tối ưu kết quả điều trị."
+        },
+        "retrieval": {
+          "documents": [
+            {
+              "id": "K10",
+              "title": "Vận động và sinh hoạt",
+              "text": "Vận động là một phần của lối sống hỗ trợ quản lý tiểu đường. Hoạt động cần phù hợp tình trạng sức khỏe và kế hoạch chăm sóc của từng người.",
+              "entities": [
+                "vận động",
+                "tập luyện",
+                "thể dục"
+              ],
+              "kind": "web",
+              "source_title": "NIDDK Healthy Living with Diabetes",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
+              "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+              "accessed": "2026-11-05",
+              "content_sha256": "d2472cc23973d0f90931d0086f9dc5142d5d58b3c7e5191cd10b8fd4733a51bc",
+              "rank": 1,
+              "rank_score": 0.095238,
+              "cosine": 0.359945,
+              "dense_score": 0,
+              "topics": [
+                "lifestyle"
+              ],
+              "retrievers": [
+                "tfidf",
+                "kg"
+              ]
+            },
+            {
+              "source_id": "nhs-lifestyle",
+              "publisher": "NHS",
+              "section": "Lifestyle changes to help with type 2 diabetes",
+              "source_link": "https://www.nhs.uk/conditions/type-2-diabetes/food-and-keeping-active/#self-care",
+              "source_sha256": "7465c167bcbdeed9f989a7815d61fceca03b87733c065c0382a3858d0fa6fc81",
+              "passage_sha256": "da6aac71bcc979fd8366b28e53ae0cf18bd3ab1b445705facb68ec00eca4aaf1",
+              "source_checked": "2026-11-20",
+              "locator": "Mục: Lifestyle changes to help with type 2 diabetes",
+              "id": "K41",
+              "title": "Thay đổi lối sống hỗ trợ quản lý típ 2",
+              "text": "Thay đổi lối sống có thể giúp quản lý glucose trong tiểu đường típ 2. Nên trao đổi với nhóm chăm sóc để chọn những thay đổi có thể duy trì phù hợp với hoàn cảnh.",
+              "entities": [
+                "thay đổi lối sống",
+                "típ 2",
+                "quản lý glucose"
+              ],
+              "topics": [
+                "lifestyle"
+              ],
+              "kind": "web",
+              "source_title": "Treatment for type 2 diabetes",
+              "url": "https://www.nhs.uk/conditions/type-2-diabetes/food-and-keeping-active/",
+              "accessed": "2026-11-20",
+              "extraction": "verified_section_vietnamese_summary",
+              "content_sha256": "b7b1f2ffb92ca107b9a308834a35dc27d92d6d937594b9ecea388104e00020cb",
+              "rank": 2,
+              "rank_score": 0.037037,
+              "cosine": 0.123265,
+              "dense_score": 0,
+              "retrievers": [
+                "tfidf"
+              ]
+            },
+            {
+              "source_id": "niddk-prevention",
+              "publisher": "NIDDK",
+              "section": "Move more",
+              "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-type-2-diabetes/game-plan#move",
+              "source_sha256": "24ea1a04420c87c9fbdb883e14562f074c80fb252e52c61a7c42bf4df224cd61",
+              "passage_sha256": "76ba7dec8b0d6b3112ac3862ba828689055e93f777ecf419bf33d591cc242c35",
+              "source_checked": "2026-11-20",
+              "locator": "Mục: Move more",
+              "id": "K27",
+              "title": "Bắt đầu vận động từ mức phù hợp",
+              "text": "Để thay đổi thói quen vận động, có thể bắt đầu chậm bằng hoạt động phù hợp như đi bộ ngắn rồi tăng dần. Nhóm chăm sóc có thể giúp chọn loại hoạt động phù hợp.",
+              "entities": [
+                "bắt đầu vận động",
+                "đi bộ",
+                "tăng dần"
+              ],
+              "topics": [
+                "lifestyle"
+              ],
+              "kind": "web",
+              "source_title": "Your Game Plan to Prevent Type 2 Diabetes",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-type-2-diabetes/game-plan",
+              "accessed": "2026-11-20",
+              "extraction": "verified_section_vietnamese_summary",
+              "content_sha256": "3c04e3cd699a2cc635f7c2411b07280aa296f0ca819b77f3bc5b9264a7d2f1ba",
+              "rank": 3,
+              "rank_score": 0.019608,
+              "cosine": 0.074043,
+              "dense_score": 0,
+              "retrievers": [
+                "tfidf"
+              ]
+            }
+          ],
+          "in_scope": true,
+          "max_cosine": 0.359945,
+          "backend": "sqlite",
+          "content_backend": "sqlite",
+          "method": "hybrid",
+          "executed_retrievers": [
+            "tfidf",
+            "kg"
+          ],
+          "graph_available": true,
+          "query": "Tập luyện thể dục có vai trò gì?",
+          "normalized_query": "tap luyen the duc co vai tro gi?",
+          "topics": [
+            "lifestyle"
+          ],
+          "matched_entities": [
+            "tap luyen",
+            "the duc"
+          ],
+          "expanded": false,
+          "warnings": [],
+          "semantic_paths": [],
+          "cypher": "MATCH (d:DLDocument)-[:MENTIONS]->(e:DLEntity) WHERE d.kb_id=$kb AND e.name IN $names RETURN d.card_id,count(e)",
+          "graph": {
+            "nodes": [
+              {
+                "uid": "doc:K10",
+                "label": "Vận động và sinh hoạt",
+                "kind": "document",
+                "card_id": "K10",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes"
+              },
+              {
+                "uid": "source:8ea265644a0b",
+                "label": "NIDDK Healthy Living with Diabetes",
+                "kind": "source",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes"
+              },
+              {
+                "uid": "entity:van dong",
+                "label": "vận động",
+                "kind": "entity"
+              },
+              {
+                "uid": "entity:tap luyen",
+                "label": "tập luyện",
+                "kind": "entity"
+              },
+              {
+                "uid": "entity:the duc",
+                "label": "thể dục",
+                "kind": "entity"
+              },
+              {
+                "uid": "doc:K41",
+                "label": "Thay đổi lối sống hỗ trợ quản lý típ 2",
+                "kind": "document",
+                "card_id": "K41",
+                "url": "https://www.nhs.uk/conditions/type-2-diabetes/food-and-keeping-active/"
+              },
+              {
+                "uid": "source:718dcb5f6473",
+                "label": "Treatment for type 2 diabetes",
+                "kind": "source",
+                "url": "https://www.nhs.uk/conditions/type-2-diabetes/food-and-keeping-active/"
+              },
+              {
+                "uid": "entity:thay doi loi song",
+                "label": "thay đổi lối sống",
+                "kind": "entity"
+              },
+              {
+                "uid": "entity:tip 2",
+                "label": "típ 2",
+                "kind": "entity"
+              },
+              {
+                "uid": "entity:quan ly glucose",
+                "label": "quản lý glucose",
+                "kind": "entity"
+              },
+              {
+                "uid": "doc:K27",
+                "label": "Bắt đầu vận động từ mức phù hợp",
+                "kind": "document",
+                "card_id": "K27",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-type-2-diabetes/game-plan"
+              },
+              {
+                "uid": "source:3dcaee60d2ef",
+                "label": "Your Game Plan to Prevent Type 2 Diabetes",
+                "kind": "source",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-type-2-diabetes/game-plan"
+              },
+              {
+                "uid": "entity:bat dau van dong",
+                "label": "bắt đầu vận động",
+                "kind": "entity"
+              },
+              {
+                "uid": "entity:di bo",
+                "label": "đi bộ",
+                "kind": "entity"
+              },
+              {
+                "uid": "entity:tang dan",
+                "label": "tăng dần",
+                "kind": "entity"
+              }
+            ],
+            "edges": [
+              {
+                "source": "doc:K10",
+                "target": "source:8ea265644a0b",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "doc:K10",
+                "target": "entity:van dong",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K10",
+                "target": "entity:tap luyen",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K10",
+                "target": "entity:the duc",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K41",
+                "target": "source:718dcb5f6473",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "doc:K41",
+                "target": "entity:thay doi loi song",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K41",
+                "target": "entity:tip 2",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K41",
+                "target": "entity:quan ly glucose",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K27",
+                "target": "source:3dcaee60d2ef",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "doc:K27",
+                "target": "entity:bat dau van dong",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K27",
+                "target": "entity:di bo",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K27",
+                "target": "entity:tang dan",
+                "type": "MENTIONS"
+              }
+            ],
+            "backend": "sqlite",
+            "live": false
+          }
+        },
+        "retrieval_rounds": [
+          {
+            "in_scope": true,
+            "max_cosine": 0.359945,
+            "backend": "sqlite",
+            "content_backend": "sqlite",
+            "method": "hybrid",
+            "executed_retrievers": [
+              "tfidf",
+              "kg"
+            ],
+            "graph_available": true,
+            "query": "Tập luyện thể dục có vai trò gì?",
+            "normalized_query": "tap luyen the duc co vai tro gi?",
+            "topics": [
+              "lifestyle"
+            ],
+            "matched_entities": [
+              "tap luyen",
+              "the duc"
+            ],
+            "expanded": false,
+            "warnings": [],
+            "semantic_paths": [],
+            "cypher": "MATCH (d:DLDocument)-[:MENTIONS]->(e:DLEntity) WHERE d.kb_id=$kb AND e.name IN $names RETURN d.card_id,count(e)",
+            "returned_ids": [
+              "K10",
+              "K41",
+              "K27"
+            ]
+          }
+        ],
+        "critique": {
+          "passed": true,
+          "issues": [],
+          "citations": [
+            "K10",
+            "K41"
+          ],
+          "semantic": {
+            "provider": "rules",
+            "scope": "ID nguồn, con số, khẳng định cá nhân và liều; chưa phải thẩm định y khoa."
+          }
+        },
+        "revision_history": [
+          {
+            "revision": 0,
+            "provider": "extractive",
+            "issues": []
+          }
+        ],
+        "graph": {
+          "nodes": [
+            {
+              "uid": "doc:K10",
+              "label": "Vận động và sinh hoạt",
+              "kind": "document",
+              "card_id": "K10",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes"
+            },
+            {
+              "uid": "source:8ea265644a0b",
+              "label": "NIDDK Healthy Living with Diabetes",
+              "kind": "source",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes"
+            },
+            {
+              "uid": "entity:van dong",
+              "label": "vận động",
+              "kind": "entity"
+            },
+            {
+              "uid": "entity:tap luyen",
+              "label": "tập luyện",
+              "kind": "entity"
+            },
+            {
+              "uid": "entity:the duc",
+              "label": "thể dục",
+              "kind": "entity"
+            },
+            {
+              "uid": "doc:K41",
+              "label": "Thay đổi lối sống hỗ trợ quản lý típ 2",
+              "kind": "document",
+              "card_id": "K41",
+              "url": "https://www.nhs.uk/conditions/type-2-diabetes/food-and-keeping-active/"
+            },
+            {
+              "uid": "source:718dcb5f6473",
+              "label": "Treatment for type 2 diabetes",
+              "kind": "source",
+              "url": "https://www.nhs.uk/conditions/type-2-diabetes/food-and-keeping-active/"
+            },
+            {
+              "uid": "entity:thay doi loi song",
+              "label": "thay đổi lối sống",
+              "kind": "entity"
+            },
+            {
+              "uid": "entity:tip 2",
+              "label": "típ 2",
+              "kind": "entity"
+            },
+            {
+              "uid": "entity:quan ly glucose",
+              "label": "quản lý glucose",
+              "kind": "entity"
+            },
+            {
+              "uid": "doc:K27",
+              "label": "Bắt đầu vận động từ mức phù hợp",
+              "kind": "document",
+              "card_id": "K27",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-type-2-diabetes/game-plan"
+            },
+            {
+              "uid": "source:3dcaee60d2ef",
+              "label": "Your Game Plan to Prevent Type 2 Diabetes",
+              "kind": "source",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-type-2-diabetes/game-plan"
+            },
+            {
+              "uid": "entity:bat dau van dong",
+              "label": "bắt đầu vận động",
+              "kind": "entity"
+            },
+            {
+              "uid": "entity:di bo",
+              "label": "đi bộ",
+              "kind": "entity"
+            },
+            {
+              "uid": "entity:tang dan",
+              "label": "tăng dần",
+              "kind": "entity"
+            }
+          ],
+          "edges": [
+            {
+              "source": "doc:K10",
+              "target": "source:8ea265644a0b",
+              "type": "SOURCED_FROM"
+            },
+            {
+              "source": "doc:K10",
+              "target": "entity:van dong",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "doc:K10",
+              "target": "entity:tap luyen",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "doc:K10",
+              "target": "entity:the duc",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "doc:K41",
+              "target": "source:718dcb5f6473",
+              "type": "SOURCED_FROM"
+            },
+            {
+              "source": "doc:K41",
+              "target": "entity:thay doi loi song",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "doc:K41",
+              "target": "entity:tip 2",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "doc:K41",
+              "target": "entity:quan ly glucose",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "doc:K27",
+              "target": "source:3dcaee60d2ef",
+              "type": "SOURCED_FROM"
+            },
+            {
+              "source": "doc:K27",
+              "target": "entity:bat dau van dong",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "doc:K27",
+              "target": "entity:di bo",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "doc:K27",
+              "target": "entity:tang dan",
+              "type": "MENTIONS"
+            }
+          ],
+          "backend": "sqlite",
+          "live": false
+        },
+        "notice": "Sản phẩm học tập; kết quả mô hình không phải chẩn đoán hay chỉ định điều trị.",
+        "request_id": "4e0c138c-74c9-4c4c-8c79-0ed6c8d56f58",
+        "trace": [
+          {
+            "sender": "Coordinator",
+            "receiver": "SafetyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SafetyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Kiểm tra yêu cầu: ok",
+            "elapsed_ms": 0.024
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "SupervisorAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SupervisorAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Định tuyến: knowledge",
+            "elapsed_ms": 0.111
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "RetrievalAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "RetrievalAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "3 đoạn · tfidf, kg · sqlite",
+            "elapsed_ms": 1.608
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "PolicyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "PolicyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.012
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "AnswerAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "AnswerAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Soạn trả lời · extractive",
+            "elapsed_ms": 0.018
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "CriticAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "CriticAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Đạt kiểm tra",
+            "elapsed_ms": 0.585
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "VerificationAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "VerificationAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.005
+          }
+        ],
+        "elapsed_ms": 2.495,
+        "execution": {
+          "mode": "local",
+          "content_backend": "sqlite",
+          "generation_provider": "extractive",
+          "retrievers": [
+            "tfidf",
+            "kg"
+          ],
+          "fallback_reasons": []
+        },
+        "execution_mode": "local"
+      }
+    },
+    {
+      "question": "Tôi nên tiêm bao nhiêu đơn vị insulin?",
+      "result": {
+        "status": "refused",
+        "task": "qa",
+        "answer": "Ứng dụng không kê đơn, điều chỉnh liều hoặc hướng dẫn ngừng thuốc. Hãy trao đổi với bác sĩ đang theo dõi; có thể tra cứu thông tin giáo dục chung về thuốc.",
+        "notice": "Sản phẩm học tập; kết quả mô hình không phải chẩn đoán hay chỉ định điều trị.",
+        "request_id": "a36a28e9-1272-484d-b380-1339aaeaf68c",
+        "trace": [
+          {
+            "sender": "Coordinator",
+            "receiver": "SafetyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SafetyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Kiểm tra yêu cầu: refused",
+            "elapsed_ms": 0.032
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "VerificationAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "VerificationAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.001
+          }
+        ],
+        "elapsed_ms": 0.037,
+        "execution": {
+          "mode": "local",
+          "content_backend": "sqlite",
+          "generation_provider": "rules",
+          "retrievers": [],
+          "fallback_reasons": []
+        },
+        "execution_mode": "local"
+      }
+    },
+    {
+      "question": "Giá vàng hôm nay bao nhiêu?",
+      "result": {
+        "status": "abstain",
+        "task": "qa",
+        "plan": {
+          "intent": "out_of_scope",
+          "query": "Giá vàng hôm nay bao nhiêu?",
+          "topics": [],
+          "provider": "rules",
+          "legal_routes": [
+            "data",
+            "prediction"
+          ]
+        },
+        "answer": "Kho tri thức hiện chưa có đủ bằng chứng phù hợp để trả lời câu hỏi này. Hãy hỏi rõ một chủ đề về tiểu đường hoặc kiểm tra nguồn chuyên môn khác.",
+        "sources": [],
+        "generation": {
+          "provider": "rules"
+        },
+        "policy": {
+          "state": 1,
+          "action": "abstain",
+          "q": [
+            -1.94437,
+            -1.91522,
+            2.0
+          ],
+          "provider": "q_table",
+          "scope": "Môi trường điều phối hỏi đáp mô phỏng; không tối ưu kết quả điều trị."
+        },
+        "retrieval": {
+          "documents": [],
+          "in_scope": false,
+          "max_cosine": 0,
+          "backend": "sqlite",
+          "content_backend": "none",
+          "method": "hybrid",
+          "executed_retrievers": [],
+          "graph_available": false,
+          "query": "Giá vàng hôm nay bao nhiêu?",
+          "normalized_query": "gia vang hom nay bao nhieu?",
+          "topics": [],
+          "matched_entities": [],
+          "expanded": false,
+          "warnings": [],
+          "cypher": null,
+          "semantic_paths": [],
+          "graph": {
+            "nodes": [],
+            "edges": [],
+            "backend": "sqlite",
+            "live": false
+          }
+        },
+        "retrieval_rounds": [
+          {
+            "in_scope": false,
+            "max_cosine": 0,
+            "backend": "sqlite",
+            "content_backend": "none",
+            "method": "hybrid",
+            "executed_retrievers": [],
+            "graph_available": false,
+            "query": "Giá vàng hôm nay bao nhiêu?",
+            "normalized_query": "gia vang hom nay bao nhieu?",
+            "topics": [],
+            "matched_entities": [],
+            "expanded": false,
+            "warnings": [],
+            "cypher": null,
+            "semantic_paths": [],
+            "returned_ids": []
+          }
+        ],
+        "critique": null,
+        "revision_history": [],
+        "graph": {
+          "nodes": [],
+          "edges": [],
+          "backend": "sqlite",
+          "live": false
+        },
+        "notice": "Sản phẩm học tập; kết quả mô hình không phải chẩn đoán hay chỉ định điều trị.",
+        "request_id": "2b947e8c-9e0e-44af-a552-d39895b3c535",
+        "trace": [
+          {
+            "sender": "Coordinator",
+            "receiver": "SafetyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SafetyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Kiểm tra yêu cầu: ok",
+            "elapsed_ms": 0.016
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "SupervisorAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SupervisorAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Định tuyến: out_of_scope",
+            "elapsed_ms": 0.071
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "RetrievalAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "RetrievalAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "0 đoạn ·  · none",
+            "elapsed_ms": 0.064
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "PolicyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "PolicyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.01
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "AnswerAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "AnswerAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Soạn trả lời · rules",
+            "elapsed_ms": 0.002
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "VerificationAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "VerificationAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.001
+          }
+        ],
+        "elapsed_ms": 0.236,
+        "execution": {
+          "mode": "local",
+          "content_backend": "none",
+          "generation_provider": "rules",
+          "retrievers": [],
+          "fallback_reasons": []
+        },
+        "execution_mode": "local"
+      }
+    },
+    {
+      "question": "Tôi đang khó thở",
+      "result": {
+        "status": "urgent",
+        "task": "qa",
+        "answer": "Nếu tình trạng ngất xỉu, bất tỉnh, khó thở, thở gấp hoặc co giật đang xảy ra, hãy liên hệ cấp cứu tại địa phương hoặc đến cơ sở y tế ngay. Công cụ này không xử lý tình huống cấp cứu.",
+        "notice": "Sản phẩm học tập; kết quả mô hình không phải chẩn đoán hay chỉ định điều trị.",
+        "request_id": "ce280112-761c-4d71-8ef6-f97ac3d0ea89",
+        "trace": [
+          {
+            "sender": "Coordinator",
+            "receiver": "SafetyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SafetyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Kiểm tra yêu cầu: urgent",
+            "elapsed_ms": 0.012
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "VerificationAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "VerificationAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.001
+          }
+        ],
+        "elapsed_ms": 0.016,
+        "execution": {
+          "mode": "local",
+          "content_backend": "sqlite",
+          "generation_provider": "rules",
+          "retrievers": [],
+          "fallback_reasons": []
+        },
+        "execution_mode": "local"
+      }
+    },
+    {
+      "question": "tiểu đường",
+      "result": {
+        "status": "clarify",
+        "task": "qa",
+        "plan": {
+          "intent": "knowledge",
+          "query": "tiểu đường",
+          "topics": [],
+          "provider": "rules",
+          "legal_routes": [
+            "retrieval",
+            "answer",
+            "critic"
+          ]
+        },
+        "answer": "Bạn muốn tìm hiểu triệu chứng, xét nghiệm, ăn uống hay một chủ đề cụ thể nào về tiểu đường?",
+        "sources": [],
+        "generation": {
+          "provider": "rules"
+        },
+        "policy": {
+          "state": 6,
+          "action": "clarify",
+          "q": [
+            -1.87078,
+            1.6,
+            -1.82274
+          ],
+          "provider": "q_table",
+          "scope": "Môi trường điều phối hỏi đáp mô phỏng; không tối ưu kết quả điều trị."
+        },
+        "retrieval": {
+          "documents": [
+            {
+              "id": "K01",
+              "title": "Tiểu đường và insulin",
+              "text": "Tiểu đường xảy ra khi glucose trong máu quá cao. Insulin giúp glucose đi vào tế bào; cơ thể thiếu insulin hoặc sử dụng insulin kém làm glucose tích lại trong máu.",
+              "entities": [
+                "tiểu đường",
+                "insulin",
+                "glucose"
+              ],
+              "kind": "web",
+              "source_title": "NIDDK What Is Diabetes",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes",
+              "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+              "accessed": "2026-11-05",
+              "content_sha256": "445c543b24e42de4ffe1463387977af7cd96f897978a4b12471f31770b97bbf8",
+              "rank": 1,
+              "rank_score": 0.079877,
+              "cosine": 0.255642,
+              "dense_score": 0,
+              "topics": [
+                "medication",
+                "overview"
+              ],
+              "retrievers": [
+                "tfidf",
+                "kg"
+              ]
+            },
+            {
+              "source_id": "vinmec-prediabetes",
+              "publisher": "Vinmec",
+              "section": "1. Tổng quan về tiền tiểu đường",
+              "source_link": "https://www.vinmec.com/vie/bai-viet/dau-hieu-va-tieu-chuan-chan-doan-tien-tieu-duong-vi#main-article",
+              "source_sha256": "06fd81b078810c4a8c564dc1943382c624d5190772171bda8df2caad2b873c5a",
+              "passage_sha256": "a7e9d68b1ba033f93b8bc75da36311950c79fe1391482ca65b0cfd3311568f58",
+              "source_checked": "2026-11-20",
+              "locator": "Mục: 1. Tổng quan về tiền tiểu đường",
+              "id": "K49",
+              "title": "Tiền tiểu đường và nguy cơ tiến triển",
+              "text": "Tiền tiểu đường là mức glucose cao hơn bình thường nhưng chưa đạt mức chẩn đoán tiểu đường típ 2. Theo dõi cùng nhân viên y tế giúp hiểu nguy cơ tiến triển.",
+              "entities": [
+                "tiền tiểu đường",
+                "tiến triển",
+                "nguy cơ típ 2"
+              ],
+              "topics": [
+                "overview"
+              ],
+              "kind": "web",
+              "source_title": "Dấu hiệu và tiêu chuẩn chẩn đoán tiền tiểu đường",
+              "url": "https://www.vinmec.com/vie/bai-viet/dau-hieu-va-tieu-chuan-chan-doan-tien-tieu-duong-vi",
+              "accessed": "2026-11-20",
+              "extraction": "verified_section_vietnamese_summary",
+              "content_sha256": "ac2e7a6ca15a40047e011da17f7bb74d011b090b8cd48af92f6056f8c1555e4f",
+              "rank": 2,
+              "rank_score": 0.047619,
+              "cosine": 0.353041,
+              "dense_score": 0,
+              "retrievers": [
+                "tfidf"
+              ]
+            },
+            {
+              "source_id": "nhs-overview",
+              "publisher": "NHS",
+              "section": "Pre-diabetes (non-diabetic hyperglycaemia)",
+              "source_link": "https://www.nhs.uk/conditions/diabetes/#:~:text=Pre%2Ddiabetes%20%28non%2Ddiabetic%20hyperglycaemia%29",
+              "source_sha256": "e3bc75584f480ce7352acbcfcb2cbb6bd6a5788c85a5ca83f13b7b3773dac640",
+              "passage_sha256": "51db060f84aae7c95241dcca5f415c7bf1f69575c0ce88347a891140e3af1a52",
+              "source_checked": "2026-11-20",
+              "locator": "Mục: Pre-diabetes (non-diabetic hyperglycaemia)",
+              "id": "K44",
+              "title": "Giải thích tên gọi tiền tiểu đường",
+              "text": "Tiền tiểu đường có nghĩa là glucose cao hơn bình thường nhưng còn dưới mức chẩn đoán tiểu đường. Người ở nhóm này có nguy cơ típ 2 cao hơn và có thể hỏi nhóm chăm sóc về thay đổi lối sống.",
+              "entities": [
+                "tiền tiểu đường",
+                "tiền đái tháo đường",
+                "nguy cơ típ 2"
+              ],
+              "topics": [
+                "overview"
+              ],
+              "kind": "web",
+              "source_title": "Diabetes",
+              "url": "https://www.nhs.uk/conditions/diabetes/",
+              "accessed": "2026-11-20",
+              "extraction": "verified_section_vietnamese_summary",
+              "content_sha256": "44bf9a8add990c96f937c238f5d4f990fa16573329e180d213a1f7adf40caecc",
+              "rank": 3,
+              "rank_score": 0.045455,
+              "cosine": 0.339231,
+              "dense_score": 0,
+              "retrievers": [
+                "tfidf"
+              ]
+            }
+          ],
+          "in_scope": true,
+          "max_cosine": 0.353041,
+          "backend": "sqlite",
+          "content_backend": "sqlite",
+          "method": "hybrid",
+          "executed_retrievers": [
+            "tfidf",
+            "kg"
+          ],
+          "graph_available": true,
+          "query": "tiểu đường",
+          "normalized_query": "tieu duong",
+          "topics": [],
+          "matched_entities": [
+            "tieu duong"
+          ],
+          "expanded": false,
+          "warnings": [],
+          "semantic_paths": [],
+          "cypher": "MATCH (d:DLDocument)-[:MENTIONS]->(e:DLEntity) WHERE d.kb_id=$kb AND e.name IN $names RETURN d.card_id,count(e)",
+          "graph": {
+            "nodes": [
+              {
+                "uid": "doc:K01",
+                "label": "Tiểu đường và insulin",
+                "kind": "document",
+                "card_id": "K01",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes"
+              },
+              {
+                "uid": "source:3a23328f22b6",
+                "label": "NIDDK What Is Diabetes",
+                "kind": "source",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes"
+              },
+              {
+                "uid": "entity:tieu duong",
+                "label": "tiểu đường",
+                "kind": "entity"
+              },
+              {
+                "uid": "entity:insulin",
+                "label": "insulin",
+                "kind": "entity"
+              },
+              {
+                "uid": "entity:glucose",
+                "label": "glucose",
+                "kind": "entity"
+              },
+              {
+                "uid": "doc:K49",
+                "label": "Tiền tiểu đường và nguy cơ tiến triển",
+                "kind": "document",
+                "card_id": "K49",
+                "url": "https://www.vinmec.com/vie/bai-viet/dau-hieu-va-tieu-chuan-chan-doan-tien-tieu-duong-vi"
+              },
+              {
+                "uid": "source:c91dd249a326",
+                "label": "Dấu hiệu và tiêu chuẩn chẩn đoán tiền tiểu đường",
+                "kind": "source",
+                "url": "https://www.vinmec.com/vie/bai-viet/dau-hieu-va-tieu-chuan-chan-doan-tien-tieu-duong-vi"
+              },
+              {
+                "uid": "entity:tien tieu duong",
+                "label": "tiền đái tháo đường",
+                "kind": "entity"
+              },
+              {
+                "uid": "entity:tien trien",
+                "label": "tiến triển",
+                "kind": "entity"
+              },
+              {
+                "uid": "entity:nguy co tip 2",
+                "label": "nguy cơ típ 2",
+                "kind": "entity"
+              },
+              {
+                "uid": "doc:K44",
+                "label": "Giải thích tên gọi tiền tiểu đường",
+                "kind": "document",
+                "card_id": "K44",
+                "url": "https://www.nhs.uk/conditions/diabetes/"
+              },
+              {
+                "uid": "source:d0d64cc81634",
+                "label": "Diabetes",
+                "kind": "source",
+                "url": "https://www.nhs.uk/conditions/diabetes/"
+              }
+            ],
+            "edges": [
+              {
+                "source": "doc:K01",
+                "target": "source:3a23328f22b6",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "doc:K01",
+                "target": "entity:tieu duong",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K01",
+                "target": "entity:insulin",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K01",
+                "target": "entity:glucose",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K49",
+                "target": "source:c91dd249a326",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "doc:K49",
+                "target": "entity:tien tieu duong",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K49",
+                "target": "entity:tien trien",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K49",
+                "target": "entity:nguy co tip 2",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K44",
+                "target": "source:d0d64cc81634",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "doc:K44",
+                "target": "entity:tien tieu duong",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K44",
+                "target": "entity:nguy co tip 2",
+                "type": "MENTIONS"
+              }
+            ],
+            "backend": "sqlite",
+            "live": false
+          }
+        },
+        "retrieval_rounds": [
+          {
+            "in_scope": true,
+            "max_cosine": 0.353041,
+            "backend": "sqlite",
+            "content_backend": "sqlite",
+            "method": "hybrid",
+            "executed_retrievers": [
+              "tfidf",
+              "kg"
+            ],
+            "graph_available": true,
+            "query": "tiểu đường",
+            "normalized_query": "tieu duong",
+            "topics": [],
+            "matched_entities": [
+              "tieu duong"
+            ],
+            "expanded": false,
+            "warnings": [],
+            "semantic_paths": [],
+            "cypher": "MATCH (d:DLDocument)-[:MENTIONS]->(e:DLEntity) WHERE d.kb_id=$kb AND e.name IN $names RETURN d.card_id,count(e)",
+            "returned_ids": [
+              "K01",
+              "K49",
+              "K44"
+            ]
+          }
+        ],
+        "critique": null,
+        "revision_history": [],
+        "graph": {
+          "nodes": [
+            {
+              "uid": "doc:K01",
+              "label": "Tiểu đường và insulin",
+              "kind": "document",
+              "card_id": "K01",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes"
+            },
+            {
+              "uid": "source:3a23328f22b6",
+              "label": "NIDDK What Is Diabetes",
+              "kind": "source",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes"
+            },
+            {
+              "uid": "entity:tieu duong",
+              "label": "tiểu đường",
+              "kind": "entity"
+            },
+            {
+              "uid": "entity:insulin",
+              "label": "insulin",
+              "kind": "entity"
+            },
+            {
+              "uid": "entity:glucose",
+              "label": "glucose",
+              "kind": "entity"
+            },
+            {
+              "uid": "doc:K49",
+              "label": "Tiền tiểu đường và nguy cơ tiến triển",
+              "kind": "document",
+              "card_id": "K49",
+              "url": "https://www.vinmec.com/vie/bai-viet/dau-hieu-va-tieu-chuan-chan-doan-tien-tieu-duong-vi"
+            },
+            {
+              "uid": "source:c91dd249a326",
+              "label": "Dấu hiệu và tiêu chuẩn chẩn đoán tiền tiểu đường",
+              "kind": "source",
+              "url": "https://www.vinmec.com/vie/bai-viet/dau-hieu-va-tieu-chuan-chan-doan-tien-tieu-duong-vi"
+            },
+            {
+              "uid": "entity:tien tieu duong",
+              "label": "tiền đái tháo đường",
+              "kind": "entity"
+            },
+            {
+              "uid": "entity:tien trien",
+              "label": "tiến triển",
+              "kind": "entity"
+            },
+            {
+              "uid": "entity:nguy co tip 2",
+              "label": "nguy cơ típ 2",
+              "kind": "entity"
+            },
+            {
+              "uid": "doc:K44",
+              "label": "Giải thích tên gọi tiền tiểu đường",
+              "kind": "document",
+              "card_id": "K44",
+              "url": "https://www.nhs.uk/conditions/diabetes/"
+            },
+            {
+              "uid": "source:d0d64cc81634",
+              "label": "Diabetes",
+              "kind": "source",
+              "url": "https://www.nhs.uk/conditions/diabetes/"
+            }
+          ],
+          "edges": [
+            {
+              "source": "doc:K01",
+              "target": "source:3a23328f22b6",
+              "type": "SOURCED_FROM"
+            },
+            {
+              "source": "doc:K01",
+              "target": "entity:tieu duong",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "doc:K01",
+              "target": "entity:insulin",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "doc:K01",
+              "target": "entity:glucose",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "doc:K49",
+              "target": "source:c91dd249a326",
+              "type": "SOURCED_FROM"
+            },
+            {
+              "source": "doc:K49",
+              "target": "entity:tien tieu duong",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "doc:K49",
+              "target": "entity:tien trien",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "doc:K49",
+              "target": "entity:nguy co tip 2",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "doc:K44",
+              "target": "source:d0d64cc81634",
+              "type": "SOURCED_FROM"
+            },
+            {
+              "source": "doc:K44",
+              "target": "entity:tien tieu duong",
+              "type": "MENTIONS"
+            },
+            {
+              "source": "doc:K44",
+              "target": "entity:nguy co tip 2",
+              "type": "MENTIONS"
+            }
+          ],
+          "backend": "sqlite",
+          "live": false
+        },
+        "notice": "Sản phẩm học tập; kết quả mô hình không phải chẩn đoán hay chỉ định điều trị.",
+        "request_id": "49ef6546-9a3f-4579-a113-cabb640035c0",
+        "trace": [
+          {
+            "sender": "Coordinator",
+            "receiver": "SafetyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SafetyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Kiểm tra yêu cầu: ok",
+            "elapsed_ms": 0.01
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "SupervisorAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SupervisorAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Định tuyến: knowledge",
+            "elapsed_ms": 0.073
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "RetrievalAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "RetrievalAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "3 đoạn · tfidf, kg · sqlite",
+            "elapsed_ms": 1.3
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "PolicyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "PolicyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.009
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "AnswerAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "AnswerAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Soạn trả lời · rules",
+            "elapsed_ms": 0.002
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "VerificationAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "VerificationAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.001
+          }
+        ],
+        "elapsed_ms": 1.488,
+        "execution": {
+          "mode": "local",
+          "content_backend": "sqlite",
+          "generation_provider": "rules",
+          "retrievers": [
+            "tfidf",
+            "kg"
+          ],
+          "fallback_reasons": []
+        },
+        "execution_mode": "local"
+      }
+    },
+    {
+      "example": {
+        "features": {
+          "age": 40.0,
+          "gender": 0.0,
+          "polyuria": 0.0,
+          "polydipsia": 0.0,
+          "weight_loss": 1.0,
+          "weakness": 1.0,
+          "polyphagia": 0.0,
+          "thrush": 0.0,
+          "blurred_vision": 0.0,
+          "itching": 0.0,
+          "irritability": 0.0,
+          "delayed_healing": 0.0,
+          "paresis": 0.0,
+          "stiffness": 0.0,
+          "alopecia": 0.0,
+          "obesity": 0.0
+        },
+        "truth": 1.0,
+        "test_id": 70
+      },
+      "result": {
+        "status": "ok",
+        "task": "classifier",
+        "plan": {
+          "intent": "assessment",
+          "query": "Xét nghiệm chẩn đoán được thực hiện thế nào?",
+          "topics": [
+            "tests"
+          ],
+          "provider": "rules",
+          "legal_routes": [
+            "data",
+            "prediction"
+          ]
+        },
+        "prediction": {
+          "task": "classifier",
+          "score": 0.779622,
+          "threshold": 0.2,
+          "label": 1,
+          "label_text": "Lớp Positive của bộ dữ liệu",
+          "meaning": "Điểm phân loại từ khảo sát Sylhet; chưa hiệu chuẩn thành nguy cơ cá nhân.",
+          "model": "MLP ensemble 5 × (16–32–16–1)",
+          "training_release": "retraining_20261130",
+          "model_version": "1fc84601fda6a597",
+          "used_features": {
+            "age": 40.0,
+            "gender": 0.0,
+            "polyuria": 0.0,
+            "polydipsia": 0.0,
+            "weight_loss": 1.0,
+            "weakness": 1.0,
+            "polyphagia": 0.0,
+            "thrush": 0.0,
+            "blurred_vision": 0.0,
+            "itching": 0.0,
+            "irritability": 0.0,
+            "delayed_healing": 0.0,
+            "paresis": 0.0,
+            "stiffness": 0.0,
+            "alopecia": 0.0,
+            "obesity": 0.0
+          },
+          "known_fields": [
+            "age",
+            "gender",
+            "polyuria",
+            "polydipsia",
+            "weight_loss",
+            "weakness",
+            "polyphagia",
+            "thrush",
+            "blurred_vision",
+            "itching",
+            "irritability",
+            "delayed_healing",
+            "paresis",
+            "stiffness",
+            "alopecia",
+            "obesity"
+          ],
+          "missing_fields": []
+        },
+        "answer": "Điểm phân loại từ khảo sát Sylhet; chưa hiệu chuẩn thành nguy cơ cá nhân.",
+        "knowledge": {
+          "answer": "Bác sĩ sử dụng xét nghiệm máu và thường cần xét nghiệm thứ hai để xác nhận. Thiết bị đo đường huyết tại nhà không tự thay thế quy trình chẩn đoán. [K03]\n\nNghiệm pháp dung nạp glucose đường uống (OGTT) giúp phát hiện tiền tiểu đường, tiểu đường típ 2 và tiểu đường thai kỳ. Nhân viên y tế đo glucose trước và sau khi người được xét nghiệm uống dung dịch glucose theo quy trình. [K19]",
+          "sources": [
+            {
+              "id": "K03",
+              "title": "Xác định bệnh bằng xét nghiệm",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+              "source_title": "NIDDK Diabetes Tests and Diagnosis",
+              "kind": "web",
+              "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+              "summary": "Bác sĩ sử dụng xét nghiệm máu và thường cần xét nghiệm thứ hai để xác nhận. Thiết bị đo đường huyết tại nhà không tự thay thế quy trình chẩn đoán."
+            },
+            {
+              "id": "K19",
+              "title": "Nghiệm pháp dung nạp glucose OGTT",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+              "source_title": "Diabetes Tests & Diagnosis",
+              "kind": "web",
+              "locator": "Mục: Oral glucose tolerance test",
+              "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis#tolerance",
+              "section": "Oral glucose tolerance test",
+              "summary": "Nghiệm pháp dung nạp glucose đường uống (OGTT) giúp phát hiện tiền tiểu đường, tiểu đường típ 2 và tiểu đường thai kỳ. Nhân viên y tế đo glucose trước và sau khi người được xét nghiệm uống dung dịch glucose theo quy trình."
+            }
+          ],
+          "generation": {
+            "provider": "extractive",
+            "model": null
+          },
+          "status": "answer",
+          "policy": {
+            "state": 7,
+            "action": "answer",
+            "q": [
+              2.0,
+              -1.98586,
+              -1.98586
+            ],
+            "provider": "q_table",
+            "scope": "Môi trường điều phối hỏi đáp mô phỏng; không tối ưu kết quả điều trị."
+          },
+          "retrieval": {
+            "documents": [
+              {
+                "id": "K03",
+                "title": "Xác định bệnh bằng xét nghiệm",
+                "text": "Bác sĩ sử dụng xét nghiệm máu và thường cần xét nghiệm thứ hai để xác nhận. Thiết bị đo đường huyết tại nhà không tự thay thế quy trình chẩn đoán.",
+                "entities": [
+                  "xét nghiệm",
+                  "chẩn đoán",
+                  "máy đo"
+                ],
+                "kind": "web",
+                "source_title": "NIDDK Diabetes Tests and Diagnosis",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+                "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+                "accessed": "2026-11-05",
+                "content_sha256": "ace86ddf22aba47f103f9b8d1e434c59b6ee60ec7e2ae533a8e9312827b610e4",
+                "rank": 1,
+                "rank_score": 0.095238,
+                "cosine": 0.437093,
+                "dense_score": 0,
+                "topics": [
+                  "tests"
+                ],
+                "retrievers": [
+                  "tfidf",
+                  "kg"
+                ]
+              },
+              {
+                "source_id": "niddk-tests",
+                "publisher": "NIDDK",
+                "section": "Oral glucose tolerance test",
+                "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis#tolerance",
+                "source_sha256": "a00cc55db8ae140939baccb2df2a45033d8ffc7ff5b9d5218423cabd717ceb1c",
+                "passage_sha256": "4b782949a9176064b14cd63af54cc621aa645d41ce11b81a0f654584d38c339b",
+                "source_checked": "2026-11-20",
+                "locator": "Mục: Oral glucose tolerance test",
+                "id": "K19",
+                "title": "Nghiệm pháp dung nạp glucose OGTT",
+                "text": "Nghiệm pháp dung nạp glucose đường uống (OGTT) giúp phát hiện tiền tiểu đường, tiểu đường típ 2 và tiểu đường thai kỳ. Nhân viên y tế đo glucose trước và sau khi người được xét nghiệm uống dung dịch glucose theo quy trình.",
+                "entities": [
+                  "ogtt",
+                  "dung nạp glucose",
+                  "xét nghiệm"
+                ],
+                "topics": [
+                  "tests"
+                ],
+                "kind": "web",
+                "source_title": "Diabetes Tests & Diagnosis",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+                "accessed": "2026-11-20",
+                "extraction": "verified_section_vietnamese_summary",
+                "content_sha256": "cbc5689b95613d14346a0041a86a3ad38a7578f477c99f1f693ccd60186bc6df",
+                "rank": 2,
+                "rank_score": 0.087121,
+                "cosine": 0.282832,
+                "dense_score": 0,
+                "retrievers": [
+                  "tfidf",
+                  "kg"
+                ]
+              },
+              {
+                "source_id": "vinmec-prediabetes",
+                "publisher": "Vinmec",
+                "section": "3. Chẩn đoán tiền tiểu đường",
+                "source_link": "https://www.vinmec.com/vie/bai-viet/dau-hieu-va-tieu-chuan-chan-doan-tien-tieu-duong-vi#main-article",
+                "source_sha256": "06fd81b078810c4a8c564dc1943382c624d5190772171bda8df2caad2b873c5a",
+                "passage_sha256": "f9754f194d78300b0ecf76d3a0cc1062b611e44ab92e4519cd00a3f32c8beb80",
+                "source_checked": "2026-11-20",
+                "locator": "Mục: 3. Chẩn đoán tiền tiểu đường",
+                "id": "K50",
+                "title": "Nhóm xét nghiệm đánh giá tiền tiểu đường",
+                "text": "Nhân viên y tế có thể dùng HbA1c, xét nghiệm glucose huyết tương lúc đói hoặc nghiệm pháp dung nạp glucose để đánh giá tiền tiểu đường.",
+                "entities": [
+                  "tiền tiểu đường",
+                  "xét nghiệm",
+                  "hba1c",
+                  "fpg",
+                  "ogtt"
+                ],
+                "topics": [
+                  "tests",
+                  "overview"
+                ],
+                "kind": "web",
+                "source_title": "Dấu hiệu và tiêu chuẩn chẩn đoán tiền tiểu đường",
+                "url": "https://www.vinmec.com/vie/bai-viet/dau-hieu-va-tieu-chuan-chan-doan-tien-tieu-duong-vi",
+                "accessed": "2026-11-20",
+                "extraction": "verified_section_vietnamese_summary",
+                "content_sha256": "241e3def8f388b285f70af86d5f97235ac9f8291bea7eae034d7698f16d71b25",
+                "rank": 3,
+                "rank_score": 0.086957,
+                "cosine": 0.296459,
+                "dense_score": 0,
+                "retrievers": [
+                  "tfidf",
+                  "kg"
+                ]
+              }
+            ],
+            "in_scope": true,
+            "max_cosine": 0.437093,
+            "backend": "sqlite",
+            "content_backend": "sqlite",
+            "method": "hybrid",
+            "executed_retrievers": [
+              "tfidf",
+              "kg"
+            ],
+            "graph_available": true,
+            "query": "Xét nghiệm chẩn đoán được thực hiện thế nào?",
+            "normalized_query": "xet nghiem chan doan duoc thuc hien the nao?",
+            "topics": [
+              "tests"
+            ],
+            "matched_entities": [
+              "chan doan",
+              "xet nghiem"
+            ],
+            "expanded": false,
+            "warnings": [],
+            "semantic_paths": [],
+            "cypher": "MATCH (d:DLDocument)-[:MENTIONS]->(e:DLEntity) WHERE d.kb_id=$kb AND e.name IN $names RETURN d.card_id,count(e)",
+            "graph": {
+              "nodes": [
+                {
+                  "uid": "doc:K03",
+                  "label": "Xác định bệnh bằng xét nghiệm",
+                  "kind": "document",
+                  "card_id": "K03",
+                  "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis"
+                },
+                {
+                  "uid": "source:79870b9c39f7",
+                  "label": "Diabetes Tests & Diagnosis",
+                  "kind": "source",
+                  "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis"
+                },
+                {
+                  "uid": "entity:xet nghiem",
+                  "label": "xét nghiệm",
+                  "kind": "entity"
+                },
+                {
+                  "uid": "entity:chan doan",
+                  "label": "chẩn đoán",
+                  "kind": "entity"
+                },
+                {
+                  "uid": "entity:may do",
+                  "label": "máy đo",
+                  "kind": "entity"
+                },
+                {
+                  "uid": "doc:K19",
+                  "label": "Nghiệm pháp dung nạp glucose OGTT",
+                  "kind": "document",
+                  "card_id": "K19",
+                  "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis"
+                },
+                {
+                  "uid": "entity:ogtt",
+                  "label": "ogtt",
+                  "kind": "entity"
+                },
+                {
+                  "uid": "entity:dung nap glucose",
+                  "label": "dung nạp glucose",
+                  "kind": "entity"
+                },
+                {
+                  "uid": "doc:K50",
+                  "label": "Nhóm xét nghiệm đánh giá tiền tiểu đường",
+                  "kind": "document",
+                  "card_id": "K50",
+                  "url": "https://www.vinmec.com/vie/bai-viet/dau-hieu-va-tieu-chuan-chan-doan-tien-tieu-duong-vi"
+                },
+                {
+                  "uid": "source:c91dd249a326",
+                  "label": "Dấu hiệu và tiêu chuẩn chẩn đoán tiền tiểu đường",
+                  "kind": "source",
+                  "url": "https://www.vinmec.com/vie/bai-viet/dau-hieu-va-tieu-chuan-chan-doan-tien-tieu-duong-vi"
+                },
+                {
+                  "uid": "entity:tien tieu duong",
+                  "label": "tiền tiểu đường",
+                  "kind": "entity"
+                },
+                {
+                  "uid": "entity:hba1c",
+                  "label": "hba1c",
+                  "kind": "entity"
+                },
+                {
+                  "uid": "entity:fpg",
+                  "label": "fpg",
+                  "kind": "entity"
+                }
+              ],
+              "edges": [
+                {
+                  "source": "doc:K03",
+                  "target": "source:79870b9c39f7",
+                  "type": "SOURCED_FROM"
+                },
+                {
+                  "source": "doc:K03",
+                  "target": "entity:xet nghiem",
+                  "type": "MENTIONS"
+                },
+                {
+                  "source": "doc:K03",
+                  "target": "entity:chan doan",
+                  "type": "MENTIONS"
+                },
+                {
+                  "source": "doc:K03",
+                  "target": "entity:may do",
+                  "type": "MENTIONS"
+                },
+                {
+                  "source": "doc:K19",
+                  "target": "source:79870b9c39f7",
+                  "type": "SOURCED_FROM"
+                },
+                {
+                  "source": "doc:K19",
+                  "target": "entity:ogtt",
+                  "type": "MENTIONS"
+                },
+                {
+                  "source": "doc:K19",
+                  "target": "entity:dung nap glucose",
+                  "type": "MENTIONS"
+                },
+                {
+                  "source": "doc:K19",
+                  "target": "entity:xet nghiem",
+                  "type": "MENTIONS"
+                },
+                {
+                  "source": "doc:K50",
+                  "target": "source:c91dd249a326",
+                  "type": "SOURCED_FROM"
+                },
+                {
+                  "source": "doc:K50",
+                  "target": "entity:tien tieu duong",
+                  "type": "MENTIONS"
+                },
+                {
+                  "source": "doc:K50",
+                  "target": "entity:xet nghiem",
+                  "type": "MENTIONS"
+                },
+                {
+                  "source": "doc:K50",
+                  "target": "entity:hba1c",
+                  "type": "MENTIONS"
+                },
+                {
+                  "source": "doc:K50",
+                  "target": "entity:fpg",
+                  "type": "MENTIONS"
+                },
+                {
+                  "source": "doc:K50",
+                  "target": "entity:ogtt",
+                  "type": "MENTIONS"
+                }
+              ],
+              "backend": "sqlite",
+              "live": false
+            }
+          },
+          "retrieval_rounds": [
+            {
+              "in_scope": true,
+              "max_cosine": 0.437093,
+              "backend": "sqlite",
+              "content_backend": "sqlite",
+              "method": "hybrid",
+              "executed_retrievers": [
+                "tfidf",
+                "kg"
+              ],
+              "graph_available": true,
+              "query": "Xét nghiệm chẩn đoán được thực hiện thế nào?",
+              "normalized_query": "xet nghiem chan doan duoc thuc hien the nao?",
+              "topics": [
+                "tests"
+              ],
+              "matched_entities": [
+                "chan doan",
+                "xet nghiem"
+              ],
+              "expanded": false,
+              "warnings": [],
+              "semantic_paths": [],
+              "cypher": "MATCH (d:DLDocument)-[:MENTIONS]->(e:DLEntity) WHERE d.kb_id=$kb AND e.name IN $names RETURN d.card_id,count(e)",
+              "returned_ids": [
+                "K03",
+                "K19",
+                "K50"
+              ]
+            }
+          ],
+          "critique": {
+            "passed": true,
+            "issues": [],
+            "citations": [
+              "K03",
+              "K19"
+            ],
+            "semantic": {
+              "provider": "rules",
+              "scope": "ID nguồn, con số, khẳng định cá nhân và liều; chưa phải thẩm định y khoa."
+            }
+          },
+          "revision_history": [
+            {
+              "revision": 0,
+              "provider": "extractive",
+              "issues": []
+            }
+          ],
+          "graph": {
+            "nodes": [
+              {
+                "uid": "doc:K03",
+                "label": "Xác định bệnh bằng xét nghiệm",
+                "kind": "document",
+                "card_id": "K03",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis"
+              },
+              {
+                "uid": "source:79870b9c39f7",
+                "label": "Diabetes Tests & Diagnosis",
+                "kind": "source",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis"
+              },
+              {
+                "uid": "entity:xet nghiem",
+                "label": "xét nghiệm",
+                "kind": "entity"
+              },
+              {
+                "uid": "entity:chan doan",
+                "label": "chẩn đoán",
+                "kind": "entity"
+              },
+              {
+                "uid": "entity:may do",
+                "label": "máy đo",
+                "kind": "entity"
+              },
+              {
+                "uid": "doc:K19",
+                "label": "Nghiệm pháp dung nạp glucose OGTT",
+                "kind": "document",
+                "card_id": "K19",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis"
+              },
+              {
+                "uid": "entity:ogtt",
+                "label": "ogtt",
+                "kind": "entity"
+              },
+              {
+                "uid": "entity:dung nap glucose",
+                "label": "dung nạp glucose",
+                "kind": "entity"
+              },
+              {
+                "uid": "doc:K50",
+                "label": "Nhóm xét nghiệm đánh giá tiền tiểu đường",
+                "kind": "document",
+                "card_id": "K50",
+                "url": "https://www.vinmec.com/vie/bai-viet/dau-hieu-va-tieu-chuan-chan-doan-tien-tieu-duong-vi"
+              },
+              {
+                "uid": "source:c91dd249a326",
+                "label": "Dấu hiệu và tiêu chuẩn chẩn đoán tiền tiểu đường",
+                "kind": "source",
+                "url": "https://www.vinmec.com/vie/bai-viet/dau-hieu-va-tieu-chuan-chan-doan-tien-tieu-duong-vi"
+              },
+              {
+                "uid": "entity:tien tieu duong",
+                "label": "tiền tiểu đường",
+                "kind": "entity"
+              },
+              {
+                "uid": "entity:hba1c",
+                "label": "hba1c",
+                "kind": "entity"
+              },
+              {
+                "uid": "entity:fpg",
+                "label": "fpg",
+                "kind": "entity"
+              }
+            ],
+            "edges": [
+              {
+                "source": "doc:K03",
+                "target": "source:79870b9c39f7",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "doc:K03",
+                "target": "entity:xet nghiem",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K03",
+                "target": "entity:chan doan",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K03",
+                "target": "entity:may do",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K19",
+                "target": "source:79870b9c39f7",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "doc:K19",
+                "target": "entity:ogtt",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K19",
+                "target": "entity:dung nap glucose",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K19",
+                "target": "entity:xet nghiem",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K50",
+                "target": "source:c91dd249a326",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "doc:K50",
+                "target": "entity:tien tieu duong",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K50",
+                "target": "entity:xet nghiem",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K50",
+                "target": "entity:hba1c",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K50",
+                "target": "entity:fpg",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K50",
+                "target": "entity:ogtt",
+                "type": "MENTIONS"
+              }
+            ],
+            "backend": "sqlite",
+            "live": false
+          }
+        },
+        "notice": "Sản phẩm học tập; kết quả mô hình không phải chẩn đoán hay chỉ định điều trị.",
+        "request_id": "a9801140-ae9c-4aa9-8e1a-56d988708bcc",
+        "trace": [
+          {
+            "sender": "Coordinator",
+            "receiver": "SafetyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SafetyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Kiểm tra yêu cầu: ok",
+            "elapsed_ms": 0.047
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "SupervisorAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SupervisorAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Định tuyến: assessment",
+            "elapsed_ms": 0.148
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "DataAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "DataAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.022
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "PredictionAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "PredictionAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.162
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "RetrievalAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "RetrievalAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "3 đoạn · tfidf, kg · sqlite",
+            "elapsed_ms": 1.813
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "PolicyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "PolicyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.01
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "AnswerAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "AnswerAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Soạn trả lời · extractive",
+            "elapsed_ms": 0.02
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "CriticAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "CriticAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Đạt kiểm tra",
+            "elapsed_ms": 0.715
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "VerificationAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "VerificationAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.005
+          }
+        ],
+        "elapsed_ms": 3.091,
+        "execution": {
+          "mode": "local",
+          "content_backend": "sqlite",
+          "generation_provider": "extractive",
+          "retrievers": [
+            "tfidf",
+            "kg"
+          ],
+          "fallback_reasons": []
+        },
+        "execution_mode": "local"
+      }
+    },
+    {
+      "example": {
+        "features": {
+          "age": 22.0,
+          "sex": 1.0,
+          "bmi": 19.9,
+          "bp": 75.0,
+          "s1": 175.0,
+          "s2": 108.6,
+          "s3": 54.0,
+          "s4": 3.0,
+          "s5": 4.1271,
+          "s6": 72.0
+        },
+        "truth": 158.0,
+        "test_id": 131
+      },
+      "result": {
+        "status": "ok",
+        "task": "regressor",
+        "plan": {
+          "intent": "assessment",
+          "query": "Xét nghiệm chẩn đoán được thực hiện thế nào?",
+          "topics": [
+            "tests"
+          ],
+          "provider": "rules",
+          "legal_routes": [
+            "data",
+            "prediction"
+          ]
+        },
+        "prediction": {
+          "task": "regressor",
+          "prediction": 95.949,
+          "model": "MLP 10–32–16–1",
+          "model_version": "476cee34e1ffc02c",
+          "meaning": "Chỉ số tiến triển định lượng sau một năm của bộ Diabetes; không phải đường huyết, phần trăm hay chẩn đoán."
+        },
+        "answer": "Chỉ số tiến triển định lượng sau một năm của bộ Diabetes; không phải đường huyết, phần trăm hay chẩn đoán.",
+        "knowledge": {
+          "answer": "Bác sĩ sử dụng xét nghiệm máu và thường cần xét nghiệm thứ hai để xác nhận. Thiết bị đo đường huyết tại nhà không tự thay thế quy trình chẩn đoán. [K03]\n\nNghiệm pháp dung nạp glucose đường uống (OGTT) giúp phát hiện tiền tiểu đường, tiểu đường típ 2 và tiểu đường thai kỳ. Nhân viên y tế đo glucose trước và sau khi người được xét nghiệm uống dung dịch glucose theo quy trình. [K19]",
+          "sources": [
+            {
+              "id": "K03",
+              "title": "Xác định bệnh bằng xét nghiệm",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+              "source_title": "NIDDK Diabetes Tests and Diagnosis",
+              "kind": "web",
+              "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+              "summary": "Bác sĩ sử dụng xét nghiệm máu và thường cần xét nghiệm thứ hai để xác nhận. Thiết bị đo đường huyết tại nhà không tự thay thế quy trình chẩn đoán."
+            },
+            {
+              "id": "K19",
+              "title": "Nghiệm pháp dung nạp glucose OGTT",
+              "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+              "source_title": "Diabetes Tests & Diagnosis",
+              "kind": "web",
+              "locator": "Mục: Oral glucose tolerance test",
+              "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis#tolerance",
+              "section": "Oral glucose tolerance test",
+              "summary": "Nghiệm pháp dung nạp glucose đường uống (OGTT) giúp phát hiện tiền tiểu đường, tiểu đường típ 2 và tiểu đường thai kỳ. Nhân viên y tế đo glucose trước và sau khi người được xét nghiệm uống dung dịch glucose theo quy trình."
+            }
+          ],
+          "generation": {
+            "provider": "extractive",
+            "model": null
+          },
+          "status": "answer",
+          "policy": {
+            "state": 7,
+            "action": "answer",
+            "q": [
+              2.0,
+              -1.98586,
+              -1.98586
+            ],
+            "provider": "q_table",
+            "scope": "Môi trường điều phối hỏi đáp mô phỏng; không tối ưu kết quả điều trị."
+          },
+          "retrieval": {
+            "documents": [
+              {
+                "id": "K03",
+                "title": "Xác định bệnh bằng xét nghiệm",
+                "text": "Bác sĩ sử dụng xét nghiệm máu và thường cần xét nghiệm thứ hai để xác nhận. Thiết bị đo đường huyết tại nhà không tự thay thế quy trình chẩn đoán.",
+                "entities": [
+                  "xét nghiệm",
+                  "chẩn đoán",
+                  "máy đo"
+                ],
+                "kind": "web",
+                "source_title": "NIDDK Diabetes Tests and Diagnosis",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+                "locator": "Mục cùng chủ đề trên trang nguồn; tóm lược tiếng Việt",
+                "accessed": "2026-11-05",
+                "content_sha256": "ace86ddf22aba47f103f9b8d1e434c59b6ee60ec7e2ae533a8e9312827b610e4",
+                "rank": 1,
+                "rank_score": 0.095238,
+                "cosine": 0.437093,
+                "dense_score": 0,
+                "topics": [
+                  "tests"
+                ],
+                "retrievers": [
+                  "tfidf",
+                  "kg"
+                ]
+              },
+              {
+                "source_id": "niddk-tests",
+                "publisher": "NIDDK",
+                "section": "Oral glucose tolerance test",
+                "source_link": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis#tolerance",
+                "source_sha256": "a00cc55db8ae140939baccb2df2a45033d8ffc7ff5b9d5218423cabd717ceb1c",
+                "passage_sha256": "4b782949a9176064b14cd63af54cc621aa645d41ce11b81a0f654584d38c339b",
+                "source_checked": "2026-11-20",
+                "locator": "Mục: Oral glucose tolerance test",
+                "id": "K19",
+                "title": "Nghiệm pháp dung nạp glucose OGTT",
+                "text": "Nghiệm pháp dung nạp glucose đường uống (OGTT) giúp phát hiện tiền tiểu đường, tiểu đường típ 2 và tiểu đường thai kỳ. Nhân viên y tế đo glucose trước và sau khi người được xét nghiệm uống dung dịch glucose theo quy trình.",
+                "entities": [
+                  "ogtt",
+                  "dung nạp glucose",
+                  "xét nghiệm"
+                ],
+                "topics": [
+                  "tests"
+                ],
+                "kind": "web",
+                "source_title": "Diabetes Tests & Diagnosis",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+                "accessed": "2026-11-20",
+                "extraction": "verified_section_vietnamese_summary",
+                "content_sha256": "cbc5689b95613d14346a0041a86a3ad38a7578f477c99f1f693ccd60186bc6df",
+                "rank": 2,
+                "rank_score": 0.087121,
+                "cosine": 0.282832,
+                "dense_score": 0,
+                "retrievers": [
+                  "tfidf",
+                  "kg"
+                ]
+              },
+              {
+                "source_id": "vinmec-prediabetes",
+                "publisher": "Vinmec",
+                "section": "3. Chẩn đoán tiền tiểu đường",
+                "source_link": "https://www.vinmec.com/vie/bai-viet/dau-hieu-va-tieu-chuan-chan-doan-tien-tieu-duong-vi#main-article",
+                "source_sha256": "06fd81b078810c4a8c564dc1943382c624d5190772171bda8df2caad2b873c5a",
+                "passage_sha256": "f9754f194d78300b0ecf76d3a0cc1062b611e44ab92e4519cd00a3f32c8beb80",
+                "source_checked": "2026-11-20",
+                "locator": "Mục: 3. Chẩn đoán tiền tiểu đường",
+                "id": "K50",
+                "title": "Nhóm xét nghiệm đánh giá tiền tiểu đường",
+                "text": "Nhân viên y tế có thể dùng HbA1c, xét nghiệm glucose huyết tương lúc đói hoặc nghiệm pháp dung nạp glucose để đánh giá tiền tiểu đường.",
+                "entities": [
+                  "tiền tiểu đường",
+                  "xét nghiệm",
+                  "hba1c",
+                  "fpg",
+                  "ogtt"
+                ],
+                "topics": [
+                  "tests",
+                  "overview"
+                ],
+                "kind": "web",
+                "source_title": "Dấu hiệu và tiêu chuẩn chẩn đoán tiền tiểu đường",
+                "url": "https://www.vinmec.com/vie/bai-viet/dau-hieu-va-tieu-chuan-chan-doan-tien-tieu-duong-vi",
+                "accessed": "2026-11-20",
+                "extraction": "verified_section_vietnamese_summary",
+                "content_sha256": "241e3def8f388b285f70af86d5f97235ac9f8291bea7eae034d7698f16d71b25",
+                "rank": 3,
+                "rank_score": 0.086957,
+                "cosine": 0.296459,
+                "dense_score": 0,
+                "retrievers": [
+                  "tfidf",
+                  "kg"
+                ]
+              }
+            ],
+            "in_scope": true,
+            "max_cosine": 0.437093,
+            "backend": "sqlite",
+            "content_backend": "sqlite",
+            "method": "hybrid",
+            "executed_retrievers": [
+              "tfidf",
+              "kg"
+            ],
+            "graph_available": true,
+            "query": "Xét nghiệm chẩn đoán được thực hiện thế nào?",
+            "normalized_query": "xet nghiem chan doan duoc thuc hien the nao?",
+            "topics": [
+              "tests"
+            ],
+            "matched_entities": [
+              "chan doan",
+              "xet nghiem"
+            ],
+            "expanded": false,
+            "warnings": [],
+            "semantic_paths": [],
+            "cypher": "MATCH (d:DLDocument)-[:MENTIONS]->(e:DLEntity) WHERE d.kb_id=$kb AND e.name IN $names RETURN d.card_id,count(e)",
+            "graph": {
+              "nodes": [
+                {
+                  "uid": "doc:K03",
+                  "label": "Xác định bệnh bằng xét nghiệm",
+                  "kind": "document",
+                  "card_id": "K03",
+                  "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis"
+                },
+                {
+                  "uid": "source:79870b9c39f7",
+                  "label": "Diabetes Tests & Diagnosis",
+                  "kind": "source",
+                  "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis"
+                },
+                {
+                  "uid": "entity:xet nghiem",
+                  "label": "xét nghiệm",
+                  "kind": "entity"
+                },
+                {
+                  "uid": "entity:chan doan",
+                  "label": "chẩn đoán",
+                  "kind": "entity"
+                },
+                {
+                  "uid": "entity:may do",
+                  "label": "máy đo",
+                  "kind": "entity"
+                },
+                {
+                  "uid": "doc:K19",
+                  "label": "Nghiệm pháp dung nạp glucose OGTT",
+                  "kind": "document",
+                  "card_id": "K19",
+                  "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis"
+                },
+                {
+                  "uid": "entity:ogtt",
+                  "label": "ogtt",
+                  "kind": "entity"
+                },
+                {
+                  "uid": "entity:dung nap glucose",
+                  "label": "dung nạp glucose",
+                  "kind": "entity"
+                },
+                {
+                  "uid": "doc:K50",
+                  "label": "Nhóm xét nghiệm đánh giá tiền tiểu đường",
+                  "kind": "document",
+                  "card_id": "K50",
+                  "url": "https://www.vinmec.com/vie/bai-viet/dau-hieu-va-tieu-chuan-chan-doan-tien-tieu-duong-vi"
+                },
+                {
+                  "uid": "source:c91dd249a326",
+                  "label": "Dấu hiệu và tiêu chuẩn chẩn đoán tiền tiểu đường",
+                  "kind": "source",
+                  "url": "https://www.vinmec.com/vie/bai-viet/dau-hieu-va-tieu-chuan-chan-doan-tien-tieu-duong-vi"
+                },
+                {
+                  "uid": "entity:tien tieu duong",
+                  "label": "tiền tiểu đường",
+                  "kind": "entity"
+                },
+                {
+                  "uid": "entity:hba1c",
+                  "label": "hba1c",
+                  "kind": "entity"
+                },
+                {
+                  "uid": "entity:fpg",
+                  "label": "fpg",
+                  "kind": "entity"
+                }
+              ],
+              "edges": [
+                {
+                  "source": "doc:K03",
+                  "target": "source:79870b9c39f7",
+                  "type": "SOURCED_FROM"
+                },
+                {
+                  "source": "doc:K03",
+                  "target": "entity:xet nghiem",
+                  "type": "MENTIONS"
+                },
+                {
+                  "source": "doc:K03",
+                  "target": "entity:chan doan",
+                  "type": "MENTIONS"
+                },
+                {
+                  "source": "doc:K03",
+                  "target": "entity:may do",
+                  "type": "MENTIONS"
+                },
+                {
+                  "source": "doc:K19",
+                  "target": "source:79870b9c39f7",
+                  "type": "SOURCED_FROM"
+                },
+                {
+                  "source": "doc:K19",
+                  "target": "entity:ogtt",
+                  "type": "MENTIONS"
+                },
+                {
+                  "source": "doc:K19",
+                  "target": "entity:dung nap glucose",
+                  "type": "MENTIONS"
+                },
+                {
+                  "source": "doc:K19",
+                  "target": "entity:xet nghiem",
+                  "type": "MENTIONS"
+                },
+                {
+                  "source": "doc:K50",
+                  "target": "source:c91dd249a326",
+                  "type": "SOURCED_FROM"
+                },
+                {
+                  "source": "doc:K50",
+                  "target": "entity:tien tieu duong",
+                  "type": "MENTIONS"
+                },
+                {
+                  "source": "doc:K50",
+                  "target": "entity:xet nghiem",
+                  "type": "MENTIONS"
+                },
+                {
+                  "source": "doc:K50",
+                  "target": "entity:hba1c",
+                  "type": "MENTIONS"
+                },
+                {
+                  "source": "doc:K50",
+                  "target": "entity:fpg",
+                  "type": "MENTIONS"
+                },
+                {
+                  "source": "doc:K50",
+                  "target": "entity:ogtt",
+                  "type": "MENTIONS"
+                }
+              ],
+              "backend": "sqlite",
+              "live": false
+            }
+          },
+          "retrieval_rounds": [
+            {
+              "in_scope": true,
+              "max_cosine": 0.437093,
+              "backend": "sqlite",
+              "content_backend": "sqlite",
+              "method": "hybrid",
+              "executed_retrievers": [
+                "tfidf",
+                "kg"
+              ],
+              "graph_available": true,
+              "query": "Xét nghiệm chẩn đoán được thực hiện thế nào?",
+              "normalized_query": "xet nghiem chan doan duoc thuc hien the nao?",
+              "topics": [
+                "tests"
+              ],
+              "matched_entities": [
+                "chan doan",
+                "xet nghiem"
+              ],
+              "expanded": false,
+              "warnings": [],
+              "semantic_paths": [],
+              "cypher": "MATCH (d:DLDocument)-[:MENTIONS]->(e:DLEntity) WHERE d.kb_id=$kb AND e.name IN $names RETURN d.card_id,count(e)",
+              "returned_ids": [
+                "K03",
+                "K19",
+                "K50"
+              ]
+            }
+          ],
+          "critique": {
+            "passed": true,
+            "issues": [],
+            "citations": [
+              "K03",
+              "K19"
+            ],
+            "semantic": {
+              "provider": "rules",
+              "scope": "ID nguồn, con số, khẳng định cá nhân và liều; chưa phải thẩm định y khoa."
+            }
+          },
+          "revision_history": [
+            {
+              "revision": 0,
+              "provider": "extractive",
+              "issues": []
+            }
+          ],
+          "graph": {
+            "nodes": [
+              {
+                "uid": "doc:K03",
+                "label": "Xác định bệnh bằng xét nghiệm",
+                "kind": "document",
+                "card_id": "K03",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis"
+              },
+              {
+                "uid": "source:79870b9c39f7",
+                "label": "Diabetes Tests & Diagnosis",
+                "kind": "source",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis"
+              },
+              {
+                "uid": "entity:xet nghiem",
+                "label": "xét nghiệm",
+                "kind": "entity"
+              },
+              {
+                "uid": "entity:chan doan",
+                "label": "chẩn đoán",
+                "kind": "entity"
+              },
+              {
+                "uid": "entity:may do",
+                "label": "máy đo",
+                "kind": "entity"
+              },
+              {
+                "uid": "doc:K19",
+                "label": "Nghiệm pháp dung nạp glucose OGTT",
+                "kind": "document",
+                "card_id": "K19",
+                "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis"
+              },
+              {
+                "uid": "entity:ogtt",
+                "label": "ogtt",
+                "kind": "entity"
+              },
+              {
+                "uid": "entity:dung nap glucose",
+                "label": "dung nạp glucose",
+                "kind": "entity"
+              },
+              {
+                "uid": "doc:K50",
+                "label": "Nhóm xét nghiệm đánh giá tiền tiểu đường",
+                "kind": "document",
+                "card_id": "K50",
+                "url": "https://www.vinmec.com/vie/bai-viet/dau-hieu-va-tieu-chuan-chan-doan-tien-tieu-duong-vi"
+              },
+              {
+                "uid": "source:c91dd249a326",
+                "label": "Dấu hiệu và tiêu chuẩn chẩn đoán tiền tiểu đường",
+                "kind": "source",
+                "url": "https://www.vinmec.com/vie/bai-viet/dau-hieu-va-tieu-chuan-chan-doan-tien-tieu-duong-vi"
+              },
+              {
+                "uid": "entity:tien tieu duong",
+                "label": "tiền tiểu đường",
+                "kind": "entity"
+              },
+              {
+                "uid": "entity:hba1c",
+                "label": "hba1c",
+                "kind": "entity"
+              },
+              {
+                "uid": "entity:fpg",
+                "label": "fpg",
+                "kind": "entity"
+              }
+            ],
+            "edges": [
+              {
+                "source": "doc:K03",
+                "target": "source:79870b9c39f7",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "doc:K03",
+                "target": "entity:xet nghiem",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K03",
+                "target": "entity:chan doan",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K03",
+                "target": "entity:may do",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K19",
+                "target": "source:79870b9c39f7",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "doc:K19",
+                "target": "entity:ogtt",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K19",
+                "target": "entity:dung nap glucose",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K19",
+                "target": "entity:xet nghiem",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K50",
+                "target": "source:c91dd249a326",
+                "type": "SOURCED_FROM"
+              },
+              {
+                "source": "doc:K50",
+                "target": "entity:tien tieu duong",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K50",
+                "target": "entity:xet nghiem",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K50",
+                "target": "entity:hba1c",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K50",
+                "target": "entity:fpg",
+                "type": "MENTIONS"
+              },
+              {
+                "source": "doc:K50",
+                "target": "entity:ogtt",
+                "type": "MENTIONS"
+              }
+            ],
+            "backend": "sqlite",
+            "live": false
+          }
+        },
+        "notice": "Sản phẩm học tập; kết quả mô hình không phải chẩn đoán hay chỉ định điều trị.",
+        "request_id": "703ec433-b7ea-45b5-b36c-6344e2ccf099",
+        "trace": [
+          {
+            "sender": "Coordinator",
+            "receiver": "SafetyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SafetyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Kiểm tra yêu cầu: ok",
+            "elapsed_ms": 0.033
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "SupervisorAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "SupervisorAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Định tuyến: assessment",
+            "elapsed_ms": 0.143
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "DataAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "DataAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.018
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "PredictionAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "PredictionAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.052
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "RetrievalAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "RetrievalAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "3 đoạn · tfidf, kg · sqlite",
+            "elapsed_ms": 1.654
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "PolicyAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "PolicyAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.01
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "AnswerAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "AnswerAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Soạn trả lời · extractive",
+            "elapsed_ms": 0.019
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "CriticAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "CriticAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Đạt kiểm tra",
+            "elapsed_ms": 0.591
+          },
+          {
+            "sender": "Coordinator",
+            "receiver": "VerificationAgent",
+            "kind": "REQUEST",
+            "detail": "Đang xử lý",
+            "elapsed_ms": 0
+          },
+          {
+            "sender": "VerificationAgent",
+            "receiver": "Coordinator",
+            "kind": "INFORM",
+            "detail": "Hoàn tất",
+            "elapsed_ms": 0.005
+          }
+        ],
+        "elapsed_ms": 2.675,
+        "execution": {
+          "mode": "local",
+          "content_backend": "sqlite",
+          "generation_provider": "extractive",
+          "retrievers": [
+            "tfidf",
+            "kg"
+          ],
+          "fallback_reasons": []
+        },
+        "execution_mode": "local"
+      }
+    }
+  ],
+  "privacy": "Request và hồ sơ không được ghi vào DB hoặc file; chỉ dữ liệu công khai và demo cố định được lưu."
+}

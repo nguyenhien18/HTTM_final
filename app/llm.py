@@ -12,6 +12,29 @@ class LLMUnavailable(RuntimeError):
     pass
 
 
+def validate_output(value, schema):
+    """Validate the small JSON-schema subset used by all local tool contracts."""
+    kind = schema.get('type')
+    valid = {'object': isinstance(value, dict), 'array': isinstance(value, list),
+             'string': isinstance(value, str), 'boolean': type(value) is bool}
+    if kind in valid and not valid[kind]:
+        raise LLMUnavailable('Đầu ra mô hình sai kiểu dữ liệu theo schema.')
+    if 'enum' in schema and value not in schema['enum']:
+        raise LLMUnavailable('Đầu ra mô hình ngoài miền cho phép.')
+    if kind == 'object':
+        properties = schema.get('properties', {})
+        if set(schema.get('required', [])) - value.keys() or (schema.get('additionalProperties') is False and value.keys() - properties.keys()):
+            raise LLMUnavailable('Đầu ra mô hình thiếu hoặc thừa trường.')
+        for key, item in value.items():
+            if key in properties:
+                validate_output(item, properties[key])
+    if kind == 'array':
+        if not schema.get('minItems', 0) <= len(value) <= schema.get('maxItems', 1000):
+            raise LLMUnavailable('Số phần tử đầu ra không hợp lệ.')
+        for item in value:
+            validate_output(item, schema.get('items', {}))
+
+
 class Ollama:
     def __init__(self, provider=None, base_url=None, chat_model=None, embed_model=None):
         self.provider = provider or settings.LLM_PROVIDER
@@ -77,6 +100,8 @@ class Ollama:
             raise LLMUnavailable('Mô hình không trả JSON hợp lệ.') from exc
         if schema and not isinstance(value, dict):
             raise LLMUnavailable('Mô hình không trả đối tượng JSON hợp lệ.')
+        if schema:
+            validate_output(value, schema)
         return value, {'provider': 'ollama', 'model': self.chat_model,
                        'input_tokens': data.get('prompt_eval_count', 0),
                        'output_tokens': data.get('eval_count', 0),

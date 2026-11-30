@@ -4,11 +4,12 @@ The masked network was trained with missing inputs. Unknown fields are represent
 by a mask, never silently passed to the original 16-variable classifier.
 """
 import json
+import hashlib
 import re
 
 import numpy as np
 
-from .models import CLASS_FIELDS, ValidationError, vector
+from .models import CLASS_FIELDS, ValidationError, ModelUnavailable, validate_network, vector
 from .retrieval import normalize
 from .settings import ARTIFACTS, RESULTS
 
@@ -88,8 +89,12 @@ def outside_confidence_band(score, bounds):
 class MaskedPredictor:
     def __init__(self):
         self.meta = json.loads((ARTIFACTS / 'masked_classifier.json').read_text(encoding='utf-8'))
+        if type(self.meta.get('threshold')) not in (int,float) or not 0 < self.meta['threshold'] < 1:
+            raise ValueError('Ngưỡng mô hình thiếu biến không hợp lệ.')
+        self.version = hashlib.sha256((ARTIFACTS / 'masked_classifier.npz').read_bytes()).hexdigest()[:16]
         with np.load(ARTIFACTS / 'masked_classifier.npz', allow_pickle=False) as weights:
             self.weights = {k: weights[k].copy() for k in weights.files}
+        validate_network(self.weights,[32,32,16,1],16)
 
     def scores(self, values, known):
         a = np.concatenate([((values - self.weights['mean']) / self.weights['scale']) * known, known], axis=1)
@@ -107,12 +112,14 @@ class MaskedPredictor:
             i = CLASS_FIELDS.index(field)
             values[0, i], known[0, i] = value, 1
         score = float(self.scores(values, known)[0])
+        if not np.isfinite(score):
+            raise ModelUnavailable('Mô hình thiếu biến trả giá trị không hữu hạn.')
         label = int(score >= self.meta['threshold'])
         return {'task': 'masked_classifier', 'score': round(score, 6) if round_score else score, 'label': label,
                 'label_text': ('Lớp Positive' if label else 'Lớp Negative') + ' của bộ khảo sát',
                 'threshold': self.meta['threshold'], 'known_fields': list(features),
                 'missing_fields': [f for f in CLASS_FIELDS if f not in features],
-                'model': 'Masked MLP 32–32–16–1',
+                'model': 'Masked MLP 32–32–16–1', 'model_version': self.version, 'used_features': dict(features),
                 'meaning': 'Ước lượng nhãn khảo sát từ thông tin từng phần. Điểm chưa hiệu chuẩn thành nguy cơ cá nhân; không kết luận mắc hoặc không mắc bệnh.'}
 
 
@@ -123,7 +130,11 @@ class IntakeAgent:
         self.visits = np.load(ARTIFACTS / 'intake_visits.npy', allow_pickle=False)
         if self.q.shape != (256 * BINS, FINISH + 1) or not np.isfinite(self.q).all():
             raise ValueError('Q-table khảo sát không hợp lệ. Chạy scripts/train_intake.py.')
-        path = RESULTS / 'intake_metrics.json'
+        if self.visits.shape != self.q.shape or not np.isfinite(self.visits).all() or np.any(self.visits < 0):
+            raise ValueError('Bảng lượt thăm khảo sát không hợp lệ.')
+        path = RESULTS / 'current_intake_metrics.json'
+        if not path.is_file():
+            path = RESULTS / 'intake_metrics.json'
         self.metrics = json.loads(path.read_text(encoding='utf-8')) if path.is_file() else {}
         bounds = self.metrics.get('baseline_confidence_validation_selected')
         self.confidence_bounds = (tuple(bounds) if isinstance(bounds, list) and len(bounds) == 2
@@ -173,6 +184,36 @@ class IntakeAgent:
             result['q_values'] = {('finish' if a == FINISH else FIELDS[a]): round(float(self.q[state, a]), 5)
                                   for a in legal}
         return result
+
+    def run_available(self, features, strategy='rl', skipped=()):
+        """v3 chat: age first, explicit unknowns excluded; historical run is unchanged."""
+        if 'age' not in features:
+            if 'age' in skipped:
+                return {'action': 'insufficient', 'field': None, 'question': None,
+                        'decision_reason': 'age_required', 'strategy': strategy}
+            return {'action': 'ask', 'field': 'age', 'question': QUESTIONS['age'],
+                    'decision_reason': 'adult_applicability', 'strategy': strategy}
+        prediction = self.model.predict(features)
+        mask = mask_number(features)
+        state = state_id(mask, prediction['score'])
+        legal = [a for a in legal_actions(mask) if a == FINISH or FIELDS[a] not in skipped]
+        if not legal:
+            return {'action': 'insufficient', 'field': None, 'question': None,
+                    'decision_reason': 'no_useful_questions', 'strategy': strategy}
+        if strategy == 'fixed':
+            action = legal[0]
+        elif strategy == 'confidence':
+            if self.confidence_bounds is None:
+                raise ValidationError('Chưa có ngưỡng dừng từ tập kiểm định.')
+            action = FINISH if FINISH in legal and outside_confidence_band(prediction['score'], self.confidence_bounds) else legal[0]
+        else:
+            seen = [a for a in legal if self.visits[state, a] > 0]
+            action = max(seen, key=lambda a: (self.q[state, a], -a)) if seen else legal[0]
+        return {'action': 'finish' if action == FINISH else 'ask',
+                'field': None if action == FINISH else FIELDS[action],
+                'question': None if action == FINISH else QUESTIONS[FIELDS[action]],
+                'decision_reason': 'v3_age_first_available_actions', 'strategy': strategy,
+                'answered': mask.bit_count(), 'maximum_questions': len(FIELDS)}
 
     def compare(self, sample):
         runs = []

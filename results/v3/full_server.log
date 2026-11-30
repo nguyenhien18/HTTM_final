@@ -1,0 +1,29 @@
+INFO:     Started server process [18012]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:43757 (Press CTRL+C to quit)
+INFO:     127.0.0.1:43871 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43871 - "POST /api/consult HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43871 - "POST /api/consult HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43871 - "POST /api/consult HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43871 - "POST /api/consult HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43871 - "POST /api/consult HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43871 - "POST /api/consult HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43871 - "POST /api/consult HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43871 - "POST /api/consult HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43871 - "POST /api/sessions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:43871 - "POST /api/sessions/c58a7a97-18cf-4d42-8e95-d7ac4edc89a3/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43871 - "POST /api/sessions/c58a7a97-18cf-4d42-8e95-d7ac4edc89a3/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43871 - "POST /api/sessions/c58a7a97-18cf-4d42-8e95-d7ac4edc89a3/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43871 - "POST /api/sessions/c58a7a97-18cf-4d42-8e95-d7ac4edc89a3/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43871 - "POST /api/sessions/c58a7a97-18cf-4d42-8e95-d7ac4edc89a3/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43871 - "PATCH /api/sessions/c58a7a97-18cf-4d42-8e95-d7ac4edc89a3/profile HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43871 - "POST /api/sessions/c58a7a97-18cf-4d42-8e95-d7ac4edc89a3/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43871 - "POST /api/sessions/c58a7a97-18cf-4d42-8e95-d7ac4edc89a3/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43871 - "POST /api/sessions/c58a7a97-18cf-4d42-8e95-d7ac4edc89a3/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43871 - "POST /api/sessions/c58a7a97-18cf-4d42-8e95-d7ac4edc89a3/messages/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43871 - "GET /api/sessions/c58a7a97-18cf-4d42-8e95-d7ac4edc89a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43871 - "POST /api/sessions/c58a7a97-18cf-4d42-8e95-d7ac4edc89a3/messages HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:43871 - "GET /api/sessions/c58a7a97-18cf-4d42-8e95-d7ac4edc89a3/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43871 - "DELETE /api/sessions/c58a7a97-18cf-4d42-8e95-d7ac4edc89a3 HTTP/1.1" 204 No Content
+INFO:     127.0.0.1:43871 - "GET /api/sessions/c58a7a97-18cf-4d42-8e95-d7ac4edc89a3 HTTP/1.1" 404 Not Found
